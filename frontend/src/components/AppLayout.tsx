@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLearner } from '../context/LearnerContext'
+import { ProductTour } from './ProductTour'
 
 function BrandMark() {
   return (
@@ -79,12 +80,15 @@ export function AppLayout() {
               <NavLink to="/home" end className={navClass}>Discover</NavLink>
               <NavLink to="/next-step" className={navClass}>My learning</NavLink>
               <NavLink to="/assessment" className={navClass}>Practice</NavLink>
-              <NavLink to="/progress" className={navClass}>My progress</NavLink>
-              <NavLink to="/settings" className={navClass}>Accessibility</NavLink>
+              <NavLink to="/progress" className={navClass}>Progress</NavLink>
+              <NavLink to="/accessibility" className={navClass}>Accessibility</NavLink>
+              <NavLink to="/about" className={navClass}>About</NavLink>
             </nav>
           ) : (
             <nav aria-label="Main navigation" className="primary-nav">
               <Link to="/#pillars" className="nav-link">How it works</Link>
+              <Link to="/about" className="nav-link">About</Link>
+              <Link to="/demo" className="nav-link">Try a demo</Link>
               <Link to="/start" className="nav-cta">Start exploring</Link>
             </nav>
           )}
@@ -100,10 +104,12 @@ export function AppLayout() {
             <span className="theme-toggle-label">{darkMode ? 'Light' : 'Dark'}</span>
           </button>
         </div>
+        <button type="button" className="tour-launch" onClick={() => window.dispatchEvent(new Event("plural:open-tour"))}>ⓘ Help &amp; tour</button>
       </header>
 
       <main id="main" className="flex-1" tabIndex={-1}>
         <Outlet />
+        <ProductTour />
       </main>
 
       <footer className="site-footer">
