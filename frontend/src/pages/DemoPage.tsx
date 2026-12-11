@@ -30,7 +30,7 @@ export function DemoPage() {
     }
   }
 
-  return <main className="demo-page">
+  return <div className="demo-page">
     <Link to="/" className="text-sm font-bold text-brand underline">← Back to PLURAL</Link>
     <header className="demo-heading"><span className="section-kicker">STEP INTO THE LEARNER EXPERIENCE</span><h1>Choose a demo learner.</h1><p>Explore the same learning space through three different sets of preferences. These profiles demonstrate possible supports, not fixed assumptions about any diagnosis. You can change preferences at any time.</p></header>
     <div className="demo-profile-grid">{profiles.map((profile) => <article className={`demo-profile demo-${profile.id}`} key={profile.id}>
