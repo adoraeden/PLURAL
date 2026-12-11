@@ -353,3 +353,5 @@
 :root[data-focus-line="true"] body::after { content:""; position:fixed; z-index:20; left:0; right:0; top:52vh; height:2.4rem; border-block:1px solid rgba(103,72,215,.38); background:rgba(255,214,107,.10); pointer-events:none; }
 :root[data-quiet="true"] .landing-hero,:root[data-quiet="true"] .welcome-banner,:root[data-quiet="true"] .topic-hero { background:var(--app-surface); }
 :root[data-quiet="true"] .landing-blob,:root[data-quiet="true"] .landing-note { display:none; }
+
+.tour-launch{position:fixed;top:auto;right:1.1rem;bottom:1.1rem;margin:0;box-shadow:0 8px 28px rgba(36,25,70,.2)}
