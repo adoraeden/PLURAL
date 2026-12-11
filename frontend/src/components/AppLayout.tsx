@@ -83,6 +83,7 @@ export function AppLayout() {
               <NavLink to="/progress" className={navClass}>Progress</NavLink>
               <NavLink to="/accessibility" className={navClass}>Accessibility</NavLink>
               <NavLink to="/about" className={navClass}>About</NavLink>
+              <NavLink to="/demo" className={navClass}>Switch demo</NavLink>
             </nav>
           ) : (
             <nav aria-label="Main navigation" className="primary-nav">
