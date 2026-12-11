@@ -10,9 +10,9 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 | M1 | Bayesian Knowledge Tracing + tests + synthetic evaluation | ✅ Done | `69e1718` |
 | M2 | Database schema, seeded electricity content, read APIs | ✅ Done | `3affcaa` |
 | M3 | Onboarding, lesson views, circuit description, read-aloud | ✅ Done | `61fbea6` |
-| M4 | Assessment, attempts, BKT integration | ⏳ Next | — |
-| M5 | Recommendation, intervention, follow-up, progress | Planned | — |
-| M6 | EXPRESS voice enhancement and accessibility pass | Planned | — |
+| M4 | Assessment, attempts, BKT integration | ✅ Done | `7d933fb` |
+| M5 | Recommendation, intervention, follow-up, progress | ✅ Done | `640140b` |
+| M6 | EXPRESS voice enhancement and accessibility pass | ⏳ Next | — |
 | M7 | Adaption dataset, estimate, run, written evidence | Planned | — |
 | M8 | Evaluation write-up, architecture and accessibility docs | Planned | — |
 | M9 | Deployment hardening and cross-browser checks | Planned | — |
@@ -20,12 +20,18 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 
 ## Verified so far
 
-- `backend`: 26 tests passing (`pytest`), including BKT formulas, prerequisite graph,
-  lesson formats, and an assessment that never exposes the answer key.
+- `backend`: 47 tests passing (`pytest`), including BKT formulas, prerequisite graph,
+  lesson formats, server-side marking, rule selection, assignment reuse, follow-up gating,
+  and progress. The assessment never exposes the answer key.
 - `frontend`: production build and lint pass; semantic shell with skip link, landmarks, visible
   focus, and reduced-motion handling. Browser-checked: onboarding creates a learner, preferences
   persist through the API, lessons switch between all three formats, the circuit diagram has a full
   text description, and read-aloud controls appear only when enabled.
+- Assessment browser check: 10 questions, keyboard selection, incomplete-answer alert with focus,
+  server marking, 8/10 result, voltage 18% and the other concepts 87%.
+- Adaptive loop browser check: recommendation reason ("2 of your 2 answers on it were incorrect"),
+  step-by-step intervention, completion gating, follow-up question, correct answer moving voltage
+  from 18% to 52%, and a progress timeline that records the change.
 - Synthetic BKT evaluation: 32,000 predictions, labelled synthetic, results committed.
 
 ## Phase rule
