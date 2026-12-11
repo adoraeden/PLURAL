@@ -1,0 +1,290 @@
+{
+  "subject": "electricity",
+  "title": "Electricity: current, voltage, and resistance",
+  "instructions": "Choose one answer for each question. Use the number keys 1 to 4, or the arrow keys and Space, to select an option. You can change your answer before submitting. There is no timer.",
+  "concepts": [
+    {
+      "id": "current",
+      "title": "Electric current",
+      "summary": "The rate at which electric charge flows past a point in a circuit.",
+      "sort_order": 1,
+      "prerequisites": [],
+      "lesson": {
+        "id": "lesson-current",
+        "title": "Electric current: charge on the move",
+        "structured": "Electric current is the rate at which electric charge flows past a point in a circuit. If an amount of charge Q passes a point in a time t, the current is I = Q / t. Current is measured in amperes (A), where one ampere is one coulomb of charge passing a point per second. In a metal wire, the moving charges are electrons. Conventional current is defined as the direction positive charge would flow: from the positive terminal of a source, through the external circuit, to the negative terminal. Electrons drift in the opposite direction. In a series circuit, current is not used up as it goes around; the same current passes every point on the single path.",
+        "simplified": "Electric current tells us how much electric charge flows past a point each second. We measure it in amperes, usually shortened to amps. A larger current means more charge is moving every second. In a metal wire, the charges that move are electrons.",
+        "steps": [
+          "A source such as a battery pushes charge around a closed circuit.",
+          "Count how much charge passes a point over a period of time.",
+          "Divide the charge by the time to get the current: I = Q / t.",
+          "Current is measured in amperes (A) with an ammeter connected in series.",
+          "Conventional current points from the positive terminal, through the circuit, to the negative terminal."
+        ],
+        "key_points": [
+          "Current is charge per second, measured in amperes.",
+          "Conventional current runs from positive to negative outside a source.",
+          "In a metal, electrons move opposite to conventional current.",
+          "A complete closed path is needed for a steady current."
+        ],
+        "diagram": {
+          "title": "A simple series circuit with one lamp",
+          "description": "The diagram shows a closed series circuit drawn as a rectangle. On the left is a battery, marked with a long line for the positive terminal and a shorter line for the negative terminal. A wire runs from the positive terminal to a switch at the top, then to a lamp on the right, and back along the bottom to the negative terminal. An arrow beside the top wire points from the battery toward the lamp; this is conventional current, flowing from the positive terminal through the external circuit to the negative terminal. Inside the metal wire, electrons drift in the opposite direction. When the switch is closed, the battery maintains a potential difference that drives charge around the single path. This demonstrates that current needs a complete conducting loop: opening the switch breaks the loop, the current becomes zero, and the lamp goes out. The same current passes every point in this series path because there is only one route for charge to take."
+        }
+      },
+      "questions": [
+        {
+          "id": "q-current-1",
+          "prompt": "What does electric current measure?",
+          "options": [
+            { "id": "a", "text": "The rate at which electric charge flows past a point" },
+            { "id": "b", "text": "The energy transferred per unit of charge" },
+            { "id": "c", "text": "The opposition of a component to charge flow" },
+            { "id": "d", "text": "The total amount of charge stored in a battery" }
+          ],
+          "correct_option_id": "a",
+          "explanation": "Current is charge per unit time, I = Q / t, and is measured in amperes. Energy per charge describes voltage; opposition describes resistance.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "q-current-2",
+          "prompt": "In the external part of a circuit, which way does conventional current point?",
+          "options": [
+            { "id": "a", "text": "From the negative terminal to the positive terminal" },
+            { "id": "b", "text": "From the positive terminal to the negative terminal" },
+            { "id": "c", "text": "In the same direction as electron drift" },
+            { "id": "d", "text": "In no fixed direction; it is random" }
+          ],
+          "correct_option_id": "b",
+          "explanation": "Conventional current is defined as the direction positive charge would move: from positive, through the external circuit, to negative. Electrons drift the other way.",
+          "difficulty": "easy"
+        }
+      ],
+      "challenge": "A wire carries a current of 0.50 A. How much charge passes a point in 20 s? Use Q = I x t: Q = 0.50 x 20 = 10 C."
+    },
+    {
+      "id": "voltage",
+      "title": "Voltage",
+      "summary": "The difference in electrical potential energy per unit charge between two points.",
+      "sort_order": 2,
+      "prerequisites": ["current"],
+      "lesson": {
+        "id": "lesson-voltage",
+        "title": "Voltage: energy per charge",
+        "structured": "Voltage, or potential difference, is the difference in electric potential energy per unit charge between two points. One volt is one joule per coulomb (1 V = 1 J/C). A battery's electromotive force does work on charge, raising its potential energy. As charge moves through a component, that energy is transferred to other forms such as light and heat. Voltage is measured with a voltmeter connected in parallel across the component. Voltage does not flow like a substance, and charge is not used up; energy is transferred from the source to the component.",
+        "simplified": "Voltage is the energy difference that pushes charge around a circuit. It tells us how many joules of energy each coulomb of charge can gain or transfer. We measure voltage in volts (V).",
+        "steps": [
+          "A source separates charge and creates a potential difference between its terminals.",
+          "That difference is energy per unit charge, measured in volts.",
+          "As charge moves through a component, it transfers energy to the component.",
+          "The voltage across the component measures the energy transferred per coulomb.",
+          "A voltmeter measures voltage and is connected in parallel with the component."
+        ],
+        "key_points": [
+          "Voltage is energy per unit charge: 1 V = 1 J/C.",
+          "Voltage is measured between two points, in parallel.",
+          "A battery maintains a potential difference rather than a fixed current.",
+          "For the same resistance, a larger voltage drives a larger current."
+        ]
+      },
+      "questions": [
+        {
+          "id": "q-voltage-1",
+          "prompt": "What does a voltage of 1 volt mean?",
+          "options": [
+            { "id": "a", "text": "1 coulomb of charge flows every second" },
+            { "id": "b", "text": "1 joule of energy is transferred per coulomb of charge" },
+            { "id": "c", "text": "1 ohm of resistance opposes the current" },
+            { "id": "d", "text": "1 ampere of current flows through the circuit" }
+          ],
+          "correct_option_id": "b",
+          "explanation": "One volt is one joule per coulomb. A coulomb per second would be one ampere; ohms measure resistance.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "q-voltage-2",
+          "prompt": "A 12 V battery moves 3 C of charge through a lamp. How much energy is transferred?",
+          "options": [
+            { "id": "a", "text": "4 J" },
+            { "id": "b", "text": "12 J" },
+            { "id": "c", "text": "36 J" },
+            { "id": "d", "text": "0.25 J" }
+          ],
+          "correct_option_id": "c",
+          "explanation": "Energy transferred is charge multiplied by voltage: E = Q x V = 3 C x 12 V = 36 J.",
+          "difficulty": "medium"
+        }
+      ],
+      "challenge": "A 9 V battery moves 4 C of charge through a lamp. Use E = Q x V to show that 36 J of energy is transferred."
+    },
+    {
+      "id": "resistance",
+      "title": "Resistance",
+      "summary": "How strongly a component opposes the flow of electric current.",
+      "sort_order": 3,
+      "prerequisites": ["current"],
+      "lesson": {
+        "id": "lesson-resistance",
+        "title": "Resistance: limiting the current",
+        "structured": "Resistance is a measure of how strongly a component opposes the flow of electric current. For a component that obeys Ohm's law, resistance is the ratio R = V / I. It is measured in ohms, where one ohm is one volt per ampere. Resistance depends on the material, length, cross-sectional area, and temperature of a conductor. A longer or thinner wire has more resistance; a thicker wire has less. Resistance does not use up current. For a given voltage, a larger resistance means a smaller current, and electrical energy is transferred to other forms such as heat.",
+        "simplified": "Resistance tells us how much a component slows down the flow of electric current. We measure it in ohms. A high resistance lets less current through for the same voltage.",
+        "steps": [
+          "Connect a component to a known voltage and measure the current through it.",
+          "Divide the voltage by the current: R = V / I.",
+          "The result is the resistance in ohms.",
+          "Increasing the length of a wire increases its resistance.",
+          "Increasing the cross-sectional area of a wire decreases its resistance."
+        ],
+        "key_points": [
+          "Resistance is measured in ohms; R = V / I for an ohmic component.",
+          "It depends on material, length, area, and temperature.",
+          "For the same voltage, higher resistance means less current.",
+          "Resistance transfers electrical energy to other forms, often heat."
+        ]
+      },
+      "questions": [
+        {
+          "id": "q-resistance-1",
+          "prompt": "What does resistance describe?",
+          "options": [
+            { "id": "a", "text": "How much charge is stored in a component" },
+            { "id": "b", "text": "How strongly a component opposes current" },
+            { "id": "c", "text": "How much energy each coulomb carries" },
+            { "id": "d", "text": "How fast charge moves in a vacuum" }
+          ],
+          "correct_option_id": "b",
+          "explanation": "Resistance measures opposition to current and is measured in ohms. It is not stored charge or energy per charge.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "q-resistance-2",
+          "prompt": "A 6 V supply is connected across a 3 ohm resistor. What current flows?",
+          "options": [
+            { "id": "a", "text": "0.5 A" },
+            { "id": "b", "text": "2 A" },
+            { "id": "c", "text": "3 A" },
+            { "id": "d", "text": "18 A" }
+          ],
+          "correct_option_id": "b",
+          "explanation": "Using I = V / R: I = 6 V / 3 ohm = 2 A.",
+          "difficulty": "medium"
+        }
+      ],
+      "challenge": "A 12 V supply drives 0.25 A through a resistor. Use R = V / I to show that its resistance is 48 ohms."
+    },
+    {
+      "id": "ohms_law",
+      "title": "Ohm's law",
+      "summary": "The relationship V = I x R for a conductor at constant temperature.",
+      "sort_order": 4,
+      "prerequisites": ["voltage", "resistance"],
+      "lesson": {
+        "id": "lesson-ohms-law",
+        "title": "Ohm's law: linking voltage, current, and resistance",
+        "structured": "Ohm's law states that, for a conductor kept at constant temperature, the current through it is directly proportional to the potential difference across it: V = I x R. Rearranged, I = V / R and R = V / I. The constant R is the resistance. If the voltage across a fixed resistor doubles, the current doubles. Components that follow this relationship are called ohmic. Many real components, such as filament lamps, do not stay ohmic because their temperature changes, so Ohm's law is a model with conditions rather than a universal rule.",
+        "simplified": "Ohm's law links voltage, current, and resistance: voltage equals current multiplied by resistance, V = I x R. If you know two of the three values, you can work out the third.",
+        "steps": [
+          "Identify the two quantities you know: voltage V, current I, or resistance R.",
+          "Use V = I x R if you need voltage.",
+          "Use I = V / R if you need current.",
+          "Use R = V / I if you need resistance.",
+          "Check the units: volts, amperes, and ohms."
+        ],
+        "key_points": [
+          "V = I x R relates the three core quantities.",
+          "At constant resistance, doubling voltage doubles current.",
+          "Ohm's law applies to ohmic conductors at constant temperature.",
+          "Useful rearrangements: I = V / R and R = V / I."
+        ]
+      },
+      "questions": [
+        {
+          "id": "q-ohms-law-1",
+          "prompt": "Which equation states Ohm's law?",
+          "options": [
+            { "id": "a", "text": "V = I x R" },
+            { "id": "b", "text": "V = I / R" },
+            { "id": "c", "text": "V = R / I" },
+            { "id": "d", "text": "V = I + R" }
+          ],
+          "correct_option_id": "a",
+          "explanation": "Ohm's law is V = I x R. It can be rearranged to I = V / R or R = V / I.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "q-ohms-law-2",
+          "prompt": "If resistance stays constant and the voltage across it doubles, what happens to the current?",
+          "options": [
+            { "id": "a", "text": "It halves" },
+            { "id": "b", "text": "It stays the same" },
+            { "id": "c", "text": "It doubles" },
+            { "id": "d", "text": "It becomes zero" }
+          ],
+          "correct_option_id": "c",
+          "explanation": "From I = V / R, current is proportional to voltage when resistance is fixed. Doubling V doubles I.",
+          "difficulty": "medium"
+        }
+      ],
+      "challenge": "A 6 V battery is connected across a 3 ohm resistor. The current is I = V / R = 2 A. Predict the current if the voltage is increased to 12 V while the resistance stays the same."
+    },
+    {
+      "id": "simple_circuits",
+      "title": "Simple circuits",
+      "summary": "How series and parallel paths share current and voltage.",
+      "sort_order": 5,
+      "prerequisites": ["ohms_law", "current"],
+      "lesson": {
+        "id": "lesson-simple-circuits",
+        "title": "Simple circuits: series and parallel paths",
+        "structured": "A simple circuit is a closed conducting path that connects a source to one or more components. In a series circuit there is a single path, so the same current passes through every component and, for resistors in series, the total resistance is the sum of the individual resistances. The voltages across the components add to the source voltage in an ideal series circuit. In a parallel circuit the components are connected across the same two points, so the voltage across each branch is equal. The branch currents add to the total current, and the overall resistance is lower than the smallest branch resistance. Opening a series path stops the current everywhere, while other parallel branches can keep working.",
+        "simplified": "A simple circuit is a complete loop that lets charge flow from a source, through components, and back. In a series circuit there is one path. In a parallel circuit there are several paths, and each branch gets the same voltage.",
+        "steps": [
+          "Start at a source such as a battery.",
+          "Follow a complete conducting path through the components and back to the source.",
+          "If the path is broken, current stops.",
+          "In series, components share one path and the same current.",
+          "In parallel, branches share the same voltage and their currents add."
+        ],
+        "key_points": [
+          "A circuit must be closed for current to flow.",
+          "Series: one path, same current, resistances add.",
+          "Parallel: same voltage across branches, currents add.",
+          "Removing one parallel branch does not necessarily stop the others."
+        ],
+        "diagram": {
+          "title": "Two lamps connected in parallel across one battery",
+          "description": "The diagram shows a battery connected to two lamps in parallel. The wire from the positive terminal runs to a junction where it splits into two branches. Each branch contains one lamp. The branches rejoin at a second junction before the wire returns to the negative terminal. Conventional current flows from the positive terminal, divides between the two branches, passes through the lamps, and recombines before returning to the source. Because both branches are connected directly across the battery, the voltage across each lamp is the same, ignoring the small resistance of the connecting wires. The current in each branch depends on that branch's resistance, and the branch currents add to give the total current supplied by the battery. If one lamp is removed, the other branch is still a complete circuit, so its lamp stays lit. This demonstrates that parallel paths provide more than one route for charge, that branch currents can differ, and that the voltage across parallel branches is equal."
+        }
+      },
+      "questions": [
+        {
+          "id": "q-circuits-1",
+          "prompt": "In a series circuit with one path, what is true about the current?",
+          "options": [
+            { "id": "a", "text": "It is the same at every point in the path" },
+            { "id": "b", "text": "It is largest before the first component" },
+            { "id": "c", "text": "It is used up as it passes each component" },
+            { "id": "d", "text": "It splits equally at every component" }
+          ],
+          "correct_option_id": "a",
+          "explanation": "A series circuit has one path, so the same current passes every point. Charge is not used up; energy is transferred.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "q-circuits-2",
+          "prompt": "In a parallel circuit, what is the same across each branch?",
+          "options": [
+            { "id": "a", "text": "The current" },
+            { "id": "b", "text": "The resistance" },
+            { "id": "c", "text": "The voltage" },
+            { "id": "d", "text": "The charge stored" }
+          ],
+          "correct_option_id": "c",
+          "explanation": "Parallel branches are connected across the same two points, so they share the same voltage. Branch currents can differ and add to the total.",
+          "difficulty": "medium"
+        }
+      ],
+      "challenge": "Two 6 ohm resistors are connected in series to a 12 V supply. The total resistance is 12 ohms, so the current is 1 A. Work out what happens to the current if the same resistors are connected in parallel instead, where the total resistance is 3 ohms."
+    }
+  ]
+}
