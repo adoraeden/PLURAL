@@ -176,7 +176,7 @@ export function LessonPage() {
             {showReadAloud ? <ReadAloud text={readAloudText} /> : null}
           </div>
 
-          <div className="mt-4">
+          <div className="mt-4 lesson-content">
             {format === 'steps' ? (
               <ol className="space-y-4">
                 {content.steps.map((step, index) => (
