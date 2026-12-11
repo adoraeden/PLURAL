@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -348,3 +348,8 @@
 :root[data-quiet="true"] .landing-sticker,:root[data-quiet="true"] .art-spark,:root[data-quiet="true"] .art-orbit{display:none}
 @media(max-width:900px){.demo-page,.about-page,.teacher-page,.access-page{width:min(100% - 2rem,1500px)}.demo-profile-grid{grid-template-columns:1fr 1fr}.about-pillars{grid-template-columns:1fr}.about-problem,.about-compare{grid-template-columns:1fr;gap:1rem}.tour-launch{right:1rem}.teacher-role-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.demo-page,.about-page,.teacher-page,.access-page{width:min(100% - 1.25rem,1500px);padding-top:1.3rem}.demo-profile-grid{grid-template-columns:1fr}.demo-profile{min-height:0}.teacher-demo-strip{align-items:flex-start;flex-direction:column}.about-hero{padding:1.5rem;border-radius:24px}.about-problem{padding:2rem .2rem}.about-approach,.about-video{padding:1.3rem}.about-compare{padding:2rem .2rem}.access-setting,.access-toggle{align-items:flex-start;flex-direction:column;gap:.7rem}.access-choice-row{grid-template-columns:1fr}.tour-actions{align-items:stretch;flex-direction:column-reverse}.tour-actions>div{justify-content:flex-end}.tour-skip{align-self:flex-start}}
+
+:root[data-reader-font="dyslexia"] body { font-family:"Atkinson Hyperlegible","Arial",sans-serif; letter-spacing:.015em; }
+:root[data-focus-line="true"] body::after { content:""; position:fixed; z-index:20; left:0; right:0; top:52vh; height:2.4rem; border-block:1px solid rgba(103,72,215,.38); background:rgba(255,214,107,.10); pointer-events:none; }
+:root[data-quiet="true"] .landing-hero,:root[data-quiet="true"] .welcome-banner,:root[data-quiet="true"] .topic-hero { background:var(--app-surface); }
+:root[data-quiet="true"] .landing-blob,:root[data-quiet="true"] .landing-note { display:none; }
