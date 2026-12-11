@@ -96,6 +96,6 @@ export function PhotosynthesisPage() {
         <div><span className="topic-kicker">READY TO CHECK?</span><h2>Want to see what you understood?</h2><p>Try a few questions. If something is tricky, PLURAL can help you explore the idea in another way.</p></div>
         <Link to="/assessment" className="topic-cta">Try a practice activity <span aria-hidden="true">→</span></Link>
       </section>
-    </main>
+    </div>
   )
 }
