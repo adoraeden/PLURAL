@@ -12,8 +12,8 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 | M3 | Onboarding, lesson views, circuit description, read-aloud | ✅ Done | `61fbea6` |
 | M4 | Assessment, attempts, BKT integration | ✅ Done | `7d933fb` |
 | M5 | Recommendation, intervention, follow-up, progress | ✅ Done | `640140b` |
-| M6 | EXPRESS voice enhancement and accessibility pass | ⏳ Next | — |
-| M7 | Adaption dataset, estimate, run, written evidence | Planned | — |
+| M6 | EXPRESS voice enhancement and accessibility pass | ✅ Done | `aaef133` |
+| M7 | Adaption dataset, estimate, run, written evidence | ⏳ Next | — |
 | M8 | Evaluation write-up, architecture and accessibility docs | Planned | — |
 | M9 | Deployment hardening and cross-browser checks | Planned | — |
 | M10 | Demo assets and final submission checks | Planned | — |
@@ -32,6 +32,12 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 - Adaptive loop browser check: recommendation reason ("2 of your 2 answers on it were incorrect"),
   step-by-step intervention, completion gating, follow-up question, correct answer moving voltage
   from 18% to 52%, and a progress timeline that records the change.
+- EXPRESS browser check: voice answers stay behind an explicit start button, show what was heard,
+  match it to an option, and record only after confirmation. Matched, unmatched, retry, and
+  confirmation paths checked; removing the speech APIs shows the written fallback and keeps all
+  selection and keyboard answers.
+- Accessibility audit: Lighthouse accessibility score **100** on `/`, `/home`, `/assessment`,
+  `/next-step`, and `/progress`, with best-practice score 100 and valid `robots.txt`.
 - Synthetic BKT evaluation: 32,000 predictions, labelled synthetic, results committed.
 
 ## Phase rule
