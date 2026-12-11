@@ -34,6 +34,17 @@ experiments/   Reproducible BKT evaluation and Adaption dataset work
 docs/          Specification, architecture, accessibility, evaluation, Adaption evidence
 ```
 
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| `docs/spec.md` | Source-of-truth specification and hackathon constraints. |
+| `docs/architecture.md` | Services, data model, API surface, trust boundaries, rule thresholds. |
+| `docs/accessibility.md` | What is implemented, audit evidence, and what is not verified. |
+| `docs/evaluation.md` | Test coverage, browser journey checks, synthetic BKT results, limitations. |
+| `docs/adaption-experiment.md` | Dataset, estimate workflow, run record, and credit accounting. |
+| `PROGRESS.md` | Phase tracker with commit hashes. |
+
 ## Local development
 
 Requirements: Node.js 24+, Python 3.12+ (3.14 verified), Git.
