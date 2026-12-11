@@ -2,15 +2,49 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class HealthOut(BaseModel):
     status: str
     version: str
     database: str
+
+
+class ProfileUpdate(BaseModel):
+    """Voluntary presentation preferences. No diagnosis or medical data."""
+
+    text_scale: Literal[100, 115, 130] | None = None
+    high_contrast: bool | None = None
+    reduced_motion: bool | None = None
+    read_aloud: bool | None = None
+    preferred_explanation: Literal["structured", "simplified", "steps"] | None = None
+    response_mode: Literal["select", "voice"] | None = None
+
+
+class AccessibilityProfileOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    text_scale: int
+    high_contrast: bool
+    reduced_motion: bool
+    read_aloud: bool
+    preferred_explanation: str
+    response_mode: str
+
+
+class LearnerCreate(BaseModel):
+    display_name: str | None = Field(default=None, max_length=80)
+
+
+class LearnerOut(BaseModel):
+    id: str
+    display_name: str | None
+    created_at: datetime
+    profile: AccessibilityProfileOut
 
 
 class ConceptOut(BaseModel):

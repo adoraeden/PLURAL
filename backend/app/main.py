@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import __version__
 from .config import settings
 from .db import SessionLocal, init_db
-from .routers import health, learning
+from .routers import health, learners, learning
 from .services.seed import seed_content
 
 
@@ -40,4 +40,5 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
+app.include_router(learners.router)
 app.include_router(learning.router)
