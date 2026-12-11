@@ -1,0 +1,94 @@
+{
+  "note": "Synthetic demonstration data only. Not evidence of real-world learning gains and not derived from disabled students.",
+  "seed": 20261211,
+  "n_learners": 160,
+  "n_items_per_concept": 40,
+  "concepts": [
+    "current",
+    "voltage",
+    "resistance",
+    "ohms_law",
+    "simple_circuits"
+  ],
+  "parameters": {
+    "p_l0": 0.25,
+    "p_t": 0.15,
+    "p_g": 0.25,
+    "p_s": 0.1
+  },
+  "overall": {
+    "bkt": {
+      "accuracy": 0.8452,
+      "brier": 0.1187,
+      "log_loss": 0.3922
+    },
+    "baseline": {
+      "accuracy": 0.7939,
+      "brier": 0.1564,
+      "log_loss": 0.4877
+    }
+  },
+  "per_concept": {
+    "current": {
+      "bkt": {
+        "accuracy": 0.8466,
+        "brier": 0.118,
+        "log_loss": 0.3906
+      },
+      "baseline": {
+        "accuracy": 0.7936,
+        "brier": 0.1557,
+        "log_loss": 0.4855
+      }
+    },
+    "voltage": {
+      "bkt": {
+        "accuracy": 0.8394,
+        "brier": 0.1232,
+        "log_loss": 0.403
+      },
+      "baseline": {
+        "accuracy": 0.778,
+        "brier": 0.1654,
+        "log_loss": 0.5087
+      }
+    },
+    "resistance": {
+      "bkt": {
+        "accuracy": 0.8459,
+        "brier": 0.1164,
+        "log_loss": 0.3855
+      },
+      "baseline": {
+        "accuracy": 0.8008,
+        "brier": 0.1535,
+        "log_loss": 0.4802
+      }
+    },
+    "ohms_law": {
+      "bkt": {
+        "accuracy": 0.8417,
+        "brier": 0.12,
+        "log_loss": 0.3956
+      },
+      "baseline": {
+        "accuracy": 0.7978,
+        "brier": 0.154,
+        "log_loss": 0.4826
+      }
+    },
+    "simple_circuits": {
+      "bkt": {
+        "accuracy": 0.8522,
+        "brier": 0.116,
+        "log_loss": 0.3864
+      },
+      "baseline": {
+        "accuracy": 0.7992,
+        "brier": 0.1534,
+        "log_loss": 0.4818
+      }
+    }
+  },
+  "n_predictions": 32000
+}
