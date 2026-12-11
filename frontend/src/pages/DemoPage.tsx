@@ -40,5 +40,5 @@ export function DemoPage() {
     </article>)}</div>
     <section className="teacher-demo-strip"><div><span className="section-kicker">FOR EDUCATORS</span><h2>Explore the teacher view.</h2><p>See how different teaching roles could use learner progress and accessible content in a demonstration workspace.</p></div><Link to="/teacher-demo">Open teacher demo →</Link></section>
     {error ? <p role="alert" className="demo-error">{error}</p> : null}
-  </main>
+  </div>
 }
