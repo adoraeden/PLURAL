@@ -107,6 +107,18 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="learner-preference-strip" aria-label="Your current learning preferences">
+        <div><p className="section-kicker">YOUR LEARNING SETUP</p><h2>Set up to learn your way</h2><p>These preferences shape how PLURAL presents lessons and offers support. You can change them whenever you need.</p></div>
+        <div className="preference-chips">
+          <span>📖 {learner?.profile.preferred_explanation === 'steps' ? 'Step-by-step' : learner?.profile.preferred_explanation === 'simplified' ? 'Simplified' : 'Structured'} explanations</span>
+          <span>🔠 {learner?.profile.text_scale ?? 100}% text size</span>
+          {learner?.profile.read_aloud ? <span>🔊 Read-aloud available</span> : null}
+          {learner?.profile.response_mode === 'voice' ? <span>🎙 Voice answers offered</span> : <span>⌨️ On-screen answers</span>}
+          {learner?.profile.high_contrast ? <span>◐ High contrast</span> : null}
+        </div>
+        <Link to="/accessibility">Adjust preferences →</Link>
+      </section>
+
       <section id="subjects" className="subject-section" aria-labelledby="subjects-heading">
         <div className="section-heading">
           <div>
