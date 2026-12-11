@@ -14,11 +14,14 @@
   --color-brand-soft: #e9eeff;
   --color-warm: #8a4b12;
   --color-success: #1c6b3c;
+  --color-danger: #a11b12;
+  --color-danger-soft: #fdecea;
 }
 
 @layer base {
   html {
-    font-size: 112.5%; /* 18px base for comfortable reading */
+    /* 18px base, adjusted by the learner's saved text-size preference. */
+    font-size: calc(112.5% * var(--text-scale, 1));
     scroll-behavior: smooth;
   }
 
@@ -87,4 +90,32 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Learner-selected contrast, independent of the operating system setting. */
+:root[data-contrast="high"] {
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #000000;
+  --color-ink-soft: #1a1a1a;
+  --color-line: #000000;
+  --color-brand: #0033b3;
+  --color-brand-dark: #002078;
+  --color-brand-soft: #e6ecff;
+  --color-danger: #7a0d06;
+  --color-danger-soft: #ffe9e7;
+}
+
+/* Learner-selected motion preference. */
+:root[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
