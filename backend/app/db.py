@@ -9,10 +9,25 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import settings
 
-_is_sqlite = settings.database_url.startswith("sqlite")
+def normalise_database_url(url: str) -> str:
+    """Point plain Postgres URLs at the installed psycopg 3 driver.
+
+    Supabase and Render hand out ``postgresql://`` URLs. SQLAlchemy would look
+    for psycopg2 for that scheme; PLURAL installs psycopg 3, so make the driver
+    explicit. SQLite and already-qualified URLs are left untouched.
+    """
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    return url
+
+
+_database_url = normalise_database_url(settings.database_url)
+_is_sqlite = _database_url.startswith("sqlite")
 
 engine = create_engine(
-    settings.database_url,
+    _database_url,
     connect_args={"check_same_thread": False} if _is_sqlite else {},
     pool_pre_ping=True,
 )

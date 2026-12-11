@@ -43,6 +43,7 @@ docs/          Specification, architecture, accessibility, evaluation, Adaption 
 | `docs/accessibility.md` | What is implemented, audit evidence, and what is not verified. |
 | `docs/evaluation.md` | Test coverage, browser journey checks, synthetic BKT results, limitations. |
 | `docs/adaption-experiment.md` | Dataset, estimate workflow, run record, and credit accounting. |
+| `docs/deployment.md` | Vercel, Render, and Supabase setup, verification checklist, fallback. |
 | `PROGRESS.md` | Phase tracker with commit hashes. |
 
 ## Local development

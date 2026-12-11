@@ -14,8 +14,8 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 | M5 | Recommendation, intervention, follow-up, progress | ✅ Done | `640140b` |
 | M6 | EXPRESS voice enhancement and accessibility pass | ✅ Done | `aaef133` |
 | M7 | Adaption dataset, estimate, run, written evidence | 🟡 Prepared; estimate pending | — |
-| M8 | Evaluation write-up, architecture and accessibility docs | Planned | — |
-| M9 | Deployment hardening and cross-browser checks | Planned | — |
+| M8 | Evaluation write-up, architecture and accessibility docs | ✅ Done | `0e2eee2` |
+| M9 | Deployment hardening and cross-browser checks | 🟡 Configs ready; deployment pending | — |
 | M10 | Demo assets and final submission checks | Planned | — |
 
 ## Verified so far
@@ -41,6 +41,9 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 - Adaption preparation: a deterministic generator builds 10 reviewed examples across 5 concepts
   (CSV + JSONL + manifest with SHA-256), and `docs/adaption-experiment.md` records the honest
   pending state. No estimate requested and no credits spent yet.
+- Docs: architecture, accessibility evidence and gaps, evaluation, and a deployment runbook are
+  committed. Deployment configs (`render.yaml`, `vercel.json`) and the psycopg 3 URL handling are
+  tested locally; no live deployment yet.
 - Synthetic BKT evaluation: 32,000 predictions, labelled synthetic, results committed.
 
 ## Phase rule
