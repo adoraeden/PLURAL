@@ -121,12 +121,12 @@ export function HomePage() {
             <article key={subject.name} className={`subject-card ${subject.color}`}>
               <div className="subject-card-top">
                 <span className="subject-illustration" aria-hidden="true">{subject.icon}</span>
-                <span className={`subject-status ${subject.active ? 'status-ready' : ''}`}>{subject.status}</span>
+                <span className={`subject-status ${'active' in subject && subject.active ? 'status-ready' : ''}`}>{subject.status}</span>
               </div>
               <h3>{subject.name}</h3>
               <p>{subject.description}</p>
               <span className="subject-topics">{subject.topics}</span>
-              {subject.active ? (
+              {'active' in subject && subject.active ? (
                 <a href="#physics-learning" className="subject-action">Explore physics <span aria-hidden="true">↗</span></a>
               ) : (
                 <span className="subject-action subject-coming">More adventures coming <span aria-hidden="true">✦</span></span>
