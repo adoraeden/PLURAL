@@ -5,14 +5,52 @@ import { api, ApiError } from '../lib/api'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Concept, LessonSummary } from '../lib/types'
 
-const formatLabels: Record<string, string> = {
-  structured: 'Structured explanations',
-  simplified: 'Simplified explanations',
-  steps: 'Step-by-step explanations',
-}
+const subjects = [
+  {
+    name: 'Science',
+    description: 'Discover the world around you.',
+    icon: '🌱',
+    color: 'subject-mint',
+    topics: 'Plants · Living things · Our planet',
+    status: 'Explore soon',
+  },
+  {
+    name: 'Physics',
+    description: 'See how things move, work and connect.',
+    icon: '⚡',
+    color: 'subject-lilac',
+    topics: 'Electricity · Forces · Light',
+    status: 'Ready to explore',
+    active: true,
+  },
+  {
+    name: 'Mathematics',
+    description: 'Play with patterns, numbers and shapes.',
+    icon: '🧩',
+    color: 'subject-peach',
+    topics: 'Numbers · Fractions · Geometry',
+    status: 'Explore soon',
+  },
+  {
+    name: 'Biology',
+    description: 'Meet the tiny and mighty parts of life.',
+    icon: '🦋',
+    color: 'subject-sky',
+    topics: 'Photosynthesis · Cells · Human body',
+    status: 'Explore soon',
+  },
+  {
+    name: 'Chemistry',
+    description: 'Find out what everything is made of.',
+    icon: '🧪',
+    color: 'subject-lemon',
+    topics: 'Atoms · Materials · Reactions',
+    status: 'Explore soon',
+  },
+] as const
 
 export function HomePage() {
-  usePageTitle('Learning home')
+  usePageTitle('Discover and learn')
   const { learner } = useLearner()
   const [concepts, setConcepts] = useState<Concept[]>([])
   const [lessons, setLessons] = useState<LessonSummary[]>([])
@@ -32,186 +70,128 @@ export function HomePage() {
       })
       .catch((caught: unknown) => {
         if (active) {
-          setError(
-            caught instanceof ApiError
-              ? caught.message
-              : 'The curriculum could not be loaded.',
-          )
+          setError(caught instanceof ApiError ? caught.message : 'The learning library could not be loaded.')
         }
       })
       .finally(() => {
-        if (active) {
-          setLoading(false)
-        }
+        if (active) setLoading(false)
       })
-    return () => {
-      active = false
-    }
+    return () => { active = false }
   }, [])
 
   useEffect(() => load(), [load])
 
-  const conceptById = new Map(concepts.map((concept) => [concept.id, concept]))
-  const lessonByConcept = new Map(
-    lessons.map((lesson) => [lesson.concept_id, lesson]),
-  )
-  const supportSummary = learner
-    ? [
-        formatLabels[learner.profile.preferred_explanation],
-        `Text ${learner.profile.text_scale}%`,
-        learner.profile.read_aloud ? 'Read aloud available' : 'Read aloud off',
-        learner.profile.response_mode === 'voice'
-          ? 'Voice answers offered'
-          : null,
-        learner.profile.high_contrast ? 'High contrast' : null,
-        learner.profile.reduced_motion ? 'Reduced motion' : null,
-      ]
-        .filter(Boolean)
-        .join(' · ')
-    : ''
+  const lessonByConcept = new Map(lessons.map((lesson) => [lesson.concept_id, lesson]))
+  const firstLesson = lessons[0]
 
   return (
-    <section
-      aria-labelledby="home-heading"
-      className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16"
-    >
-      <p className="text-sm font-bold tracking-[0.16em] text-brand">
-        ELECTRICITY
-      </p>
-      <h1
-        id="home-heading"
-        className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
-      >
-        {learner?.display_name
-          ? `Welcome back, ${learner.display_name}.`
-          : 'Welcome back.'}
-      </h1>
-      <p className="mt-4 max-w-2xl text-ink-soft">
-        Five concepts, one short assessment, and a next step based on what you
-        actually understand. Start anywhere, but the prerequisite notes show the
-        foundations.
-      </p>
+    <div className="learning-home">
+      <section className="welcome-banner" aria-labelledby="home-heading">
+        <div className="welcome-copy">
+          <span className="eyebrow-pill"><span aria-hidden="true">✦</span> YOUR SPACE TO EXPLORE</span>
+          <h1 id="home-heading">
+            {learner?.display_name ? <>Hey {learner.display_name},<br />what are we curious about today?</> : <>What are we<br />curious about today?</>}
+          </h1>
+          <p>Big ideas, little steps, and lots of ways to make learning yours.</p>
+          <a href="#subjects" className="welcome-button">Explore subjects <span aria-hidden="true">↓</span></a>
+        </div>
+        <div className="welcome-art" aria-hidden="true">
+          <div className="art-sun">✦</div>
+          <div className="art-orbit orbit-one" />
+          <div className="art-orbit orbit-two" />
+          <div className="art-book">📚</div>
+          <div className="art-spark spark-one">✳</div>
+          <div className="art-spark spark-two">✦</div>
+          <div className="art-note">LEARN<br />YOUR WAY</div>
+        </div>
+      </section>
 
-      {learner ? (
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section id="subjects" className="subject-section" aria-labelledby="subjects-heading">
+        <div className="section-heading">
           <div>
-            <p className="text-sm font-semibold text-ink">Your support settings</p>
-            <p className="mt-1 text-sm text-ink-soft">{supportSummary}</p>
+            <p className="section-kicker">PICK YOUR ADVENTURE</p>
+            <h2 id="subjects-heading">What would you like to explore?</h2>
+            <p className="section-description">Choose a subject. There is more than one way to understand every idea.</p>
           </div>
-          <Link
-            to="/settings"
-            className="font-semibold text-ink underline underline-offset-4 hover:text-brand-dark"
-          >
-            Adjust settings
-          </Link>
+          <span className="subject-count">5 subject worlds</span>
         </div>
-      ) : null}
 
-      <div className="mt-10 flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="text-2xl font-bold text-ink">Your electricity journey</h2>
-        {lessons[0] ? (
-          <Link
-            to={`/lessons/${lessons[0].concept_id}`}
-            className="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
-          >
-            Start with lesson one
-          </Link>
+        <div className="subject-grid">
+          {subjects.map((subject) => (
+            <article key={subject.name} className={`subject-card ${subject.color}`}>
+              <div className="subject-card-top">
+                <span className="subject-illustration" aria-hidden="true">{subject.icon}</span>
+                <span className={`subject-status ${subject.active ? 'status-ready' : ''}`}>{subject.status}</span>
+              </div>
+              <h3>{subject.name}</h3>
+              <p>{subject.description}</p>
+              <span className="subject-topics">{subject.topics}</span>
+              {subject.active ? (
+                <a href="#physics-learning" className="subject-action">Explore physics <span aria-hidden="true">↗</span></a>
+              ) : (
+                <span className="subject-action subject-coming">More adventures coming <span aria-hidden="true">✦</span></span>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="physics-learning" className="featured-learning" aria-labelledby="featured-heading">
+        <div className="featured-heading">
+          <div>
+            <p className="section-kicker">READY WHEN YOU ARE</p>
+            <h2 id="featured-heading">Your physics adventure</h2>
+            <p>Start with electricity and discover how the world lights up.</p>
+          </div>
+          <span className="featured-doodle" aria-hidden="true">⚡</span>
+        </div>
+
+        {loading ? <p role="status" className="mt-5">Getting your learning activities ready…</p> : null}
+        {error ? (
+          <div role="alert" className="mt-5 rounded-2xl border border-danger bg-danger-soft p-5 text-danger">
+            <p>{error}</p>
+            <button type="button" onClick={load} className="mt-2 font-bold underline">Try again</button>
+          </div>
         ) : null}
-      </div>
 
-      {loading ? (
-        <p role="status" className="mt-6 text-ink-soft">
-          Loading the electricity concepts…
-        </p>
-      ) : null}
-
-      {error ? (
-        <div
-          role="alert"
-          className="mt-6 rounded-xl border border-danger bg-danger-soft p-4 text-danger"
-        >
-          <p>{error}</p>
-          <button
-            type="button"
-            onClick={load}
-            className="mt-3 font-semibold underline underline-offset-4"
-          >
-            Try again
-          </button>
-        </div>
-      ) : null}
-
-      {!loading && !error ? (
-        <ol className="mt-4 list-none space-y-0 p-0">
-          {concepts.map((concept, index) => {
-            const lesson = lessonByConcept.get(concept.id)
-            const prerequisiteTitles = concept.prerequisites
-              .map((id) => conceptById.get(id)?.title)
-              .filter(Boolean)
-              .join(', ')
-            return (
-              <li
-                key={concept.id}
-                className="grid gap-3 border-t border-line py-6 sm:grid-cols-[3rem_1fr_auto] sm:items-start sm:gap-6"
-              >
-                <span className="text-sm font-bold tabular-nums text-ink-soft">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold text-ink">{concept.title}</h3>
-                  <p className="mt-1 max-w-xl text-ink-soft">{concept.summary}</p>
-                  <p className="mt-2 text-sm text-ink-soft">
-                    <span className="font-semibold text-ink">Builds on:</span>{' '}
-                    {prerequisiteTitles || 'No earlier concept'}
-                  </p>
+        {!loading && !error ? (
+          <>
+            {firstLesson ? (
+              <div className="continue-card">
+                <div className="continue-icon" aria-hidden="true">💡</div>
+                <div className="continue-copy">
+                  <span className="mini-label">START HERE</span>
+                  <h3>{firstLesson.title}</h3>
+                  <p>A friendly first step into electricity. Learn at your own pace and choose how explanations work for you.</p>
                 </div>
-                <div className="sm:pt-1">
-                  {lesson ? (
-                    <Link
-                      to={`/lessons/${concept.id}`}
-                      className="inline-flex rounded-lg border border-line bg-surface px-4 py-2 font-semibold text-ink no-underline hover:border-ink-soft"
-                      aria-label={`Open lesson: ${lesson.title}`}
-                    >
-                      Open lesson
-                    </Link>
-                  ) : (
-                    <span className="text-sm text-ink-soft">Lesson coming soon</span>
-                  )}
-                </div>
-              </li>
-            )
-          })}
-        </ol>
-      ) : null}
+                <Link to={`/lessons/${firstLesson.concept_id}`} className="continue-button">Open learning space <span aria-hidden="true">→</span></Link>
+              </div>
+            ) : null}
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <section className="rounded-2xl border border-line bg-surface p-6">
-          <h2 className="text-xl font-bold text-ink">Your next step</h2>
-          <p className="mt-2 text-ink-soft">
-            PLURAL uses your assessment answers, mastery estimates, and the
-            prerequisite order to choose one activity and explain why.
-          </p>
-          <Link
-            to="/next-step"
-            className="mt-4 inline-flex rounded-lg bg-brand px-5 py-3 font-semibold text-white no-underline hover:bg-brand-dark"
-          >
-            Get your next step
-          </Link>
-        </section>
-        <section className="rounded-2xl border border-line bg-surface p-6">
-          <h2 className="text-xl font-bold text-ink">Your progress</h2>
-          <p className="mt-2 text-ink-soft">
-            See every concept&rsquo;s estimated mastery, the timeline of
-            changes, and the support activities you have completed.
-          </p>
-          <Link
-            to="/progress"
-            className="mt-4 inline-flex rounded-lg border border-line bg-paper px-5 py-3 font-semibold text-ink no-underline hover:border-ink-soft"
-          >
-            View your progress
-          </Link>
-        </section>
-      </div>
-    </section>
+            <div className="concept-grid">
+              {concepts.map((concept, index) => {
+                const lesson = lessonByConcept.get(concept.id)
+                return (
+                  <article className="concept-card" key={concept.id}>
+                    <span className="concept-number">{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>{concept.title}</h3>
+                      <p>{concept.summary}</p>
+                      {lesson ? <Link to={`/lessons/${concept.id}`}>Explore this idea <span aria-hidden="true">↗</span></Link> : <span className="text-sm text-ink-soft">Activity coming soon</span>}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </>
+        ) : null}
+      </section>
+
+      <section className="learning-reminder" aria-label="A note about learning">
+        <span aria-hidden="true">🌈</span>
+        <p><strong>Your pace. Your way.</strong> You can change how PLURAL looks, sounds and responds whenever you need to.</p>
+        <Link to="/settings">Make it yours <span aria-hidden="true">→</span></Link>
+      </section>
+    </div>
   )
 }
