@@ -13,7 +13,7 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 | M4 | Assessment, attempts, BKT integration | ✅ Done | `7d933fb` |
 | M5 | Recommendation, intervention, follow-up, progress | ✅ Done | `640140b` |
 | M6 | EXPRESS voice enhancement and accessibility pass | ✅ Done | `aaef133` |
-| M7 | Adaption dataset, estimate, run, written evidence | ⏳ Next | — |
+| M7 | Adaption dataset, estimate, run, written evidence | 🟡 Prepared; estimate pending | — |
 | M8 | Evaluation write-up, architecture and accessibility docs | Planned | — |
 | M9 | Deployment hardening and cross-browser checks | Planned | — |
 | M10 | Demo assets and final submission checks | Planned | — |
@@ -38,6 +38,9 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
   selection and keyboard answers.
 - Accessibility audit: Lighthouse accessibility score **100** on `/`, `/home`, `/assessment`,
   `/next-step`, and `/progress`, with best-practice score 100 and valid `robots.txt`.
+- Adaption preparation: a deterministic generator builds 10 reviewed examples across 5 concepts
+  (CSV + JSONL + manifest with SHA-256), and `docs/adaption-experiment.md` records the honest
+  pending state. No estimate requested and no credits spent yet.
 - Synthetic BKT evaluation: 32,000 predictions, labelled synthetic, results committed.
 
 ## Phase rule

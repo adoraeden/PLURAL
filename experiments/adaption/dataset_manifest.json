@@ -1,0 +1,25 @@
+{
+  "source": "backend/app/content/electricity.json",
+  "subject": "electricity",
+  "example_count": 10,
+  "concept_count": 5,
+  "fields": [
+    "example_id",
+    "subject",
+    "concept_id",
+    "original_content",
+    "simplified_explanation",
+    "step_by_step_explanation",
+    "screen_reader_description",
+    "visual_relationship_description",
+    "question",
+    "expected_answer",
+    "difficulty",
+    "accessibility_format",
+    "quality_notes"
+  ],
+  "generator": "experiments/adaption/prepare_dataset.py",
+  "sha256": "7c07ab1f95107268564b7c7e11677cea0873dd94b1ac468d06155e952f2bcfea",
+  "status": "prepared; Adaption estimate not yet requested",
+  "note": "Reviewed examples for an offline content-quality experiment. Not validated accessibility content and not runtime training data."
+}
