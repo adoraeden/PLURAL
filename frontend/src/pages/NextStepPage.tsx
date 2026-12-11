@@ -6,8 +6,10 @@ import {
 } from 'react'
 import { Link } from 'react-router-dom'
 import { ReadAloud } from '../components/ReadAloud'
+import { VoiceAnswer } from '../components/VoiceAnswer'
 import { useLearner } from '../context/LearnerContext'
 import { api, ApiError } from '../lib/api'
+import { speechRecognitionSupported } from '../lib/speech'
 import { usePageTitle } from '../lib/usePageTitle'
 import { ruleLabels } from '../lib/labels'
 import type {
@@ -240,6 +242,8 @@ export function NextStepPage() {
   const conceptTitle =
     recommendation.concept?.title ?? assignment?.concept_title ?? 'this concept'
   const mastery = recommendation.p_mastery
+  const voiceAvailable =
+    learner?.profile.response_mode === 'voice' && speechRecognitionSupported()
 
   const spokenText = intervention
     ? [
@@ -445,6 +449,15 @@ export function NextStepPage() {
                   </label>
                 ))}
               </div>
+              {voiceAvailable ? (
+                <VoiceAnswer
+                  options={followUp.question.options}
+                  onSelect={(optionId) => {
+                    setAnswer(optionId)
+                    setNeedsAnswer(false)
+                  }}
+                />
+              ) : null}
               {needsAnswer ? (
                 <p className="mt-3 text-sm font-bold text-danger">
                   Choose an answer before submitting.

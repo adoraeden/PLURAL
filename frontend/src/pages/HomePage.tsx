@@ -60,6 +60,9 @@ export function HomePage() {
         formatLabels[learner.profile.preferred_explanation],
         `Text ${learner.profile.text_scale}%`,
         learner.profile.read_aloud ? 'Read aloud available' : 'Read aloud off',
+        learner.profile.response_mode === 'voice'
+          ? 'Voice answers offered'
+          : null,
         learner.profile.high_contrast ? 'High contrast' : null,
         learner.profile.reduced_motion ? 'Reduced motion' : null,
       ]

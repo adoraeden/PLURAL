@@ -6,8 +6,10 @@ import {
   type KeyboardEvent,
 } from 'react'
 import { Link } from 'react-router-dom'
+import { VoiceAnswer } from '../components/VoiceAnswer'
 import { useLearner } from '../context/LearnerContext'
 import { api, ApiError } from '../lib/api'
+import { speechRecognitionSupported } from '../lib/speech'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Assessment, AssessmentResult, Question } from '../lib/types'
 
@@ -102,6 +104,9 @@ export function AssessmentPage() {
 
   const total = assessment?.questions.length ?? 0
   const answered = Object.keys(answers).length
+
+  const voicePreferred = learner?.profile.response_mode === 'voice'
+  const voiceAvailable = voicePreferred && speechRecognitionSupported()
 
   function selectAnswer(questionId: string, optionId: string) {
     setAnswers((current) => ({ ...current, [questionId]: optionId }))
@@ -395,6 +400,21 @@ export function AssessmentPage() {
         </p>
       </div>
 
+      {voicePreferred ? (
+        <div className="mt-4 rounded-xl border border-line bg-surface p-4 text-sm">
+          <p className="font-semibold text-ink">
+            {voiceAvailable
+              ? 'Voice answers are on'
+              : 'Voice answers are not available in this browser'}
+          </p>
+          <p className="mt-1 text-ink-soft">
+            {voiceAvailable
+              ? 'Each question has an “Answer by voice” button. Say the option number, confirm the match, and the answer is recorded only after you confirm. Selection and keyboard answers still work everywhere.'
+              : 'This browser does not provide speech recognition. Every question still works with the on-screen options, arrow keys, and number shortcuts.'}
+          </p>
+        </div>
+      ) : null}
+
       {showMissing ? (
         <div
           role="alert"
@@ -494,6 +514,14 @@ export function AssessmentPage() {
                         </label>
                       ))}
                     </div>
+                    {voiceAvailable ? (
+                      <VoiceAnswer
+                        options={question.options}
+                        onSelect={(optionId) =>
+                          selectAnswer(question.id, optionId)
+                        }
+                      />
+                    ) : null}
                     {unanswered ? (
                       <p className="mt-3 text-sm font-bold text-danger">
                         Choose an answer before submitting.

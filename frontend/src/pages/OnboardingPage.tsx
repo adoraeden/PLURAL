@@ -3,7 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ApiError } from '../lib/api'
 import { useLearner } from '../context/LearnerContext'
 import { usePageTitle } from '../lib/usePageTitle'
-import type { ExplanationFormat, ProfileUpdate } from '../lib/types'
+import type {
+  ExplanationFormat,
+  ProfileUpdate,
+  ResponseMode,
+} from '../lib/types'
 
 const formatOptions: {
   value: ExplanationFormat
@@ -33,6 +37,25 @@ const textSizes = [
   { value: 130, label: 'Largest' },
 ] as const
 
+const responseOptions: {
+  value: ResponseMode
+  label: string
+  description: string
+}[] = [
+  {
+    value: 'select',
+    label: 'Choose on screen',
+    description:
+      'Select an answer with a pointer, or use the number and arrow keys. This works in every browser.',
+  },
+  {
+    value: 'voice',
+    label: 'Offer voice answers',
+    description:
+      'Adds a speak-an-answer button to each question. You always confirm the match before the answer counts, and on-screen selection still works.',
+  },
+]
+
 export function OnboardingPage() {
   const { learner, loading, createLearner, saveProfile, clearLearner } =
     useLearner()
@@ -47,6 +70,7 @@ export function OnboardingPage() {
   const [readAloud, setReadAloud] = useState(false)
   const [highContrast, setHighContrast] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [responseMode, setResponseMode] = useState<ResponseMode>('select')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -60,6 +84,7 @@ export function OnboardingPage() {
     setReadAloud(learner.profile.read_aloud)
     setHighContrast(learner.profile.high_contrast)
     setReducedMotion(learner.profile.reduced_motion)
+    setResponseMode(learner.profile.response_mode)
   }, [learner])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -73,6 +98,7 @@ export function OnboardingPage() {
       read_aloud: readAloud,
       high_contrast: highContrast,
       reduced_motion: reducedMotion,
+      response_mode: responseMode,
     }
 
     try {
@@ -279,12 +305,46 @@ export function OnboardingPage() {
           </label>
         </fieldset>
 
+        <fieldset className="space-y-3">
+          <legend className="text-lg font-bold text-ink">
+            How do you prefer to answer?
+          </legend>
+          <p className="text-sm text-ink-soft">
+            This changes what the assessment offers first. Every question keeps
+            the on-screen options, so you are never locked into one method.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {responseOptions.map((option) => (
+              <label
+                key={option.value}
+                className="flex cursor-pointer flex-col gap-2 rounded-xl border border-line bg-surface p-4 has-[:checked]:border-brand has-[:checked]:bg-brand-soft"
+              >
+                <span className="flex items-center gap-3 font-semibold text-ink">
+                  <input
+                    type="radio"
+                    name="responseMode"
+                    value={option.value}
+                    checked={responseMode === option.value}
+                    onChange={() => setResponseMode(option.value)}
+                    className="h-5 w-5 accent-brand"
+                  />
+                  {option.label}
+                </span>
+                <span className="text-sm text-ink-soft">{option.description}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <div className="rounded-xl border border-line bg-surface p-5 text-sm text-ink-soft">
-          <p className="font-semibold text-ink">Answer method</p>
+          <p className="font-semibold text-ink">About voice answers</p>
           <p className="mt-2">
-            Answers use on-screen selection in this build, with keyboard
-            shortcuts. Spoken answers arrive with the assessment phase and will
-            always require confirmation before they count.
+            Voice answers use the speech recognition built into your browser.
+            The microphone only listens after you press the button, and nothing
+            is submitted until you confirm what was heard. If speech recognition
+            is unavailable, the written options still work. PLURAL does not
+            record audio, and this is not a substitute for a communication aid
+            or an AAC system.
           </p>
         </div>
 
