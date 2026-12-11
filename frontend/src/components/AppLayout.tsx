@@ -77,6 +77,7 @@ export function AppLayout() {
           {learner ? (
             <nav aria-label="Main navigation" className="primary-nav">
               <NavLink to="/home" end className={navClass}>Discover</NavLink>
+              <NavLink to="/next-step" className={navClass}>My learning</NavLink>
               <NavLink to="/assessment" className={navClass}>Practice</NavLink>
               <NavLink to="/progress" className={navClass}>My progress</NavLink>
               <NavLink to="/settings" className={navClass}>Accessibility</NavLink>
