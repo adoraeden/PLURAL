@@ -8,8 +8,8 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 | --- | --- | --- | --- |
 | M0a | Foundation: repo, accessible shell, FastAPI health check | ✅ Done | `29f7a4a` |
 | M1 | Bayesian Knowledge Tracing + tests + synthetic evaluation | ✅ Done | `69e1718` |
-| M2 | Database schema, seeded electricity content, read APIs | ⏳ Next | — |
-| M3 | Onboarding, lesson views, circuit description, read-aloud | Planned | — |
+| M2 | Database schema, seeded electricity content, read APIs | ✅ Done | `3affcaa` |
+| M3 | Onboarding, lesson views, circuit description, read-aloud | ⏳ Next | — |
 | M4 | Assessment, attempts, BKT integration | Planned | — |
 | M5 | Recommendation, intervention, follow-up, progress | Planned | — |
 | M6 | EXPRESS voice enhancement and accessibility pass | Planned | — |
@@ -20,7 +20,8 @@ Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
 
 ## Verified so far
 
-- `backend`: 21 tests passing (`pytest`), including the health endpoint and BKT formulas.
+- `backend`: 26 tests passing (`pytest`), including BKT formulas, prerequisite graph,
+  lesson formats, and an assessment that never exposes the answer key.
 - `frontend`: production build and lint pass; semantic shell with skip link, landmarks, visible
   focus, and reduced-motion handling.
 - Synthetic BKT evaluation: 32,000 predictions, labelled synthetic, results committed.
