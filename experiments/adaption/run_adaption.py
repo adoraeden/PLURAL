@@ -106,13 +106,16 @@ def main() -> None:
 
     record["status"] = "started"
     record["run_id"] = getattr(run, "run_id", None)
+    # The adapt response reports the reserved credit cost even for a real run.
+    record["actual_credits"] = float(
+        getattr(run, "estimated_credits_consumed", 0) or 0
+    )
     RUN_JSON.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(f"run started: {record['run_id']}")
 
     try:
         status = client.datasets.wait_for_completion(dataset_id, timeout=3600)
         record["status"] = status.status
-        record["actual_credits"] = getattr(status, "credits_consumed", None)
         if status.status == "failed":
             error = status.error_data
             record["error"] = (error and error.message) or "unknown error"

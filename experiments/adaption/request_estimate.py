@@ -11,6 +11,7 @@ Usage::
 
 from __future__ import annotations
 
+import csv
 import json
 from datetime import datetime, timezone
 
@@ -42,6 +43,11 @@ def main() -> None:
             "dataset.csv is missing. Run prepare_dataset.py first."
         )
 
+    with DATASET_CSV.open(encoding="utf-8", newline="") as handle:
+        expected_rows = sum(1 for _ in csv.DictReader(handle))
+    if expected_rows == 0:
+        raise SystemExit("dataset.csv has no rows")
+
     client = Adaption(api_key=key)
 
     dataset = client.datasets.upload_file(str(DATASET_CSV))
@@ -53,6 +59,10 @@ def main() -> None:
         error = status.error_data
         message = (error and error.message) or "unknown error"
         raise SystemExit(f"dataset import failed: {message}")
+    if status.row_count != expected_rows:
+        raise SystemExit(
+            f"imported {status.row_count} rows but dataset.csv has {expected_rows}"
+        )
     print(f"imported rows: {status.row_count}")
 
     estimate = client.datasets.adapt(
