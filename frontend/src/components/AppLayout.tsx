@@ -1,31 +1,49 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLearner } from '../context/LearnerContext'
 
 function BrandMark() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 40 32"
-      className="h-8 w-10"
-      fill="currentColor"
-    >
-      <rect x="2" y="10" width="8" height="20" rx="2" />
-      <rect x="16" y="4" width="8" height="26" rx="2" opacity="0.72" />
-      <rect x="30" y="15" width="8" height="15" rx="2" opacity="0.45" />
+    <svg aria-hidden="true" viewBox="0 0 52 52" className="h-11 w-11 shrink-0" fill="none">
+      <rect x="3" y="3" width="46" height="46" rx="17" fill="url(#plural-mark)" />
+      <path d="M15 18.5c0-2.2 1.8-4 4-4h14c2.2 0 4 1.8 4 4v15c0 2.2-1.8 4-4 4H19c-2.2 0-4-1.8-4-4v-15Z" fill="white" fillOpacity=".96" />
+      <path d="M21 25.8c0-2.5 2-4.5 4.5-4.5h5M31 26.2c0 2.5-2 4.5-4.5 4.5h-5" stroke="#5B43C8" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="34.5" cy="17.5" r="3.5" fill="#FFD66B" />
+      <defs>
+        <linearGradient id="plural-mark" x1="5" y1="4" x2="48" y2="49" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#7558E8" />
+          <stop offset="1" stopColor="#22B8A5" />
+        </linearGradient>
+      </defs>
     </svg>
   )
 }
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive
-    ? 'font-bold text-ink underline decoration-2 underline-offset-4'
-    : 'text-ink-soft underline-offset-4 hover:text-ink hover:underline'
+    ? 'nav-link nav-link-active'
+    : 'nav-link'
 
 export function AppLayout() {
   const { learner } = useLearner()
   const location = useLocation()
   const firstRender = useRef(true)
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return window.localStorage.getItem('plural-theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
+    try {
+      window.localStorage.setItem('plural-theme', darkMode ? 'dark' : 'light')
+    } catch {
+      // Theme still works for the current session when storage is unavailable.
+    }
+  }, [darkMode])
 
   useEffect(() => {
     if (firstRender.current) {
@@ -41,76 +59,45 @@ export function AppLayout() {
   }, [location.pathname])
 
   useEffect(() => {
-    if (!location.hash) {
-      return
-    }
+    if (!location.hash) return
     const target = document.querySelector(location.hash)
-    if (target instanceof HTMLElement) {
-      target.scrollIntoView()
-    }
+    if (target instanceof HTMLElement) target.scrollIntoView()
   }, [location.hash, location.pathname])
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-
-      <header className="border-b border-line bg-paper/90">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link to="/" className="flex items-center gap-3 text-ink no-underline">
-            <span className="text-brand">
-              <BrandMark />
-            </span>
-            <span className="text-xl font-bold tracking-[0.14em]">PLURAL</span>
+    <div className="app-shell flex min-h-dvh flex-col">
+      <a className="skip-link" href="#main">Skip to main content</a>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to={learner ? '/home' : '/'} className="brand-lockup" aria-label="PLURAL home">
+            <BrandMark />
+            <span className="brand-wordmark">plural<span className="brand-period">.</span></span>
           </Link>
-          <nav aria-label="Primary">
-            <ul className="flex list-none flex-wrap items-center justify-end gap-x-4 gap-y-1 p-0 text-sm font-semibold sm:gap-x-6">
-              {learner ? (
-                <>
-                  <li>
-                    <NavLink to="/home" className={navClass}>
-                      Learning home
-                    </NavLink>
-                  </li>
-                  <li>
-                    <NavLink to="/next-step" className={navClass}>
-                      Next step
-                    </NavLink>
-                  </li>
-                  <li>
-                    <NavLink to="/progress" className={navClass}>
-                      Progress
-                    </NavLink>
-                  </li>
-                  <li>
-                    <NavLink to="/settings" className={navClass}>
-                      Support settings
-                    </NavLink>
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li className="hidden sm:block">
-                    <Link
-                      to="/#pillars"
-                      className="text-ink-soft underline-offset-4 hover:text-ink hover:underline"
-                    >
-                      How it works
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      to="/start"
-                      className="rounded-lg bg-brand px-4 py-2 text-white no-underline hover:bg-brand-dark"
-                    >
-                      Start learning
-                    </Link>
-                  </li>
-                </>
-              )}
-            </ul>
-          </nav>
+
+          {learner ? (
+            <nav aria-label="Main navigation" className="primary-nav">
+              <NavLink to="/home" end className={navClass}>Discover</NavLink>
+              <NavLink to="/assessment" className={navClass}>Practice</NavLink>
+              <NavLink to="/progress" className={navClass}>My progress</NavLink>
+              <NavLink to="/settings" className={navClass}>Accessibility</NavLink>
+            </nav>
+          ) : (
+            <nav aria-label="Main navigation" className="primary-nav">
+              <Link to="/#pillars" className="nav-link">How it works</Link>
+              <Link to="/start" className="nav-cta">Start exploring</Link>
+            </nav>
+          )}
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setDarkMode((value) => !value)}
+            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={darkMode}
+          >
+            <span aria-hidden="true">{darkMode ? '☀' : '☾'}</span>
+            <span className="theme-toggle-label">{darkMode ? 'Light' : 'Dark'}</span>
+          </button>
         </div>
       </header>
 
@@ -118,12 +105,10 @@ export function AppLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-5 py-8 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="font-semibold text-ink">
-            PLURAL · Learning has no single form.
-          </p>
-          <p>Built during Rack It Up 2026. Accessibility is tested, not assumed.</p>
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <p className="font-bold">plural. <span>Learning has no single form.</span></p>
+          <p>Different minds. Different ways to learn. Equal room to grow.</p>
         </div>
       </footer>
     </div>
