@@ -3,9 +3,9 @@ import { useLearner } from '../context/LearnerContext'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const pillars = [
-  { name: 'Understand', icon: '🔎', color: 'pillar-lilac', summary: 'Explore ideas through clear explanations, visual models, step-by-step journeys and audio support.' },
-  { name: 'Adapt', icon: '🌱', color: 'pillar-mint', summary: 'PLURAL notices which concepts may need another look and suggests a different way to practise.' },
-  { name: 'Express', icon: '💬', color: 'pillar-peach', summary: 'Show what you know in different ways, with choices that support how you communicate.' },
+  { name: 'Understand', icon: '🔎', color: 'pillar-lilac', summary: 'Explore ideas through interactive visuals, clear explanations, guided steps and audio-supported learning.' },
+  { name: 'Adapt', icon: '🌱', color: 'pillar-mint', summary: 'Get support that responds to the concepts you understand, the ones you are practising and the approaches you prefer.' },
+  { name: 'Express', icon: '💬', color: 'pillar-peach', summary: 'Take part and show what you know through different accessible ways to communicate and respond.' },
 ]
 
 const subjects = [
@@ -16,50 +16,68 @@ const subjects = [
 ]
 
 export function LandingPage() {
-  usePageTitle('Learning has no single form')
+  usePageTitle('Inclusive learning has no single form')
   const { learner } = useLearner()
+  const destination = learner ? '/home' : '/start'
 
   return (
     <div className="landing-page">
-      <section className="landing-hero">
+      <section className="landing-hero" aria-labelledby="hero-heading">
         <div className="landing-hero-copy">
-          <span className="landing-eyebrow"><span aria-hidden="true">✦</span> A DIFFERENT KIND OF LEARNING SPACE</span>
+          <span className="landing-eyebrow"><span aria-hidden="true">✦</span> BUILT FOR DIFFERENT WAYS OF LEARNING</span>
+          <p className="landing-audience">A learning space designed with disabled and neurodivergent students in mind.</p>
           <h1 id="hero-heading">Your mind.<br /><span>Your way.</span><br />Your next big idea.</h1>
-          <p>Some people learn by seeing. Some by listening. Some by trying it out. PLURAL makes room for more than one way to understand, practise and express what you know.</p>
+          <p>Learning should not depend on one way of reading, listening, responding or keeping pace. PLURAL gives students more ways to explore ideas, get support and show what they know.</p>
           <div className="landing-actions">
-            <Link to={learner ? '/home' : '/start'} className="landing-primary">{learner ? 'Keep exploring' : 'Come on in'} <span aria-hidden="true">→</span></Link>
-            <a href="#how-plural-works" className="landing-secondary">See how it works</a>
+            <Link to={destination} className="landing-primary">{learner ? 'Keep exploring' : 'Start learning'} <span aria-hidden="true">→</span></Link>
+            <a href="#how-plural-works" className="landing-secondary">Discover PLURAL</a>
           </div>
-          <p className="landing-reassurance">No labels. No one-size-fits-all. Just more ways to learn.</p>
+          <p className="landing-reassurance">Your preferences. Your pace. More than one way forward.</p>
         </div>
-        <div className="landing-illustration" aria-label="Illustration of books, a lightbulb and a growing plant">
+        <div className="landing-illustration" role="img" aria-label="Playful illustration representing books, ideas and growing knowledge">
           <div className="landing-blob" />
           <span className="landing-sticker sticker-book" aria-hidden="true">📚</span>
           <span className="landing-sticker sticker-bulb" aria-hidden="true">💡</span>
           <span className="landing-sticker sticker-plant" aria-hidden="true">🪴</span>
           <span className="landing-sticker sticker-star" aria-hidden="true">✦</span>
           <span className="landing-sticker sticker-spark" aria-hidden="true">✳</span>
-          <div className="landing-note">CURIOUS<br />MINDS CLUB</div>
+          <div className="landing-note">ROOM TO<br />LEARN YOUR WAY</div>
         </div>
       </section>
 
       <section className="landing-subjects" aria-labelledby="subjects-heading">
-        <div className="landing-section-heading"><div><span className="section-kicker">A WORLD OF IDEAS</span><h2 id="subjects-heading">There's so much to discover.</h2></div><p>From tiny cells to giant questions, find a topic that makes you curious.</p></div>
+        <div className="landing-section-heading"><div><span className="section-kicker">A WORLD OF IDEAS</span><h2 id="subjects-heading">Curiosity comes in every shape.</h2></div><p>Explore different subjects, discover new interests and find approaches that make ideas click.</p></div>
         <div className="landing-subject-grid">
           {subjects.map((subject) => <div className={`landing-subject ${subject.color}`} key={subject.name}><span aria-hidden="true">{subject.icon}</span><strong>{subject.name}</strong></div>)}
         </div>
       </section>
 
       <section id="how-plural-works" className="landing-pillars" aria-labelledby="pillars-heading">
-        <div className="landing-section-heading"><div><span className="section-kicker">THREE WAYS WE MAKE ROOM</span><h2 id="pillars-heading">Learning is more than one thing.</h2></div><p>Three connected parts work together throughout your learning journey.</p></div>
+        <div className="landing-section-heading"><div><span className="section-kicker">ONE JOURNEY, MANY POSSIBILITIES</span><h2 id="pillars-heading">Learning is more than one thing.</h2></div><p>PLURAL connects accessible content, responsive teaching and inclusive ways to participate.</p></div>
         <div className="landing-pillar-grid">
           {pillars.map((pillar, index) => <article className={`landing-pillar ${pillar.color}`} key={pillar.name}><span className="pillar-icon" aria-hidden="true">{pillar.icon}</span><span className="pillar-number">0{index + 1}</span><h3>{pillar.name}</h3><p>{pillar.summary}</p></article>)}
         </div>
       </section>
 
+      <section className="landing-difference" aria-labelledby="difference-heading">
+        <div className="difference-copy">
+          <span className="section-kicker">WHY PLURAL EXISTS</span>
+          <h2 id="difference-heading">The lesson can stay the same. The way we get there can change.</h2>
+          <p>Many learning experiences expect everyone to use the same format, follow the same pace and answer in the same way. That can create barriers for students with different access, sensory, communication and learning needs.</p>
+          <p>PLURAL puts those choices into the learning journey itself. Students can combine supports, explore another explanation and find a way to participate that works for them.</p>
+          <Link to={destination} className="landing-primary">Explore the learning space <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="difference-art" aria-label="Three different paths leading to the same learning goal">
+          <div className="difference-path path-one"><span>👀</span><strong>See it</strong></div>
+          <div className="difference-path path-two"><span>🧩</span><strong>Try it</strong></div>
+          <div className="difference-path path-three"><span>💬</span><strong>Express it</strong></div>
+          <div className="difference-goal">✨ Understanding</div>
+        </div>
+      </section>
+
       <section className="landing-last">
         <div><span className="section-kicker">MAKE SPACE FOR YOUR KIND OF BRILLIANT</span><h2>Ready to find your way in?</h2><p>Pick a subject, explore an idea and discover what works for you.</p></div>
-        <Link to={learner ? '/home' : '/start'} className="landing-primary">Start exploring <span aria-hidden="true">→</span></Link>
+        <Link to={destination} className="landing-primary">Start exploring <span aria-hidden="true">→</span></Link>
       </section>
       <p className="landing-disclaimer">PLURAL is a learning support tool, not a diagnostic service. Support preferences are voluntary and can be changed at any time.</p>
     </div>
