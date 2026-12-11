@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ReadAloud } from '../components/ReadAloud'
 import { usePageTitle } from '../lib/usePageTitle'
 
 type Level = 'low' | 'medium' | 'high'
@@ -42,6 +43,7 @@ export function PhotosynthesisPage() {
       <section className="topic-section" aria-labelledby="big-idea">
         <div className="topic-section-heading"><span className="topic-step">01</span><div><p className="section-kicker">THE BIG IDEA</p><h2 id="big-idea">A plant is like a tiny food-making factory</h2></div></div>
         <p className="topic-lead">Plants don't eat food the way we do. Their leaves use energy from sunlight to turn water and carbon dioxide into sugar. Oxygen is released into the air.</p>
+        <div className="mt-4"><ReadAloud text="Plants do not eat food the way we do. Their leaves use energy from sunlight to turn water and carbon dioxide into sugar. Oxygen is released into the air. Sunlight provides energy. Water and carbon dioxide are inputs. Glucose and oxygen are outputs." label="Listen to the big idea" /></div>
         <div className="photosynthesis-equation" aria-label="Carbon dioxide plus water, using light energy, produces glucose and oxygen">
           <div className="equation-item co2"><span>CO₂</span><small>Carbon dioxide</small></div>
           <span className="equation-plus">+</span>
