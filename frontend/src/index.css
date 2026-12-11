@@ -365,3 +365,41 @@
 .teacher-role-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.teacher-role-picker button{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1.3rem;border:2px solid var(--app-line);border-radius:22px;background:var(--app-surface);color:var(--app-ink);text-align:left;cursor:pointer}.teacher-role-picker button[aria-pressed="true"]{border-color:var(--app-purple);background:var(--app-purple-soft)}.teacher-role-picker button>span{font-size:2rem}.teacher-role-picker button strong{font-family:var(--font-display);font-size:1.25rem}.teacher-role-picker button small{color:var(--app-muted);font-size:.9rem}
 .teacher-workspace{margin:1.2rem 0 2rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--app-line);border-radius:26px;background:var(--app-surface);box-shadow:var(--app-shadow)}.teacher-workspace-heading{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.teacher-workspace h2{margin:.35rem 0;font-family:var(--font-display);font-size:2rem}.teacher-workspace-heading p{max-width:700px;color:var(--app-muted)}.teacher-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.teacher-metrics article{padding:1rem;border-radius:17px;background:var(--app-purple-soft)}.teacher-metrics small,.teacher-metrics strong{display:block}.teacher-metrics small{color:var(--app-muted)}.teacher-metrics strong{margin-top:.3rem;font-family:var(--font-display);font-size:1.7rem}.teacher-workspace h3{font-weight:1000}.teacher-workspace ul{padding-left:1.3rem;line-height:1.9}.teacher-disclaimer{padding:1rem;border-radius:14px;background:#fff4d7;color:#614c1c;font-size:.85rem}
 @media(max-width:600px){.teacher-role-picker,.teacher-metrics{grid-template-columns:1fr}.teacher-workspace-heading{flex-direction:column}}
+
+/* Learning approach controls */
+.approach-picker { display:grid; grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr); gap:1.5rem; align-items:center; margin-top:1.5rem; padding:1.5rem; border:1px solid var(--app-line); border-radius:26px; background:var(--app-surface); box-shadow:var(--app-shadow); }
+.approach-picker h2 { margin:.45rem 0 0; color:var(--app-ink); font-size:clamp(1.35rem,2.4vw,1.9rem); font-weight:1000; letter-spacing:-.04em; }
+.approach-picker p { margin:.5rem 0 0; color:var(--app-muted); font-size:.9rem; }
+.approach-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+.approach-options button { min-width:0; min-height:138px; display:flex; flex-direction:column; align-items:flex-start; gap:.4rem; padding:1rem; border:1px solid var(--app-line); border-radius:18px; background:var(--app-bg); color:var(--app-ink); text-align:left; cursor:pointer; transition:border-color .16s ease, transform .16s ease, background .16s ease; }
+.approach-options button:hover { transform:translateY(-2px); border-color:var(--app-purple); }
+.approach-options button[aria-pressed="true"] { border:2px solid var(--app-purple); background:var(--app-purple-soft); }
+.approach-options button > span { font-size:1.65rem; }
+.approach-options button strong { font-size:.9rem; font-weight:1000; }
+.approach-options button small { color:var(--app-muted); font-size:.75rem; line-height:1.4; }
+.guided-learning-panel,.listen-learning-panel { margin-top:1.5rem; padding:clamp(1.4rem,4vw,2.5rem); border:1px solid var(--app-line); border-radius:28px; background:var(--app-surface); box-shadow:var(--app-shadow); }
+.guided-learning-panel { max-width:850px; margin-inline:auto; text-align:center; }
+.guided-step-count { color:var(--app-purple); font-size:.75rem; font-weight:1000; letter-spacing:.14em; }
+.guided-step-visual { display:grid; place-items:center; width:104px; height:104px; margin:1rem auto; border-radius:32px; background:var(--app-purple-soft); font-size:3.5rem; }
+.guided-learning-panel h2,.listen-learning-panel h2 { margin:.5rem 0 0; color:var(--app-ink); font-size:clamp(1.6rem,3vw,2.3rem); font-weight:1000; letter-spacing:-.045em; }
+.guided-learning-panel > p { max-width:620px; margin:.8rem auto 0; color:var(--app-muted); font-size:1.05rem; }
+.guided-progress { height:9px; margin:1.5rem auto; overflow:hidden; border-radius:999px; background:var(--app-purple-soft); }
+.guided-progress span { display:block; height:100%; border-radius:inherit; background:var(--app-purple); transition:width .2s ease; }
+.guided-actions { display:flex; justify-content:center; gap:.7rem; flex-wrap:wrap; }
+.guided-actions button { min-height:44px; padding:.7rem 1.1rem; border:1px solid var(--app-line); border-radius:999px; background:var(--app-bg); color:var(--app-ink); font-weight:900; cursor:pointer; }
+.guided-actions button:last-child { border-color:var(--app-purple); background:var(--app-purple); color:#fff; }
+.guided-actions button:disabled { opacity:.45; cursor:not-allowed; }
+.listen-learning-panel { display:grid; grid-template-columns:1fr auto; gap:1rem 2rem; align-items:center; }
+.listen-learning-panel > div:first-child p { max-width:760px; margin:.6rem 0 0; color:var(--app-muted); }
+.listen-learning-panel ol { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin:0; padding:0; list-style:none; counter-reset:listen; }
+.listen-learning-panel li { display:flex; flex-direction:column; gap:.3rem; padding:1rem; border-radius:16px; background:var(--app-bg); counter-increment:listen; }
+.listen-learning-panel li strong { color:var(--app-ink); }
+.listen-learning-panel li span { color:var(--app-muted); font-size:.88rem; }
+:root[data-reader-font="dyslexia"] body { font-family:"Atkinson Hyperlegible", "Segoe UI", sans-serif; }
+:root[data-reader-font="rounded"] body { font-family:"Baloo 2", "Nunito", sans-serif; }
+:root[data-reader-spacing="relaxed"] body { line-height:1.85; }
+:root[data-reader-spacing="wide"] body { line-height:2; letter-spacing:.015em; word-spacing:.08em; }
+:root[data-quiet="true"] .subject-card, :root[data-quiet="true"] .welcome-art, :root[data-quiet="true"] .plant-hero-art { filter:saturate(.72); }
+:root[data-motion="reduced"] .approach-options button, :root[data-motion="reduced"] .guided-progress span { transition:none; }
+@media(max-width:850px) { .approach-picker { grid-template-columns:1fr; } }
+@media(max-width:600px) { .approach-picker { padding:1rem; } .approach-options { grid-template-columns:1fr; } .approach-options button { min-height:0; display:grid; grid-template-columns:2rem 1fr; align-items:center; } .approach-options button small { grid-column:2; } .listen-learning-panel { grid-template-columns:1fr; } .listen-learning-panel ol { grid-template-columns:1fr; } }
