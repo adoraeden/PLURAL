@@ -458,7 +458,7 @@ Keep the interface focused. Avoid seven unrelated dashboard tabs.
 15. Never commit API keys, credentials or private learner data.
 16. Do not commit before tests and diff review.
 17. Use focused Git commits.
-18. Push completed commits to the public repository.
+18. Push completed commits to the repository (now private as of 11 Dec 2026).
 19. Preserve the hackathon's first-commit rule.
 20. Keep the live application stable.
 
@@ -507,7 +507,7 @@ Review `git diff` before every commit. Push completed commits.
 - At least one alternative communication feature works.
 - The core journey has automated tests.
 - The application works on the deployed URL.
-- The public repository has a useful README.
+- The repository (now private, renamed to all caps) has a useful README.
 - The Adaption experiment is documented honestly.
 
 If time is limited, preserve the complete learning journey before adding secondary features.

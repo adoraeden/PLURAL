@@ -23,14 +23,14 @@ lines as soon as the live services exist.
 | Alternative communication works | ✅ | Keyboard-first answers and confirmed browser voice answers with written fallback. |
 | Core journey has automated tests | ✅ | 50 backend tests; frontend build/lint; browser journey checks. |
 | Works on the deployed URL | ❌ Not verified (no deployment) | Local production build is verified; the deployed check cannot be claimed. |
-| Public repository with useful README | ✅ | <https://github.com/adoraeden/plural> |
+| Repository with useful README | ✅ | <https://github.com/adoraeden/PLURAL> (repository is private as of 11 Dec 2026) |
 | Adaption experiment documented honestly | 🟡 Prepared | Dataset reviewed; estimate pending; no credits spent. |
 
 ## Event rules
 
 | Rule | Status |
 | --- | --- |
-| Public GitHub repository | ✅ `adoraeden/plural` |
+| GitHub repository (private, renamed to all caps) | ✅ `adoraeden/PLURAL` |
 | First commit after 18:00 IST on 11 Dec 2026 | ✅ `29f7a4a` at 18:25:08 +0530 |
 | Commits pushed visibly in phases | ✅ Focused commits, one per tested increment |
 | Core journey works by Sat 17:30 IST | ✅ Locally; deployment still pending |

@@ -28,7 +28,7 @@ seed function. There are no migration files, which is a deliberate MVP trade-off
 
 ## 2. Backend (Render)
 
-Create a **Web Service** from the public repository, or apply `render.yaml` as a
+Create a **Web Service** from the repository, or apply `render.yaml` as a
 Blueprint. If configuring by hand:
 
 | Setting | Value |
