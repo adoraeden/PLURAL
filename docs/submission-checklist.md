@@ -7,7 +7,7 @@ lines as soon as the live services exist.
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Application is deployed | ⏳ Pending | Configs in `render.yaml`, `frontend/vercel.json`; runbook in `docs/deployment.md`. |
+| Application is deployed | ❌ Not deployed (decision) | Configs in `render.yaml`, `frontend/vercel.json`; runbook in `docs/deployment.md`. Hosting accounts were unavailable, so the demo runs locally. |
 | A new learner can enter | ✅ | `POST /api/learners`, onboarding page, browser-checked. |
 | Electricity lesson is accessible | ✅ | `/lessons/:conceptId`, three formats, five concepts. |
 | Accessible explanations available | ✅ | Structured, simplified, step-by-step, key points, read-aloud. |
@@ -22,7 +22,7 @@ lines as soon as the live services exist.
 | Progress is visible | ✅ | Mastery bars, timeline, support activities. |
 | Alternative communication works | ✅ | Keyboard-first answers and confirmed browser voice answers with written fallback. |
 | Core journey has automated tests | ✅ | 50 backend tests; frontend build/lint; browser journey checks. |
-| Works on the deployed URL | ⏳ Pending | Blocked on Vercel/Render/Supabase access. |
+| Works on the deployed URL | ❌ Not verified (no deployment) | Local production build is verified; the deployed check cannot be claimed. |
 | Public repository with useful README | ✅ | <https://github.com/adoraeden/plural> |
 | Adaption experiment documented honestly | 🟡 Prepared | Dataset reviewed; estimate pending; no credits spent. |
 
@@ -49,11 +49,12 @@ lines as soon as the live services exist.
 
 ## Before the final push
 
-- [ ] Deploy the backend with the Supabase URL and confirm `/api/health`.
-- [ ] Deploy the frontend with `VITE_API_BASE_URL` and confirm CORS.
-- [ ] Complete the deployed journey end to end.
-- [ ] Re-run Lighthouse on the deployed origin.
-- [ ] Fill the two pending rows above and the deployment URL in the README.
+- [ ] If hosting accounts become available: deploy the backend with the Supabase
+      URL and confirm `/api/health`.
+- [ ] If hosting accounts become available: deploy the frontend with
+      `VITE_API_BASE_URL` and confirm CORS.
+- [ ] If deployed: complete the journey on the live origin and re-run Lighthouse.
+- [x] Record the deployment decision honestly (`docs/deployment.md`).
 - [ ] Record the Adaption quote and run, or record why it was skipped.
 - [ ] Capture 3–5 screenshots for the submission page.
 - [ ] Freeze features and stop merging non-demo changes.

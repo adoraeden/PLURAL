@@ -1,10 +1,12 @@
 # Deployment
 
 The intended production shape is three managed services: Vercel for the static
-frontend, Render for the FastAPI process, and Supabase for Postgres. The configs
-are committed, but **the live deployment is not done yet**. This document is the
-checklist to follow, and it will be updated with the real URLs and observed
-results once the accounts are connected.
+frontend, Render for the FastAPI process, and Supabase for Postgres.
+
+**Status: not deployed.** On 11 December 2026 the hosting accounts were not
+available, so the decision was to keep the verified local demo and leave the
+committed configs and this runbook ready. Nothing below is presented as done.
+The steps are the checklist to follow when the accounts exist.
 
 ## 1. Database (Supabase)
 

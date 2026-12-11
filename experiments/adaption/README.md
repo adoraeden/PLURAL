@@ -55,17 +55,63 @@ visible in the experiment write-up.
 
 ## Adaption workflow
 
-The documented Adaptive Data flow is:
+The scripts use the official Python SDK. Install it once, outside the backend
+runtime:
 
-1. Upload `dataset.csv` (or create a dataset from it in the dashboard).
-2. Map columns: `original_content` as the source text; the explanation fields as
-   target formats; `quality_notes` as review context if the tool supports it.
-3. **Request an estimate first.** The estimate validates the configuration and
-   returns a quote without starting the run.
-4. Record the quote in `docs/adaption-experiment.md`.
-5. Only run the adaptation if the quote is **at or below 150 credits** and the
-   result is likely to be useful. The approved experiment cap is 150 credits.
-6. Export the result and compare it with the original rows.
-7. Record the dataset version, run information, and actual credit consumption.
+```powershell
+python -m pip install -r experiments/adaption/requirements.txt
+```
+
+Set the key in the environment or in `backend/.env` (never commit it):
+
+```text
+ADAPTION_API_KEY=pt_live_...
+```
+
+### 1. Request an estimate (free)
+
+```powershell
+python experiments/adaption/request_estimate.py
+```
+
+This uploads `dataset.csv`, waits for the import, and calls Adaptive Data with
+`estimate=True`. It writes `estimate.json` and **does not start a run**.
+
+Configuration:
+
+| Role | Column |
+| --- | --- |
+| Universal prompt | Rewrite the source as an accessible electricity explanation for a secondary-school learner; keep the science exact, use plain words, explain relationships without relying on the diagram, add no facts. |
+| Context | `original_content`, `step_by_step_explanation`, `quality_notes` |
+| Completion | `simplified_explanation` |
+| Length control | `concise` |
+| Blueprint | Preserve units and equations; no diagnosis or disability categories; mark analogies. |
+| Row limit | 10 |
+
+### 2. Review the quote
+
+Open `estimate.json`. The run is allowed only when:
+
+- `within_cap` is `true` and `estimated_credits_consumed` is at or below **150**,
+- the 10 imported rows look right,
+- the configuration above is what you intended.
+
+Record the quote in `docs/adaption-experiment.md` before running.
+
+### 3. Run only after review
+
+```powershell
+python experiments/adaption/run_adaption.py --confirm
+```
+
+The script refuses to run if the estimate is missing, over the cap, or tied to a
+different dataset file. It writes `run.json`, waits for completion, and downloads
+`adapted-output.csv`.
+
+### 4. Compare and record
+
+Read the adapted rows against the originals, note regressions as well as
+improvements, and fill in the pending sections of `docs/adaption-experiment.md`.
+Do not put adapted content into the app without reviewing it first.
 
 No estimate has been requested and no credits have been spent yet.

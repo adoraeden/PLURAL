@@ -42,14 +42,18 @@ trained model.
 | Setting | Value |
 | --- | --- |
 | Task | Improve the quality of accessible explanations |
-| Source column | `original_content` |
-| Target formats | simplified, step by step, screen-reader description |
-| Review context | `quality_notes` |
-| Rows | 10 |
+| Prompt | Universal instruction: rewrite as an accessible electricity explanation, keep the science exact, use plain words, add no facts |
+| Context columns | `original_content`, `step_by_step_explanation`, `quality_notes` |
+| Completion column | `simplified_explanation` |
+| Length control | `concise` |
+| Blueprint | Preserve units and equations; no diagnosis or disability categories; mark analogies |
+| Rows | 10 (`max_rows: 10`) |
+| Estimate | `estimate=True`, quote written to `experiments/adaption/estimate.json` |
 
-Column mapping will be confirmed against the dashboard before any run. If the
-dashboard exposes Invent a Dataset, Expanded Dataset, or Improved Data Quality,
-their actual behaviour will be inspected and recorded here first.
+The estimate is requested with `experiments/adaption/request_estimate.py`; the
+run is a separate command that refuses to start above the cap. If the dashboard
+exposes Invent a Dataset, Expanded Dataset, or Improved Data Quality, their
+actual behaviour will be inspected and recorded here before use.
 
 ## Credit estimate
 

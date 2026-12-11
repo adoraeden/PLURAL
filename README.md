@@ -7,7 +7,9 @@ PLURAL is a disability-centred adaptive STEM learning platform built for **Rack 
 page added at the end.
 
 > Status: active development. This repository grows in visible phases; each milestone is tested and
-> committed separately. It is a demonstration build, not a clinical or diagnostic tool.
+> committed separately. It is a demonstration build, not a clinical or diagnostic tool. The full
+> journey runs locally; deployment configs are committed, but the live deployment was not completed
+> because hosting accounts were unavailable.
 
 ## The three pillars
 
@@ -80,6 +82,16 @@ npm run dev
 Production build: `npm run build`
 
 Copy `.env.example` to `.env` where a local file is needed. Never commit real keys.
+
+## Screenshots
+
+Local build, demonstration learner: [landing](docs/screenshots/01-landing.jpeg) ·
+[home](docs/screenshots/02-home.jpeg) · [lesson](docs/screenshots/03-lesson.jpeg) ·
+[assessment](docs/screenshots/04-assessment.jpeg) ·
+[next step](docs/screenshots/05-next-step.jpeg) ·
+[progress](docs/screenshots/06-progress.jpeg).
+
+All six are also embedded in [`docs/screenshots/README.md`](docs/screenshots/README.md).
 
 ## Evidence and honesty
 
