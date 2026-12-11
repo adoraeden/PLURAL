@@ -95,6 +95,58 @@ class AssessmentOut(BaseModel):
     questions: list[QuestionOut]
 
 
+# --- Attempts and mastery ----------------------------------------------------
+
+
+class AttemptCreate(BaseModel):
+    learner_id: str = Field(min_length=1, max_length=64)
+    question_id: str = Field(min_length=1, max_length=64)
+    selected_option_id: str = Field(min_length=1, max_length=8)
+    response_mode: Literal["select", "voice"] = "select"
+
+
+class AssessmentAnswer(BaseModel):
+    question_id: str = Field(min_length=1, max_length=64)
+    selected_option_id: str = Field(min_length=1, max_length=8)
+
+
+class AssessmentSubmit(BaseModel):
+    learner_id: str = Field(min_length=1, max_length=64)
+    response_mode: Literal["select", "voice"] = "select"
+    answers: list[AssessmentAnswer] = Field(min_length=1, max_length=50)
+
+    @model_validator(mode="after")
+    def validate_unique_questions(self) -> AssessmentSubmit:
+        ids = [answer.question_id for answer in self.answers]
+        if len(ids) != len(set(ids)):
+            raise ValueError("each question can only be answered once per submission")
+        return self
+
+
+class AttemptFeedback(BaseModel):
+    question_id: str
+    concept_id: str
+    selected_option_id: str
+    correct_option_id: str
+    is_correct: bool
+    explanation: str
+    previous_mastery: float
+    p_mastery: float
+
+
+class MasteryOut(BaseModel):
+    concept_id: str
+    title: str
+    p_mastery: float
+    attempts_count: int
+    assessed: bool
+
+
+class AssessmentSubmitOut(BaseModel):
+    results: list[AttemptFeedback]
+    mastery: list[MasteryOut]
+
+
 # --- Seed content validation -------------------------------------------------
 
 
