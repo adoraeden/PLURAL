@@ -9,6 +9,7 @@ import { NextStepPage } from './pages/NextStepPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { ProgressPage } from './pages/ProgressPage'
+import { PhotosynthesisPage } from './pages/PhotosynthesisPage'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route index element={<LandingPage />} />
         <Route path="start" element={<OnboardingPage />} />
         <Route path="settings" element={<OnboardingPage />} />
+        <Route path="learn/photosynthesis" element={<RequireLearner><PhotosynthesisPage /></RequireLearner>} />
         <Route
           path="home"
           element={
