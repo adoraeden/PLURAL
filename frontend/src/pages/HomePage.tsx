@@ -38,6 +38,7 @@ const subjects = [
     color: 'subject-sky',
     topics: 'Photosynthesis · Cells · Human body',
     status: 'Explore soon',
+    href: '/learn/photosynthesis',
   },
   {
     name: 'Chemistry',
@@ -126,7 +127,9 @@ export function HomePage() {
               <h3>{subject.name}</h3>
               <p>{subject.description}</p>
               <span className="subject-topics">{subject.topics}</span>
-              {'active' in subject && subject.active ? (
+              {'href' in subject ? (
+                <Link to={subject.href} className="subject-action">Explore biology <span aria-hidden="true">↗</span></Link>
+              ) : 'active' in subject && subject.active ? (
                 <a href="#physics-learning" className="subject-action">Explore physics <span aria-hidden="true">↗</span></a>
               ) : (
                 <span className="subject-action subject-coming">More adventures coming <span aria-hidden="true">✦</span></span>
