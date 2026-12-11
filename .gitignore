@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+backend/plural.db*
+
+# Tooling and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local experiment artefacts that should not be committed by accident
+experiments/results/*.tmp
