@@ -30,7 +30,7 @@ export function LandingPage() {
           <p>Learning should not depend on one way of reading, listening, responding or keeping pace. PLURAL gives students more ways to explore ideas, get support and show what they know.</p>
           <div className="landing-actions">
             <Link to={destination} className="landing-primary">{learner ? 'Keep exploring' : 'Start learning'} <span aria-hidden="true">→</span></Link>
-            <a href="#how-plural-works" className="landing-secondary">Discover PLURAL</a>
+            <Link to="/demo" className="landing-secondary">Try a demo profile</Link>
           </div>
           <p className="landing-reassurance">Your preferences. Your pace. More than one way forward.</p>
         </div>
@@ -52,7 +52,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section id="how-plural-works" className="landing-pillars" aria-labelledby="pillars-heading">
+      <section id="pillars" className="landing-pillars" aria-labelledby="pillars-heading">
         <div className="landing-section-heading"><div><span className="section-kicker">ONE JOURNEY, MANY POSSIBILITIES</span><h2 id="pillars-heading">Learning is more than one thing.</h2></div><p>PLURAL connects accessible content, responsive teaching and inclusive ways to participate.</p></div>
         <div className="landing-pillar-grid">
           {pillars.map((pillar, index) => <article className={`landing-pillar ${pillar.color}`} key={pillar.name}><span className="pillar-icon" aria-hidden="true">{pillar.icon}</span><span className="pillar-number">0{index + 1}</span><h3>{pillar.name}</h3><p>{pillar.summary}</p></article>)}
