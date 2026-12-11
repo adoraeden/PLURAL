@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
 import { RequireLearner } from './components/RequireLearner'
+import { AssessmentPage } from './pages/AssessmentPage'
 import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { LessonPage } from './pages/LessonPage'
@@ -27,6 +28,14 @@ export default function App() {
           element={
             <RequireLearner>
               <LessonPage />
+            </RequireLearner>
+          }
+        />
+        <Route
+          path="assessment"
+          element={
+            <RequireLearner>
+              <AssessmentPage />
             </RequireLearner>
           }
         />

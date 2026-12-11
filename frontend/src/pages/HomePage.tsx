@@ -181,19 +181,23 @@ export function HomePage() {
         </ol>
       ) : null}
 
-      <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
-        <h2 className="text-xl font-bold text-ink">What happens next</h2>
-        <p className="mt-2 max-w-2xl text-ink-soft">
-          After the lesson, a short assessment records your answers. Bayesian
-          Knowledge Tracing updates a mastery estimate for each concept, and the
-          recommendation screen explains which concept needs attention and why.
-          The feedback loop is part of the same journey, not a separate
-          dashboard.
-        </p>
-        <p className="mt-3 text-sm text-ink-soft">
-          Assessment and adaptive recommendations are being wired up in the next
-          build phase.
-        </p>
+      <div className="mt-10 grid gap-4 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-[1fr_auto] sm:items-center">
+        <div>
+          <h2 className="text-xl font-bold text-ink">
+            Ready to check what you understand?
+          </h2>
+          <p className="mt-2 max-w-2xl text-ink-soft">
+            The electricity assessment has 10 questions and no timer. Answers are
+            marked on the server, and each concept&rsquo;s mastery estimate
+            updates separately.
+          </p>
+        </div>
+        <Link
+          to="/assessment"
+          className="inline-flex justify-self-start rounded-lg bg-brand px-6 py-3 font-semibold text-white no-underline hover:bg-brand-dark sm:justify-self-end"
+        >
+          Start the assessment
+        </Link>
       </div>
     </section>
   )

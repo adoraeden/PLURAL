@@ -244,9 +244,15 @@ export function LessonPage() {
           <section className="rounded-2xl border border-line bg-surface p-5">
             <h2 className="text-lg font-bold text-ink">Next step</h2>
             <p className="mt-3 text-sm text-ink-soft">
-              The short assessment will record answers for all five concepts and
-              update your mastery estimates. It is the next build phase.
+              The short assessment records answers for all five concepts and
+              updates your mastery estimates.
             </p>
+            <Link
+              to="/assessment"
+              className="mt-4 inline-flex rounded-lg border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink no-underline hover:border-ink-soft"
+            >
+              Start the assessment
+            </Link>
           </section>
         </aside>
       </div>

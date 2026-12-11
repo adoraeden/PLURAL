@@ -1,10 +1,14 @@
 import type {
   Assessment,
+  AssessmentResult,
+  AttemptAnswer,
   Concept,
   Learner,
   LessonDetail,
   LessonSummary,
+  MasteryEntry,
   ProfileUpdate,
+  ResponseMode,
 } from './types'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
@@ -76,4 +80,23 @@ export const api = {
     request<LessonDetail>(`/api/lessons/${encodeURIComponent(conceptId)}`),
 
   getAssessment: () => request<Assessment>('/api/assessments/electricity'),
+
+  submitAssessment: (
+    learnerId: string,
+    answers: AttemptAnswer[],
+    responseMode: ResponseMode = 'select',
+  ) =>
+    request<AssessmentResult>('/api/assessments/electricity/submit', {
+      method: 'POST',
+      body: JSON.stringify({
+        learner_id: learnerId,
+        response_mode: responseMode,
+        answers,
+      }),
+    }),
+
+  getMastery: (learnerId: string) =>
+    request<MasteryEntry[]>(
+      `/api/learners/${encodeURIComponent(learnerId)}/mastery`,
+    ),
 }

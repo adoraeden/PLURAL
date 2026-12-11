@@ -84,3 +84,32 @@ export interface Assessment {
   concepts: Concept[]
   questions: Question[]
 }
+
+export interface AttemptAnswer {
+  question_id: string
+  selected_option_id: string
+}
+
+export interface AttemptFeedback {
+  question_id: string
+  concept_id: string
+  selected_option_id: string
+  correct_option_id: string
+  is_correct: boolean
+  explanation: string
+  previous_mastery: number
+  p_mastery: number
+}
+
+export interface MasteryEntry {
+  concept_id: string
+  title: string
+  p_mastery: number
+  attempts_count: number
+  assessed: boolean
+}
+
+export interface AssessmentResult {
+  results: AttemptFeedback[]
+  mastery: MasteryEntry[]
+}
