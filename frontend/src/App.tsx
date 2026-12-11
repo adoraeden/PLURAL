@@ -5,8 +5,10 @@ import { AssessmentPage } from './pages/AssessmentPage'
 import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { LessonPage } from './pages/LessonPage'
+import { NextStepPage } from './pages/NextStepPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OnboardingPage } from './pages/OnboardingPage'
+import { ProgressPage } from './pages/ProgressPage'
 
 export default function App() {
   return (
@@ -36,6 +38,22 @@ export default function App() {
           element={
             <RequireLearner>
               <AssessmentPage />
+            </RequireLearner>
+          }
+        />
+        <Route
+          path="next-step"
+          element={
+            <RequireLearner>
+              <NextStepPage />
+            </RequireLearner>
+          }
+        />
+        <Route
+          path="progress"
+          element={
+            <RequireLearner>
+              <ProgressPage />
             </RequireLearner>
           }
         />

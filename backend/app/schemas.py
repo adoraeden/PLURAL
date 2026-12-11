@@ -147,6 +147,57 @@ class AssessmentSubmitOut(BaseModel):
     mastery: list[MasteryOut]
 
 
+# --- Recommendations, interventions, and progress ---------------------------
+
+
+class InterventionOut(BaseModel):
+    id: str
+    kind: str
+    title: str
+    content: dict[str, Any]
+
+
+class AssignmentOut(BaseModel):
+    id: str
+    concept_id: str
+    concept_title: str
+    rule_id: str
+    reason: str
+    intervention: InterventionOut
+    assigned_at: datetime
+    completed_at: datetime | None
+
+
+class RecommendationOut(BaseModel):
+    kind: Literal["assessment", "intervention"]
+    rule_id: str
+    reason: str
+    concept: ConceptOut | None
+    p_mastery: float | None
+    assignment: AssignmentOut | None
+
+
+class FollowUpOut(BaseModel):
+    assignment: AssignmentOut
+    concept: ConceptOut
+    question: QuestionOut
+
+
+class MasteryEventOut(BaseModel):
+    id: str
+    concept_id: str
+    concept_title: str
+    p_mastery: float
+    is_correct: bool
+    created_at: datetime
+
+
+class ProgressOut(BaseModel):
+    mastery: list[MasteryOut]
+    events: list[MasteryEventOut]
+    interventions: list[AssignmentOut]
+
+
 # --- Seed content validation -------------------------------------------------
 
 
@@ -199,6 +250,7 @@ class ConceptSeed(BaseModel):
     prerequisites: list[str]
     lesson: LessonSeed
     questions: list[QuestionSeed]
+    follow_up: QuestionSeed
     challenge: str
 
 
@@ -224,4 +276,5 @@ class ElectricityContent(BaseModel):
                 raise ValueError(f"{concept.id} cannot require itself")
             for question in concept.questions:
                 question.concept_id = concept.id
+            concept.follow_up.concept_id = concept.id
         return self

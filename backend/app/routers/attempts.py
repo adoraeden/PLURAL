@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import Concept, Learner, MasteryEstimate, Question
+from ..models import Concept, Learner, Question
 from ..schemas import (
     AssessmentSubmit,
     AssessmentSubmitOut,
@@ -21,7 +21,7 @@ from ..schemas import (
     AttemptFeedback,
     MasteryOut,
 )
-from ..services.mastery import MasteryChange, current_mastery, record_attempt
+from ..services.mastery import MasteryChange, mastery_list, record_attempt
 
 router = APIRouter(prefix="/api", tags=["attempts"])
 
@@ -67,34 +67,7 @@ def _feedback(
 
 
 def _mastery_list(db: Session, learner_id: str) -> list[MasteryOut]:
-    concepts = db.scalars(select(Concept).order_by(Concept.sort_order)).all()
-    estimates = {
-        estimate.concept_id: estimate
-        for estimate in db.scalars(
-            select(MasteryEstimate).where(
-                MasteryEstimate.learner_id == learner_id
-            )
-        )
-    }
-
-    result: list[MasteryOut] = []
-    for concept in concepts:
-        estimate = estimates.get(concept.id)
-        result.append(
-            MasteryOut(
-                concept_id=concept.id,
-                title=concept.title,
-                p_mastery=round(
-                    estimate.p_mastery
-                    if estimate is not None
-                    else current_mastery(db, learner_id, concept.id),
-                    6,
-                ),
-                attempts_count=estimate.attempts_count if estimate else 0,
-                assessed=estimate is not None,
-            )
-        )
-    return result
+    return mastery_list(db, learner_id)
 
 
 @router.post("/attempts", response_model=AttemptFeedback, status_code=201)

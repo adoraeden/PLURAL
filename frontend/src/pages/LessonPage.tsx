@@ -244,14 +244,14 @@ export function LessonPage() {
           <section className="rounded-2xl border border-line bg-surface p-5">
             <h2 className="text-lg font-bold text-ink">Next step</h2>
             <p className="mt-3 text-sm text-ink-soft">
-              The short assessment records answers for all five concepts and
-              updates your mastery estimates.
+              Check what you understand, then let the visible rules choose a
+              review activity from your mastery estimates.
             </p>
             <Link
-              to="/assessment"
+              to="/next-step"
               className="mt-4 inline-flex rounded-lg border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink no-underline hover:border-ink-soft"
             >
-              Start the assessment
+              Choose your next step
             </Link>
           </section>
         </aside>

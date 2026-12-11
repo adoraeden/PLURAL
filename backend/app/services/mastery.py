@@ -10,9 +10,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..models import Attempt, Concept, MasteryEstimate, MasteryEvent
+from ..schemas import MasteryOut
 from . import bkt
 
 
@@ -51,6 +53,38 @@ def current_mastery(db: Session, learner_id: str, concept_id: str) -> float:
     if concept is None:
         raise ValueError(f"unknown concept: {concept_id}")
     return params_for(concept).p_l0
+
+
+def mastery_list(db: Session, learner_id: str) -> list[MasteryOut]:
+    """Return every concept's estimate, including untouched concepts."""
+    concepts = db.scalars(select(Concept).order_by(Concept.sort_order)).all()
+    estimates = {
+        estimate.concept_id: estimate
+        for estimate in db.scalars(
+            select(MasteryEstimate).where(
+                MasteryEstimate.learner_id == learner_id
+            )
+        )
+    }
+
+    result: list[MasteryOut] = []
+    for concept in concepts:
+        estimate = estimates.get(concept.id)
+        result.append(
+            MasteryOut(
+                concept_id=concept.id,
+                title=concept.title,
+                p_mastery=round(
+                    estimate.p_mastery
+                    if estimate is not None
+                    else current_mastery(db, learner_id, concept.id),
+                    6,
+                ),
+                attempts_count=estimate.attempts_count if estimate else 0,
+                assessed=estimate is not None,
+            )
+        )
+    return result
 
 
 def record_attempt(

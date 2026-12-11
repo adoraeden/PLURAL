@@ -60,6 +60,19 @@
           "difficulty": "easy"
         }
       ],
+      "follow_up": {
+        "id": "q-current-followup",
+        "prompt": "A current of 2 A flows for 5 s. How much charge passes a point?",
+        "options": [
+          { "id": "a", "text": "2.5 C" },
+          { "id": "b", "text": "10 C" },
+          { "id": "c", "text": "5 C" },
+          { "id": "d", "text": "0.4 C" }
+        ],
+        "correct_option_id": "b",
+        "explanation": "Charge is current multiplied by time: Q = I x t = 2 A x 5 s = 10 C.",
+        "difficulty": "medium"
+      },
       "challenge": "A wire carries a current of 0.50 A. How much charge passes a point in 20 s? Use Q = I x t: Q = 0.50 x 20 = 10 C."
     },
     {
@@ -115,6 +128,19 @@
           "difficulty": "medium"
         }
       ],
+      "follow_up": {
+        "id": "q-voltage-followup",
+        "prompt": "A 6 V supply transfers 18 J of energy to a component. How much charge passes through it?",
+        "options": [
+          { "id": "a", "text": "3 C" },
+          { "id": "b", "text": "108 C" },
+          { "id": "c", "text": "0.33 C" },
+          { "id": "d", "text": "12 C" }
+        ],
+        "correct_option_id": "a",
+        "explanation": "Voltage is energy per unit charge, so Q = E / V = 18 J / 6 V = 3 C.",
+        "difficulty": "medium"
+      },
       "challenge": "A 9 V battery moves 4 C of charge through a lamp. Use E = Q x V to show that 36 J of energy is transferred."
     },
     {
@@ -170,6 +196,19 @@
           "difficulty": "medium"
         }
       ],
+      "follow_up": {
+        "id": "q-resistance-followup",
+        "prompt": "A 12 V supply drives 0.5 A through a resistor. What is the resistance?",
+        "options": [
+          { "id": "a", "text": "6 ohm" },
+          { "id": "b", "text": "12 ohm" },
+          { "id": "c", "text": "24 ohm" },
+          { "id": "d", "text": "0.5 ohm" }
+        ],
+        "correct_option_id": "c",
+        "explanation": "Resistance is voltage divided by current: R = V / I = 12 V / 0.5 A = 24 ohm.",
+        "difficulty": "medium"
+      },
       "challenge": "A 12 V supply drives 0.25 A through a resistor. Use R = V / I to show that its resistance is 48 ohms."
     },
     {
@@ -225,6 +264,19 @@
           "difficulty": "medium"
         }
       ],
+      "follow_up": {
+        "id": "q-ohms-law-followup",
+        "prompt": "A 4 ohm resistor has a current of 2 A through it. What is the voltage across it?",
+        "options": [
+          { "id": "a", "text": "2 V" },
+          { "id": "b", "text": "8 V" },
+          { "id": "c", "text": "0.5 V" },
+          { "id": "d", "text": "6 V" }
+        ],
+        "correct_option_id": "b",
+        "explanation": "Using V = I x R: V = 2 A x 4 ohm = 8 V.",
+        "difficulty": "medium"
+      },
       "challenge": "A 6 V battery is connected across a 3 ohm resistor. The current is I = V / R = 2 A. Predict the current if the voltage is increased to 12 V while the resistance stays the same."
     },
     {
@@ -284,6 +336,19 @@
           "difficulty": "medium"
         }
       ],
+      "follow_up": {
+        "id": "q-circuits-followup",
+        "prompt": "Two lamps are connected in parallel across a 6 V battery. What is the voltage across each lamp, ignoring wire resistance?",
+        "options": [
+          { "id": "a", "text": "3 V" },
+          { "id": "b", "text": "12 V" },
+          { "id": "c", "text": "6 V" },
+          { "id": "d", "text": "It depends on the lamp resistance" }
+        ],
+        "correct_option_id": "c",
+        "explanation": "Parallel branches are connected across the same two points, so each branch has the full battery voltage of 6 V.",
+        "difficulty": "medium"
+      },
       "challenge": "Two 6 ohm resistors are connected in series to a 12 V supply. The total resistance is 12 ohms, so the current is 1 A. Work out what happens to the current if the same resistors are connected in parallel instead, where the total resistance is 3 ohms."
     }
   ]

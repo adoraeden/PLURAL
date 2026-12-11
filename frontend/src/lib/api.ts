@@ -1,13 +1,18 @@
 import type {
   Assessment,
   AssessmentResult,
+  Assignment,
   AttemptAnswer,
+  AttemptFeedback,
   Concept,
+  FollowUp,
   Learner,
   LessonDetail,
   LessonSummary,
   MasteryEntry,
   ProfileUpdate,
+  Progress,
+  Recommendation,
   ResponseMode,
 } from './types'
 
@@ -99,4 +104,51 @@ export const api = {
     request<MasteryEntry[]>(
       `/api/learners/${encodeURIComponent(learnerId)}/mastery`,
     ),
+
+  getRecommendation: (learnerId: string) =>
+    request<Recommendation>(
+      `/api/learners/${encodeURIComponent(learnerId)}/recommendation`,
+      { method: 'POST' },
+    ),
+
+  getIntervention: (learnerId: string, assignmentId: string) =>
+    request<Assignment>(
+      `/api/learners/${encodeURIComponent(
+        learnerId,
+      )}/interventions/${encodeURIComponent(assignmentId)}`,
+    ),
+
+  completeIntervention: (learnerId: string, assignmentId: string) =>
+    request<Assignment>(
+      `/api/learners/${encodeURIComponent(
+        learnerId,
+      )}/interventions/${encodeURIComponent(assignmentId)}/complete`,
+      { method: 'PATCH' },
+    ),
+
+  getFollowUp: (learnerId: string, assignmentId: string) =>
+    request<FollowUp>(
+      `/api/learners/${encodeURIComponent(
+        learnerId,
+      )}/interventions/${encodeURIComponent(assignmentId)}/follow-up`,
+    ),
+
+  submitAttempt: (
+    learnerId: string,
+    questionId: string,
+    selectedOptionId: string,
+    responseMode: ResponseMode = 'select',
+  ) =>
+    request<AttemptFeedback>('/api/attempts', {
+      method: 'POST',
+      body: JSON.stringify({
+        learner_id: learnerId,
+        question_id: questionId,
+        selected_option_id: selectedOptionId,
+        response_mode: responseMode,
+      }),
+    }),
+
+  getProgress: (learnerId: string) =>
+    request<Progress>(`/api/learners/${encodeURIComponent(learnerId)}/progress`),
 }

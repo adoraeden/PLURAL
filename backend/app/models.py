@@ -98,6 +98,9 @@ class Question(Base):
     correct_option_id: Mapped[str] = mapped_column(String(8), nullable=False)
     explanation: Mapped[str] = mapped_column(String(800), nullable=False)
     difficulty: Mapped[str] = mapped_column(String(20), nullable=False, default="medium")
+    purpose: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="assessment"
+    )
 
 
 class Attempt(Base):

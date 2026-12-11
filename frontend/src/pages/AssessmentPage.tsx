@@ -338,14 +338,23 @@ export function AssessmentPage() {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
-            to="/home"
+            to="/next-step"
             className="inline-flex rounded-lg bg-brand px-6 py-3 font-semibold text-white no-underline hover:bg-brand-dark"
+          >
+            See your next step
+          </Link>
+          <Link
+            to="/progress"
+            className="inline-flex rounded-lg border border-line bg-surface px-6 py-3 font-semibold text-ink no-underline hover:border-ink-soft"
+          >
+            View progress
+          </Link>
+          <Link
+            to="/home"
+            className="font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
           >
             Back to learning home
           </Link>
-          <p className="text-sm text-ink-soft">
-            The next step uses these estimates to suggest what to revisit.
-          </p>
         </div>
       </section>
     )

@@ -68,8 +68,23 @@ def seed_content(db: Session) -> bool:
                     correct_option_id=question.correct_option_id,
                     explanation=question.explanation,
                     difficulty=question.difficulty,
+                    purpose="assessment",
                 )
             )
+
+        follow_up = seed.follow_up
+        db.add(
+            Question(
+                id=follow_up.id,
+                concept_id=seed.id,
+                prompt=follow_up.prompt,
+                options=[option.model_dump() for option in follow_up.options],
+                correct_option_id=follow_up.correct_option_id,
+                explanation=follow_up.explanation,
+                difficulty=follow_up.difficulty,
+                purpose="follow_up",
+            )
+        )
 
         db.add(
             Intervention(

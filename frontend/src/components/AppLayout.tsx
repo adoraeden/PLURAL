@@ -65,12 +65,22 @@ export function AppLayout() {
             <span className="text-xl font-bold tracking-[0.14em]">PLURAL</span>
           </Link>
           <nav aria-label="Primary">
-            <ul className="flex list-none items-center gap-4 p-0 text-sm font-semibold sm:gap-6">
+            <ul className="flex list-none flex-wrap items-center justify-end gap-x-4 gap-y-1 p-0 text-sm font-semibold sm:gap-x-6">
               {learner ? (
                 <>
                   <li>
                     <NavLink to="/home" className={navClass}>
                       Learning home
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/next-step" className={navClass}>
+                      Next step
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/progress" className={navClass}>
+                      Progress
                     </NavLink>
                   </li>
                   <li>

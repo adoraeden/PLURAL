@@ -181,23 +181,33 @@ export function HomePage() {
         </ol>
       ) : null}
 
-      <div className="mt-10 grid gap-4 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-[1fr_auto] sm:items-center">
-        <div>
-          <h2 className="text-xl font-bold text-ink">
-            Ready to check what you understand?
-          </h2>
-          <p className="mt-2 max-w-2xl text-ink-soft">
-            The electricity assessment has 10 questions and no timer. Answers are
-            marked on the server, and each concept&rsquo;s mastery estimate
-            updates separately.
+      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <section className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-xl font-bold text-ink">Your next step</h2>
+          <p className="mt-2 text-ink-soft">
+            PLURAL uses your assessment answers, mastery estimates, and the
+            prerequisite order to choose one activity and explain why.
           </p>
-        </div>
-        <Link
-          to="/assessment"
-          className="inline-flex justify-self-start rounded-lg bg-brand px-6 py-3 font-semibold text-white no-underline hover:bg-brand-dark sm:justify-self-end"
-        >
-          Start the assessment
-        </Link>
+          <Link
+            to="/next-step"
+            className="mt-4 inline-flex rounded-lg bg-brand px-5 py-3 font-semibold text-white no-underline hover:bg-brand-dark"
+          >
+            Get your next step
+          </Link>
+        </section>
+        <section className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-xl font-bold text-ink">Your progress</h2>
+          <p className="mt-2 text-ink-soft">
+            See every concept&rsquo;s estimated mastery, the timeline of
+            changes, and the support activities you have completed.
+          </p>
+          <Link
+            to="/progress"
+            className="mt-4 inline-flex rounded-lg border border-line bg-paper px-5 py-3 font-semibold text-ink no-underline hover:border-ink-soft"
+          >
+            View your progress
+          </Link>
+        </section>
       </div>
     </section>
   )

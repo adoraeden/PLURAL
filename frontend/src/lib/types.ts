@@ -113,3 +113,66 @@ export interface AssessmentResult {
   results: AttemptFeedback[]
   mastery: MasteryEntry[]
 }
+
+export type InterventionKind =
+  | 'simplified'
+  | 'steps'
+  | 'enrichment'
+  | 'prerequisite'
+
+export interface InterventionContent {
+  body?: string
+  key_points?: string[]
+  steps?: string[]
+  concept_id?: string
+  title?: string
+  summary?: string
+}
+
+export interface Intervention {
+  id: string
+  kind: InterventionKind
+  title: string
+  content: InterventionContent
+}
+
+export interface Assignment {
+  id: string
+  concept_id: string
+  concept_title: string
+  rule_id: string
+  reason: string
+  intervention: Intervention
+  assigned_at: string
+  completed_at: string | null
+}
+
+export interface Recommendation {
+  kind: 'assessment' | 'intervention'
+  rule_id: string
+  reason: string
+  concept: Concept | null
+  p_mastery: number | null
+  assignment: Assignment | null
+}
+
+export interface FollowUp {
+  assignment: Assignment
+  concept: Concept
+  question: Question
+}
+
+export interface MasteryEvent {
+  id: string
+  concept_id: string
+  concept_title: string
+  p_mastery: number
+  is_correct: boolean
+  created_at: string
+}
+
+export interface Progress {
+  mastery: MasteryEntry[]
+  events: MasteryEvent[]
+  interventions: Assignment[]
+}

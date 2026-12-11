@@ -92,6 +92,7 @@ def get_electricity_assessment(db: Session = Depends(get_db)) -> AssessmentOut:
     questions = db.scalars(
         select(Question)
         .join(Concept, Question.concept_id == Concept.id)
+        .where(Question.purpose == "assessment")
         .order_by(Concept.sort_order, Question.id)
     ).all()
 
