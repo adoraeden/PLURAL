@@ -1,14 +1,35 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ReadAloud } from '../components/ReadAloud'
+import { useLearner } from '../context/LearnerContext'
 import { usePageTitle } from '../lib/usePageTitle'
 
 type Level = 'low' | 'medium' | 'high'
 
 const levelValues: Record<Level, number> = { low: 1, medium: 2, high: 3 }
 
+type LearningApproach = 'visual' | 'guided' | 'listen'
+
+const learningSteps = [
+  { title: 'Capture light energy', body: 'Chlorophyll in the leaf absorbs energy from sunlight.' },
+  { title: 'Bring in the ingredients', body: 'Roots take in water, and carbon dioxide enters the leaf through tiny openings called stomata.' },
+  { title: 'Make glucose', body: 'The plant uses light energy to turn water and carbon dioxide into glucose, a sugar it can use and store.' },
+  { title: 'Release oxygen', body: 'Oxygen is produced during the process and released into the air.' },
+]
+
 export function PhotosynthesisPage() {
   usePageTitle('Photosynthesis')
+  const { learner } = useLearner()
+  const [approach, setApproach] = useState<LearningApproach>(() => {
+    const saved = learner?.profile.preferred_explanation
+    return saved === 'steps' ? 'guided' : learner?.profile.read_aloud ? 'listen' : 'visual'
+  })
+  const [guidedStep, setGuidedStep] = useState(0)
+
+  useEffect(() => {
+    const saved = learner?.profile.preferred_explanation
+    setApproach(saved === 'steps' ? 'guided' : learner?.profile.read_aloud ? 'listen' : 'visual')
+  }, [learner?.id, learner?.profile.preferred_explanation, learner?.profile.read_aloud])
   const [sunlight, setSunlight] = useState<Level>('high')
   const [water, setWater] = useState<Level>('high')
   const [carbonDioxide, setCarbonDioxide] = useState<Level>('medium')
@@ -27,7 +48,7 @@ export function PhotosynthesisPage() {
   const rateLabel = rate === 3 ? 'Faster' : rate === 2 ? 'Steady' : 'Slower'
 
   return (
-    <main className="topic-page">
+    <div className="topic-page">
       <div className="topic-breadcrumb"><Link to="/home">Discover</Link><span aria-hidden="true">/</span><span>Biology</span></div>
 
       <section className="topic-hero biology-hero">
@@ -39,6 +60,30 @@ export function PhotosynthesisPage() {
         </div>
         <div className="plant-hero-art" aria-hidden="true"><span className="sun">☀️</span><span className="plant">🌱</span><span className="sparkle s1">✦</span><span className="sparkle s2">✳</span></div>
       </section>
+
+      <section className="approach-picker" aria-labelledby="approach-heading">
+        <div><span className="topic-kicker">CHOOSE YOUR WAY IN</span><h2 id="approach-heading">How would you like to explore?</h2><p>Try a different approach whenever you want. The science stays the same; the way you work through it changes.</p></div>
+        <div className="approach-options" role="group" aria-label="Choose a learning approach">
+          <button type="button" aria-pressed={approach === 'visual'} onClick={() => setApproach('visual')}><span aria-hidden="true">🌿</span><strong>Explore visually</strong><small>Change conditions and see what happens.</small></button>
+          <button type="button" aria-pressed={approach === 'guided'} onClick={() => { setApproach('guided'); setGuidedStep(0) }}><span aria-hidden="true">🧩</span><strong>One step at a time</strong><small>Focus on one part of the process at once.</small></button>
+          <button type="button" aria-pressed={approach === 'listen'} onClick={() => setApproach('listen')}><span aria-hidden="true">🎧</span><strong>Listen and follow</strong><small>Hear the explanation while reading along.</small></button>
+        </div>
+      </section>
+
+      {approach === 'guided' ? <section className="guided-learning-panel" aria-labelledby="guided-heading" aria-live="polite">
+        <div className="guided-step-count">STEP {guidedStep + 1} OF {learningSteps.length}</div>
+        <div className="guided-step-visual" aria-hidden="true">{['☀️','💧','🍬','🌬️'][guidedStep]}</div>
+        <h2 id="guided-heading">{learningSteps[guidedStep].title}</h2>
+        <p>{learningSteps[guidedStep].body}</p>
+        <div className="guided-progress" aria-label={`Step ${guidedStep + 1} of ${learningSteps.length}`}><span style={{ width: `${((guidedStep + 1) / learningSteps.length) * 100}%` }} /></div>
+        <div className="guided-actions"><button type="button" disabled={guidedStep === 0} onClick={() => setGuidedStep((step) => Math.max(0, step - 1))}>← Previous</button><button type="button" onClick={() => setGuidedStep((step) => step === learningSteps.length - 1 ? 0 : step + 1)}>{guidedStep === learningSteps.length - 1 ? 'Start again' : 'Next step →'}</button></div>
+      </section> : null}
+
+      {approach === 'listen' ? <section className="listen-learning-panel" aria-labelledby="listen-heading">
+        <div><span className="topic-kicker">LISTEN AND FOLLOW</span><h2 id="listen-heading">Hear the idea. Keep the words in view.</h2><p>Start the narration when you're ready. The complete transcript stays visible, and you can stop or replay it at any time.</p></div>
+        <ReadAloud text="Photosynthesis is how plants make food. Chlorophyll in leaves captures light energy. Roots absorb water, and carbon dioxide enters through tiny openings in the leaves. Using light energy, the plant makes glucose and releases oxygen." label="Play the explanation" />
+        <ol>{learningSteps.map((item, index) => <li key={item.title}><strong>{index + 1}. {item.title}</strong><span>{item.body}</span></li>)}</ol>
+      </section> : null}
 
       <section className="topic-section" aria-labelledby="big-idea">
         <div className="topic-section-heading"><span className="topic-step">01</span><div><p className="section-kicker">THE BIG IDEA</p><h2 id="big-idea">A plant is like a tiny food-making factory</h2></div></div>
@@ -56,7 +101,7 @@ export function PhotosynthesisPage() {
         <p className="equation-note">Sunlight provides the energy for this process. It is not used up as an ingredient.</p>
       </section>
 
-      <section className="explorer-panel" aria-labelledby="explorer-heading">
+      {approach === 'visual' ? <section className="explorer-panel" aria-labelledby="explorer-heading">
         <div className="explorer-intro">
           <span className="topic-kicker">TRY IT YOURSELF</span>
           <h2 id="explorer-heading">Give the plant what it needs</h2>
@@ -80,7 +125,7 @@ export function PhotosynthesisPage() {
             <div className="rate-result"><span>Illustrative photosynthesis rate</span><strong>{rateLabel}</strong><p>{limitingFactor.name === 'sunlight' ? 'Sunlight' : limitingFactor.name === 'water' ? 'Water' : 'Carbon dioxide'} is the limiting factor in this example. Increasing the other inputs alone will not remove this limit.</p></div>
           </div>
         </div>
-      </section>
+      </section> : null}
 
       <section className="topic-section" aria-labelledby="steps-heading">
         <div className="topic-section-heading"><span className="topic-step">02</span><div><p className="section-kicker">BREAK IT DOWN</p><h2 id="steps-heading">What happens inside a leaf?</h2></div></div>
