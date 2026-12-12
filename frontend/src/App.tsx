@@ -409,6 +409,8 @@ export default function App() {
             progress={progress}
             onEnterSubject={handleEnterSubject}
             onResetProgress={() => setProgress(DEFAULT_PROGRESS)}
+            apiLearnerId={apiLearnerId}
+            learnerStatus={learnerStatus}
           />
         ) : activeNav === 'accessibility' ? (
           <AccessibilityView
