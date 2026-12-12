@@ -306,7 +306,7 @@ const CELL_ORGANELLES = [
   },
 ] as const;
 
-export function BiologySpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) {
+export function BiologySpaceLab({ onSpeak }: LabProps) {
   const [tab, setTab] = useState<'plant' | 'cell'>('plant');
   const [light, setLight] = useState(75);
   const [water, setWater] = useState(70);
