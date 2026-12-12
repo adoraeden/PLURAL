@@ -7,7 +7,7 @@ lines as soon as the live services exist.
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Application is deployed | ❌ Not deployed (decision) | Configs in `render.yaml`, `frontend/vercel.json`; runbook in `docs/deployment.md`. Hosting accounts were unavailable, so the demo runs locally. |
+| Application is deployed | ❌ Not verified | Configs in `render.yaml`, `frontend/vercel.json`; runbook in `docs/deployment.md`. The public alias `plural.vercel.app` serves an older build and the PR preview is Vercel-login-protected, so a live demo of this branch cannot be confirmed. |
 | A new learner can enter | ✅ | `POST /api/learners`, onboarding page, browser-checked. |
 | Electricity lesson is accessible | ✅ | `/lessons/:conceptId`, three formats, five concepts. |
 | Accessible explanations available | ✅ | Structured, simplified, step-by-step, key points, read-aloud. |
@@ -22,7 +22,7 @@ lines as soon as the live services exist.
 | Progress is visible | ✅ | Mastery bars, timeline, support activities. |
 | Alternative communication works | ✅ | Keyboard-first answers and confirmed browser voice answers with written fallback. |
 | Core journey has automated tests | ✅ | 50 backend tests; frontend build/lint; browser journey checks. |
-| Works on the deployed URL | ❌ Not verified (no deployment) | Local production build is verified; the deployed check cannot be claimed. |
+| Works on the deployed URL | ❌ Not verified | Local production build is verified at 1440px and 390px; the public alias is an older build and the PR preview is login-protected, so the deployed check cannot be claimed. |
 | Repository with useful README | ✅ | <https://github.com/adoraeden/PLURAL> (repository is private as of 11 Dec 2026) |
 | Adaption experiment documented honestly | 🟡 Prepared | Dataset reviewed; estimate pending; no credits spent. |
 

@@ -101,5 +101,9 @@ The React stylesheet now imports Fredoka, Nunito Sans, Fira Code and Atkinson Hy
 - The Ohm's law widget is a client-side ideal-circuit demonstration. It does not write assessment attempts or BKT evidence.
 - Learner mobile navigation now uses a five-destination bottom dock at widths up to 600px; secondary About and Switch demo links remain available on larger layouts / through direct routes.
 - Automated CI is not a substitute for browser-based visual review or manual assistive-technology testing.
-- A browser session against this private repository could not be launched in the isolated review desktop because GitHub clone authentication was unavailable. No claim of visual browser sign-off is made.
+- Local browser verification (2026-12-12) ran against the production build served from this checkout with the authoritative backend on `127.0.0.1:8000`. Checked routes: `/`, `/about`, `/demo`, `/start`, `/teacher-demo`, `/home`, `/lessons/current`, `/assessment`, `/next-step`, `/progress`, `/settings`, `/learn/photosynthesis`.
+- At 1440px the landing hero renders as two columns with four subject cards and three pillars; the learner shell uses a fixed 256px rail with `main`/footer offset by 256px and seven nav links. At 390px the landing page is single-column and the learner dock is fixed to the bottom with matching body padding; no horizontal overflow was measured.
+- Light and dark themes were checked on `/`, `/home`, `/lessons/current` and `/assessment` with no residual dominant-violet surfaces and no horizontal overflow. Keyboard Tab reaches “Skip to main content” first with a solid turquoise focus ring.
+- Contrast ratios were computed for key text/background pairs; the lowest checked normal-text ratio was 4.65 (turquoise heading on mint), and button white-on-turquoise is 5.23.
+- The public Vercel alias (`plural.vercel.app`) still serves an older build, and the PR preview is Vercel-login-protected, so deployed visual sign-off cannot be claimed from this session.
 - Manual NVDA, JAWS, VoiceOver and TalkBack sessions, disabled-learner co-design, and formal WCAG 2.2 AA assessment remain outstanding.
