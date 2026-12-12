@@ -485,3 +485,40 @@
 .circuit-result code { overflow-wrap: anywhere; color: var(--app-muted); font-size: .78rem; }
 .circuit-lab-note { margin: 1rem 0 0; color: var(--app-muted); font-size: .82rem; }
 @media (max-width: 720px) { .circuit-lab-grid { grid-template-columns: 1fr; } }
+
+
+/* Compact learner dock on small screens; visitor navigation stays in the header. */
+@media (max-width: 600px) {
+  body:has(.learner-nav) { padding-bottom: 5.75rem; }
+  .site-header-inner:has(.learner-nav) { display: flex; flex-wrap: nowrap; min-height: 64px; }
+  .site-header-inner:has(.learner-nav) .learner-nav {
+    position: fixed;
+    z-index: 45;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-around;
+    gap: .15rem;
+    width: 100%;
+    padding: .45rem .35rem max(.45rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--app-line);
+    background: var(--app-surface);
+    box-shadow: 0 -8px 28px rgba(24, 28, 27, .10);
+    overflow: visible;
+  }
+  .learner-nav .nav-link {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: .45rem .2rem;
+    border-radius: .8rem;
+    font-size: .68rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  .learner-nav .nav-link[href="/about"],
+  .learner-nav .nav-link[href="/demo"] { display: none; }
+  .tour-launch { bottom: 5.9rem; }
+}
