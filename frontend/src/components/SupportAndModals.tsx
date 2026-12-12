@@ -119,8 +119,8 @@ export function AccessibilityView({
             },
             {
               key: 'highContrast' as const,
-              label: 'High-Contrast Outlines',
-              desc: 'Strengthens card borders and dividers across all subjects.',
+              label: 'Stronger Borders & Focus Outlines',
+              desc: 'Thickens interface borders and adds a high-visibility outline to focused controls.',
             },
             {
               key: 'reduceMotion' as const,
