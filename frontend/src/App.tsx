@@ -56,6 +56,7 @@ const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   soundEffectsEnabled: true,
   captionsEnabled: true,
   preferredVoiceURI: '',
+  focusSegmentsMode: false,
   keyboardFirstMode: false,
 };
 
