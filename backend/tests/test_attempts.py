@@ -210,6 +210,34 @@ def test_batch_rejects_duplicate_questions(client: TestClient) -> None:
     assert response.status_code == 422
 
 
+def test_batch_invalid_option_writes_no_partial_attempts(client: TestClient) -> None:
+    learner_id = _create_learner(client)
+    questions = _assessment(client)["questions"][:2]
+
+    response = client.post(
+        "/api/assessments/electricity/submit",
+        json={
+            "learner_id": learner_id,
+            "answers": [
+                {
+                    "question_id": questions[0]["id"],
+                    "selected_option_id": questions[0]["options"][0]["id"],
+                },
+                {
+                    "question_id": questions[1]["id"],
+                    "selected_option_id": "not-an-option",
+                },
+            ],
+        },
+    )
+
+    assert response.status_code == 422
+    mastery = client.get(f"/api/learners/{learner_id}/mastery").json()
+    assert all(item["assessed"] is False for item in mastery)
+    progress = client.get(f"/api/learners/{learner_id}/progress").json()
+    assert progress["events"] == []
+
+
 def test_batch_rejects_unknown_question(client: TestClient) -> None:
     learner_id = _create_learner(client)
 
