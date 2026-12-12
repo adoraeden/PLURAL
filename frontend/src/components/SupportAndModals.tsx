@@ -128,11 +128,6 @@ export function AccessibilityView({
               desc: 'Disables Pip and transition animations for calm, instant updates.',
             },
             {
-              key: 'focusSegmentsMode' as const,
-              label: 'Short Learning Segments',
-              desc: 'Shows bite-sized checkpoint guidance inside lessons.',
-            },
-            {
               key: 'keyboardFirstMode' as const,
               label: 'Keyboard-First Focus Rings',
               desc: 'Highlights every focused element with high-visibility golden rings.',
