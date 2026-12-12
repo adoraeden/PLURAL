@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation, ApiFollowUp } from '../lib/api';
+import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation, ApiFollowUp, ApiProgress } from '../lib/api';
 import { AccessibilitySettings, LearnerProgress, PipState, SubjectId } from '../types';
 import { PRACTICE_QUESTIONS, SUBJECT_COLOR_CLASSES, SUBJECT_WORLDS } from '../data/subjects';
 import { playPipSound, speakText } from '../utils/speech';
@@ -497,14 +497,38 @@ interface ProgressViewProps {
   progress: LearnerProgress;
   onEnterSubject: (subjectId: SubjectId) => void;
   onResetProgress: () => void;
+  apiLearnerId: string | null;
+  learnerStatus: 'loading' | 'ready' | 'error';
 }
 
 export function ProgressView({
   progress,
   onEnterSubject,
   onResetProgress,
+  apiLearnerId,
+  learnerStatus,
 }: ProgressViewProps) {
   const [confirmReset, setConfirmReset] = useState(false);
+  const [serverProgress, setServerProgress] = useState<ApiProgress | null>(null);
+  const [serverProgressError, setServerProgressError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!apiLearnerId || learnerStatus !== 'ready') return;
+    let cancelled = false;
+    pluralApi.getProgress(apiLearnerId)
+      .then((data) => {
+        if (!cancelled) {
+          setServerProgress(data);
+          setServerProgressError(null);
+        }
+      })
+      .catch((reason: unknown) => {
+        if (!cancelled) {
+          setServerProgressError(reason instanceof Error ? reason.message : 'Could not load saved learning evidence.');
+        }
+      });
+    return () => { cancelled = true; };
+  }, [apiLearnerId, learnerStatus]);
 
   const totalTopics = SUBJECT_WORLDS.reduce((sum, w) => sum + w.topics.length, 0);
   const completedTopicCount = progress.completedTopics.length;
