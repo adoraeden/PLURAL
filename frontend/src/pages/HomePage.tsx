@@ -78,7 +78,15 @@ export function HomePage() {
       .finally(() => {
         if (active) setLoading(false)
       })
-    return (
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => load(), [load])
+
+  const lessonByConcept = new Map(lessons.map((lesson) => [lesson.concept_id, lesson]))
+  const firstLesson = lessons[0]
+
+  return (
     <div className="plural-dashboard">
       <header className="dashboard-topline">
         <div>
