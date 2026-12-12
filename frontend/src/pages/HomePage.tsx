@@ -87,23 +87,14 @@ export function HomePage() {
 
   return (
     <div className="learning-home">
-      <section className="welcome-banner" aria-labelledby="home-heading">
+      <section className="welcome-banner welcome-banner-compact" aria-labelledby="home-heading">
         <div className="welcome-copy">
-          <span className="eyebrow-pill"><span aria-hidden="true">✦</span> YOUR SPACE TO EXPLORE</span>
+          <span className="eyebrow-pill"><span aria-hidden="true">✦</span> YOUR LEARNING SPACE</span>
           <h1 id="home-heading">
-            {learner?.display_name ? <>Hey {learner.display_name},<br />what are we curious about today?</> : <>What are we<br />curious about today?</>}
+            {learner?.display_name ? <>Welcome back, {learner.display_name}.</> : <>What would you like to learn today?</>}
           </h1>
-          <p>Big ideas, little steps, and lots of ways to make learning yours.</p>
-          <a href="#subjects" className="welcome-button">Explore subjects <span aria-hidden="true">↓</span></a>
-        </div>
-        <div className="welcome-art" aria-hidden="true">
-          <div className="art-sun">✦</div>
-          <div className="art-orbit orbit-one" />
-          <div className="art-orbit orbit-two" />
-          <div className="art-book">📚</div>
-          <div className="art-spark spark-one">✳</div>
-          <div className="art-spark spark-two">✦</div>
-          <div className="art-note">LEARN<br />YOUR WAY</div>
+          <p>Pick up where you left off, explore a subject or practise an idea.</p>
+          <a href="#subjects" className="welcome-button">Browse subjects <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -141,8 +132,8 @@ export function HomePage() {
               <span className="subject-topics">{subject.topics}</span>
               {'href' in subject ? (
                 <Link to={subject.href} className="subject-action">Explore biology <span aria-hidden="true">↗</span></Link>
-              ) : 'active' in subject && subject.active ? (
-                <a href="#physics-learning" className="subject-action">Explore physics <span aria-hidden="true">↗</span></a>
+              ) : 'active' in subject && subject.active && firstLesson ? (
+                <Link to={`/lessons/${firstLesson.concept_id}`} className="subject-action">Explore physics <span aria-hidden="true">↗</span></Link>
               ) : (
                 <span className="subject-action subject-coming">More adventures coming <span aria-hidden="true">✦</span></span>
               )}
