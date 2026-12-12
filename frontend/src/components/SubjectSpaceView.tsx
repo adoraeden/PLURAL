@@ -306,22 +306,24 @@ export function SubjectSpaceView({
                           bookmark
                         </span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onToggleCompleteTopic(topic.id)}
-                        aria-label={`Mark ${topic.title} complete`}
-                        className={`w-9 h-9 rounded-full border-2 flex items-center justify-center cursor-pointer ${
-                          isDone
-                            ? 'bg-success-container text-on-success-container border-success'
-                            : 'border-light-outline-variant dark:border-dark-outline-variant'
-                        }`}
-                      >
-                        <span className="material-symbols-outlined text-[18px]">
-                          {isDone ? 'check_circle' : 'radio_button_unchecked'}
-                        </span>
-                      </button>
+                      <label className="inline-flex items-center gap-2 min-h-[40px] px-2 rounded-lg border-2 border-light-outline-variant dark:border-dark-outline-variant text-label-md cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={isDone}
+                          onChange={() => onToggleCompleteTopic(topic.id)}
+                          className="h-4 w-4 accent-emerald-600 cursor-pointer"
+                          aria-label={`Mark ${topic.title} as completed`}
+                        />
+                        <span>{isDone ? 'Completed' : 'Mark complete'}</span>
+                      </label>
                     </div>
                   </div>
+
+                  {isDone && (
+                    <p role="status" className="text-label-md text-success font-semibold">
+                      ✓ {topic.title} is marked complete and included in your learning progress.
+                    </p>
+                  )}
 
                   {isExpanded && (
                     <div className="pt-2 mt-1 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
@@ -339,13 +341,15 @@ export function SubjectSpaceView({
                           </span>
                           <span>Play Narration</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => onToggleCompleteTopic(topic.id)}
-                          className="min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-label-md cursor-pointer"
-                        >
-                          {isDone ? 'Completed' : 'Mark Read'}
-                        </button>
+                        <label className="inline-flex items-center gap-2 min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-label-md cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={isDone}
+                            onChange={() => onToggleCompleteTopic(topic.id)}
+                            className="h-4 w-4 accent-emerald-600 cursor-pointer"
+                          />
+                          <span>{isDone ? 'Topic completed' : 'I have finished this topic'}</span>
+                        </label>
                       </div>
                     </div>
                   )}
