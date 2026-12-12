@@ -19,6 +19,9 @@ export function LandingPage() {
   usePageTitle('Inclusive learning has no single form')
   const { learner } = useLearner()
   const destination = learner ? '/home' : '/start'
+  const understandDestination = learner ? '/home#subjects' : '/demo'
+  const adaptDestination = learner ? '/next-step' : '/start'
+  const expressDestination = learner ? '/assessment' : '/start'
 
   return (
     <div className="landing-page">
@@ -26,8 +29,8 @@ export function LandingPage() {
         <div className="landing-hero-copy">
           <span className="landing-eyebrow"><span aria-hidden="true">✦</span> BUILT FOR DIFFERENT WAYS OF LEARNING</span>
           <p className="landing-audience">A learning space designed with disabled and neurodivergent students in mind.</p>
-          <h1 id="hero-heading">Your mind.<br /><span>Your way.</span><br />Your next big idea.</h1>
-          <p>Learning should not depend on one way of reading, listening, responding or keeping pace. PLURAL gives students more ways to explore ideas, get support and show what they know.</p>
+          <h1 id="hero-heading">Big ideas.<br /><span>Many ways</span><br />to learn.</h1>
+          <p>Learning should not depend on one way of reading, listening, responding or keeping pace. PLURAL helps students explore ideas, find the support that works and show what they know.</p>
           <div className="landing-actions">
             <Link to={destination} className="landing-primary">{learner ? 'Keep exploring' : 'Start learning'} <span aria-hidden="true">→</span></Link>
             <Link to="/demo" className="landing-secondary">Try a demo profile</Link>
@@ -48,14 +51,18 @@ export function LandingPage() {
       <section className="landing-subjects" aria-labelledby="subjects-heading">
         <div className="landing-section-heading"><div><span className="section-kicker">A WORLD OF IDEAS</span><h2 id="subjects-heading">Curiosity comes in every shape.</h2></div><p>Explore different subjects, discover new interests and find approaches that make ideas click.</p></div>
         <div className="landing-subject-grid">
-          {subjects.map((subject) => <div className={`landing-subject ${subject.color}`} key={subject.name}><span aria-hidden="true">{subject.icon}</span><strong>{subject.name}</strong></div>)}
+          {subjects.map((subject) => <Link to={destination} className={`landing-subject ${subject.color}`} key={subject.name}><span aria-hidden="true">{subject.icon}</span><strong>{subject.name}</strong><small>Explore subject options →</small></Link>)}
         </div>
       </section>
 
       <section id="pillars" className="landing-pillars" aria-labelledby="pillars-heading">
         <div className="landing-section-heading"><div><span className="section-kicker">ONE JOURNEY, MANY POSSIBILITIES</span><h2 id="pillars-heading">Learning is more than one thing.</h2></div><p>PLURAL connects accessible content, responsive teaching and inclusive ways to participate.</p></div>
         <div className="landing-pillar-grid">
-          {pillars.map((pillar, index) => <article className={`landing-pillar ${pillar.color}`} key={pillar.name}><span className="pillar-icon" aria-hidden="true">{pillar.icon}</span><span className="pillar-number">0{index + 1}</span><h3>{pillar.name}</h3><p>{pillar.summary}</p></article>)}
+          {pillars.map((pillar, index) => {
+            const href = index === 0 ? understandDestination : index === 1 ? adaptDestination : expressDestination
+            const action = index === 0 ? "Explore learning" : index === 1 ? "See your next step" : "Try an assessment"
+            return <Link to={href} className={`landing-pillar ${pillar.color}`} key={pillar.name}><span className="pillar-icon" aria-hidden="true">{pillar.icon}</span><span className="pillar-number">0{index + 1}</span><h3>{pillar.name}</h3><p>{pillar.summary}</p><strong className="pillar-action">{action} →</strong></Link>
+          })}
         </div>
       </section>
 
