@@ -5,6 +5,24 @@ import { PRACTICE_QUESTIONS, SUBJECT_COLOR_CLASSES, SUBJECT_WORLDS } from '../da
 import { playPipSound, speakText } from '../utils/speech';
 import { PipCompanionCard, PipMascot } from './PipMascot';
 
+type SpeechRecognitionAlternativeLike = { transcript: string };
+type SpeechRecognitionResultLike = { 0: SpeechRecognitionAlternativeLike };
+type SpeechRecognitionEventLike = { results: ArrayLike<SpeechRecognitionResultLike> };
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type SpeechRecognitionWindow = Window & {
+  SpeechRecognition?: new () => SpeechRecognitionLike;
+  webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+};
+
 interface PracticeViewProps {
   initialSubjectFilter?: SubjectId | 'all';
   progress: LearnerProgress;
@@ -39,6 +57,9 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
+  const [voiceDrafts, setVoiceDrafts] = useState<Record<string, string>>({});
+  const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
+  const [listeningQuestion, setListeningQuestion] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,13 +112,36 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
     });
   }, [recommendation, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
 
+  const captureVoiceAnswer = (questionId: string) => {
+    const SpeechRecognition = (window as SpeechRecognitionWindow).SpeechRecognition
+      ?? (window as SpeechRecognitionWindow).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setVoiceNotice('Voice answers are not supported in this browser. You can still choose an answer using the buttons.');
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = navigator.language || 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    setVoiceNotice('Listening. Say the answer option aloud; you will review it before submission.');
+    setListeningQuestion(questionId);
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript?.trim();
+      if (transcript) setVoiceDrafts((previous) => ({ ...previous, [questionId]: transcript }));
+    };
+    recognition.onerror = () => setVoiceNotice('Voice input could not be captured. Check microphone permission or choose an answer instead.');
+    recognition.onend = () => setListeningQuestion((current) => current === questionId ? null : current);
+    try { recognition.start(); }
+    catch { setListeningQuestion(null); setVoiceNotice('Voice input could not start. Choose an answer using the buttons instead.'); }
+  };
+
   const submit = async (questionId: string, selectedOptionId?: string) => {
     if (!learnerId) return;
     const selected = selectedOptionId ?? answers[questionId];
     if (!selected) return;
     setBusy(true); setError(null);
     try {
-      const result = await pluralApi.submitAttempt(learnerId, questionId, selected);
+      const result = await pluralApi.submitAttempt(learnerId, questionId, selected, voiceDrafts[questionId] ? 'voice' : 'select');
       const updatedFeedback = { ...feedback, [questionId]: result };
       setFeedback(updatedFeedback);
       const allQuestionsAnswered = !!assessment && assessment.questions.every((question) => updatedFeedback[question.id]);
@@ -271,6 +315,22 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
                 </button>
               ))}
             </div>
+                        {!result && (
+              <div className="flex flex-col gap-2">
+                <button type="button" disabled={busy || learnerStatus !== 'ready' || listeningQuestion === question.id}
+                  onClick={() => captureVoiceAnswer(question.id)}
+                  className="self-start rounded-full border border-primary px-4 py-2 text-sm disabled:opacity-50">
+                  {listeningQuestion === question.id ? 'Listening…' : 'Answer by voice'}
+                </button>
+                {voiceDrafts[question.id] && (
+                  <div className="rounded-lg border border-primary/40 p-3 flex flex-col gap-2">
+                    <p><span className="font-semibold">Heard:</span> “{voiceDrafts[question.id]}”</p>
+                    <p className="text-sm">Choose the matching option below to confirm and submit your spoken answer.</p>
+                  </div>
+                )}
+                {voiceNotice && <p role="status" className="text-sm">{voiceNotice}</p>}
+              </div>
+            )}
             {!result ? (
               <p className="text-sm text-light-on-surface-variant" role="status">
                 {answers[question.id] ? 'Saving your answer…' : 'Choose an answer. It will be checked and saved automatically.'}
