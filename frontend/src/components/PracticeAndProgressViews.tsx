@@ -82,9 +82,9 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
     });
   }, [recommendation, accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
 
-  const submit = async (questionId: string) => {
+  const submit = async (questionId: string, selectedOptionId?: string) => {
     if (!learnerId) return;
-    const selected = answers[questionId];
+    const selected = selectedOptionId ?? answers[questionId];
     if (!selected) return;
     setBusy(true); setError(null);
     try {
@@ -147,17 +147,19 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
               {question.options.map((option) => (
                 <button key={option.id} type="button" disabled={!!result || learnerStatus !== 'ready' || busy}
                   aria-pressed={answers[question.id] === option.id}
-                  onClick={() => setAnswers((previous) => ({ ...previous, [question.id]: option.id }))}
+                  onClick={() => {
+                    setAnswers((previous) => ({ ...previous, [question.id]: option.id }));
+                    void submit(question.id, option.id);
+                  }}
                   className={`rounded-lg border-2 p-3 text-left min-h-12 ${answers[question.id] === option.id ? 'border-primary bg-turquoise-soft' : 'border-light-outline-variant'}`}>
                   {option.text}
                 </button>
               ))}
             </div>
             {!result ? (
-              <button type="button" disabled={!answers[question.id] || learnerStatus !== 'ready' || busy}
-                onClick={() => void submit(question.id)} className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">
-                Check answer
-              </button>
+              <p className="text-sm text-light-on-surface-variant" role="status">
+                {answers[question.id] ? 'Saving your answer…' : 'Choose an answer. It will be checked and saved automatically.'}
+              </p>
             ) : (
               <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3">
                 <p className="font-bold">{result.is_correct ? 'Correct — well done!' : 'Not quite. Let’s work through it.'}</p>
