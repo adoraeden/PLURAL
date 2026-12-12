@@ -47,6 +47,18 @@ The imported frontend persists its full accessibility preference object in brows
 
 The backend learner profile supports only `text_scale`, `high_contrast`, `reduced_motion`, `read_aloud`, `preferred_explanation`, and `response_mode`. The imported frontend does not yet synchronize its accessibility settings with that backend profile. Several UI preferences are frontend-only; each must be tested for actual effect before being described as universally supported. This synchronization and full accessibility verification belong to the planned implementation work, not to an assumed existing capability.
 
+## Browser feedback and remediation in progress
+
+The first local walkthrough exposed three usability gaps in the Electricity journey: question audio required a manual read-aloud action, the learner was not clearly guided from an intervention to its follow-up, and selecting an answer did not itself submit evidence because a separate check button was required.
+
+The current remediation batch:
+- Submits an Electricity answer immediately when an option is selected; the backend remains responsible for correctness and BKT updates.
+- Attempts automatic speech for the first Electricity question, subsequent unanswered questions, and assigned intervention narration when read-aloud is enabled. Browser autoplay restrictions may still require an initial user gesture; a notice explains that limitation.
+- Starts subject overview narration when entering a subject and starts a topic narration when its topic is expanded, when read-aloud is enabled.
+- Clarifies that answer submissions are saved automatically, while an intervention is only complete after the learner completes it and its follow-up becomes available.
+
+The learner's report that the Progress view appeared empty is not yet fully explained. The Progress view reads server-side evidence; local demo interactions do not populate that server record. Retest it after submitting an Electricity answer with this automatic-submit flow. Do not treat opening a topic, playing audio, bookmarking, or visiting a lab as proof of concept mastery.
+
 ## Remaining Phase 0 gaps
 
 1. **Runtime journey not yet verified on the imported frontend.** Verify learner bootstrap, loading the Electricity assessment, submitting answers, server feedback/BKT update, recommendation, intervention completion, follow-up submission, and saved progress after refresh.
