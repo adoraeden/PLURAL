@@ -766,9 +766,34 @@ export function ProgressView({
                 ))}
               </ul>
             )}
+            {serverProgress.events.length > 0 && (
+              <div className="border-t border-light-outline-variant dark:border-dark-outline-variant pt-3">
+                <h3 className="font-semibold mb-2">Recent learning evidence</h3>
+                <ol className="flex flex-col gap-2">
+                  {serverProgress.events.slice(0, 8).map((event) => (
+                    <li key={event.id} className="flex flex-wrap items-start justify-between gap-2 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3">
+                      <div>
+                        <p className="font-medium">{event.concept_title}</p>
+                        <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                          {event.is_correct ? 'Answer correct' : 'Answer needs more practice'} · {new Date(event.created_at).toLocaleString()}
+                        </p>
+                      </div>
+                      <span className="font-semibold tabular-nums">{Math.round(event.p_mastery * 100)}% estimated mastery</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Mastery is an estimate from recorded answers, not a diagnosis or a guarantee of understanding.</p>
+              </div>
+            )}
             {serverProgress.interventions.length > 0 && (
-              <div><h3 className="font-semibold">Adaptive activities</h3>
-                <ul>{serverProgress.interventions.map((item) => <li key={item.id}>{item.intervention.title} — {item.completed_at ? 'Completed' : 'In progress'}</li>)}</ul>
+              <div className="border-t border-light-outline-variant dark:border-dark-outline-variant pt-3">
+                <h3 className="font-semibold mb-2">Adaptive activities</h3>
+                <ul className="flex flex-col gap-2">{serverProgress.interventions.map((item) => (
+                  <li key={item.id} className="flex flex-wrap justify-between gap-2">
+                    <span>{item.intervention.title}</span>
+                    <span>{item.completed_at ? 'Completed' : 'In progress'}</span>
+                  </li>
+                ))}</ul>
               </div>
             )}
           </>
