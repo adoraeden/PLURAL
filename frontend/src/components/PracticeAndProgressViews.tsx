@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation, ApiFollowUp, ApiProgress } from '../lib/api';
+import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation, ApiFollowUp, ApiProgress, ApiLesson } from '../lib/api';
 import { AccessibilitySettings, LearnerProgress, PipState, SubjectId } from '../types';
 import { PRACTICE_QUESTIONS, SUBJECT_COLOR_CLASSES, SUBJECT_WORLDS } from '../data/subjects';
 import { playPipSound, speakText } from '../utils/speech';
@@ -25,6 +25,9 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
   accessibility: AccessibilitySettings;
 }) {
   const [assessment, setAssessment] = useState<ApiAssessment | null>(null);
+  const [lessons, setLessons] = useState<ApiLesson[]>([]);
+  const [activeLessonId, setActiveLessonId] = useState('current');
+  const [lessonFormat, setLessonFormat] = useState<'structured' | 'simplified' | 'steps'>('structured');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<Record<string, ApiAttemptFeedback>>({});
   const [recommendation, setRecommendation] = useState<ApiRecommendation | null>(null);
@@ -41,6 +44,10 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       .then((data) => {
         if (!cancelled) {
           setAssessment(data);
+          setActiveLessonId(data.concepts[0]?.id ?? 'current');
+          void Promise.all(data.concepts.map((concept) => pluralApi.getLesson(concept.id)))
+            .then((items) => { if (!cancelled) setLessons(items); })
+            .catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load lesson content.'); });
           if (!accessibility.voiceMuted && data.questions[0]) {
             const started = speakText(data.questions[0].prompt, {
               rate: accessibility.speechRate,
@@ -144,6 +151,68 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       {error && <p role="alert" className="rounded-lg bg-error-container p-3">{error}</p>}
       {audioNotice && <p role="status" className="text-sm">{audioNotice}</p>}
       {!assessment && !error && <p role="status">Loading electricity questions…</p>}
+      {assessment && lessons.length > 0 && (() => {
+        const activeLesson = lessons.find((item) => item.concept.id === activeLessonId) ?? lessons[0];
+        const content = activeLesson.lesson.content;
+        const lessonText = lessonFormat === 'steps'
+          ? (content.steps ?? []).map((step, index) => `Step ${index + 1}. ${step}`).join(' ')
+          : content[lessonFormat] ?? content.structured ?? '';
+        return (
+          <section className="rounded-2xl border-2 border-primary/30 p-5 flex flex-col gap-4" aria-labelledby="lesson-library-title">
+            <div>
+              <p className="text-label-md text-primary font-semibold">UNDERSTAND · LESSON SPACE</p>
+              <h2 id="lesson-library-title" className="font-headline text-headline-md">Learn the idea before you practise</h2>
+              <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Choose a concept, then switch how it is explained. These are different representations of the same lesson.</p>
+            </div>
+            <div className="flex flex-wrap gap-2" aria-label="Choose a concept">
+              {lessons.map((item) => (
+                <button key={item.concept.id} type="button" aria-pressed={activeLesson.concept.id === item.concept.id}
+                  onClick={() => setActiveLessonId(item.concept.id)}
+                  className={`rounded-full border-2 px-4 py-2 text-sm ${activeLesson.concept.id === item.concept.id ? 'border-primary bg-primary text-on-primary' : 'border-light-outline-variant dark:border-dark-outline-variant'}`}>
+                  {item.concept.title}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" aria-label="Choose lesson format">
+              {([
+                ['structured', 'Full explanation'],
+                ['simplified', 'Simpler explanation'],
+                ['steps', 'Step by step'],
+              ] as const).map(([format, label]) => (
+                <button key={format} type="button" aria-pressed={lessonFormat === format}
+                  onClick={() => setLessonFormat(format)}
+                  className={`rounded-lg border px-3 py-2 text-sm ${lessonFormat === format ? 'border-primary bg-turquoise-soft' : 'border-light-outline-variant dark:border-dark-outline-variant'}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <article className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-4 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-headline text-title-lg">{activeLesson.lesson.title}</h3>
+                <button type="button" onClick={() => speakText(lessonText, { rate: accessibility.speechRate, muted: accessibility.voiceMuted, preferredVoiceURI: accessibility.preferredVoiceURI })}
+                  disabled={accessibility.voiceMuted} className="rounded-full border border-primary px-3 py-2 text-sm disabled:opacity-50">
+                  Read this explanation aloud
+                </button>
+              </div>
+              {lessonFormat === 'steps' ? (
+                <ol className="list-decimal pl-6 flex flex-col gap-2">{(content.steps ?? []).map((step, index) => <li key={index}>{step}</li>)}</ol>
+              ) : <p className="text-body-md leading-relaxed">{lessonText}</p>}
+              {!!content.key_points?.length && (
+                <div className="border-t border-light-outline-variant dark:border-dark-outline-variant pt-3">
+                  <h4 className="font-semibold mb-2">Remember these points</h4>
+                  <ul className="list-disc pl-5 flex flex-col gap-1">{content.key_points.map((point, index) => <li key={index}>{point}</li>)}</ul>
+                </div>
+              )}
+              {content.diagram && (
+                <div className="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                  <h4 className="font-semibold">{content.diagram.title}</h4>
+                  <p className="text-body-sm mt-1">{content.diagram.description}</p>
+                </div>
+              )}
+            </article>
+          </section>
+        );
+      })()}
       {assessment && assessment.questions.map((question, index) => {
         const result = feedback[question.id];
         return (
