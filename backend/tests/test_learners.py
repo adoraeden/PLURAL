@@ -70,6 +70,39 @@ def test_profile_update_persists_display_name(client: TestClient) -> None:
     assert client.get(f"/api/learners/{learner_id}").json()["display_name"] == "Updated learner"
 
 
+def test_profile_update_trims_display_name_and_allows_blank_name(client: TestClient) -> None:
+    learner_id = client.post(
+        "/api/learners", json={"display_name": "Initial"}
+    ).json()["id"]
+
+    updated = client.patch(
+        f"/api/learners/{learner_id}/profile",
+        json={"display_name": "  Updated learner  "},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["display_name"] == "Updated learner"
+
+    cleared = client.patch(
+        f"/api/learners/{learner_id}/profile",
+        json={"display_name": "   "},
+    )
+    assert cleared.status_code == 200
+    assert cleared.json()["display_name"] == ""
+
+
+def test_display_name_over_limit_is_rejected(client: TestClient) -> None:
+    too_long = "x" * 81
+    created = client.post("/api/learners", json={"display_name": too_long})
+    assert created.status_code == 422
+
+    learner_id = client.post("/api/learners", json={}).json()["id"]
+    updated = client.patch(
+        f"/api/learners/{learner_id}/profile",
+        json={"display_name": too_long},
+    )
+    assert updated.status_code == 422
+
+
 def test_unknown_preference_value_is_rejected(client: TestClient) -> None:
     learner_id = client.post("/api/learners", json={}).json()["id"]
 
