@@ -5,6 +5,7 @@ import { playPipSound, speakText, stopSpeaking } from '../utils/speech';
 import { PipCompanionCard } from './PipMascot';
 import { BiologySpaceLab, ScienceInquiryLab } from './labs/ScienceBiologyLabs';
 import { ChemistrySpaceLab, MathSpaceLab, PhysicsSpaceLab } from './labs/PhysicsMathChemLabs';
+import { LabCompletionControl } from './labs/LabCompletionControl';
 
 interface SubjectSpaceViewProps {
   world: SubjectWorld;
@@ -247,6 +248,11 @@ export function SubjectSpaceView({
         </div>
 
         {renderLab()}
+        <LabCompletionControl
+          isCompleted={isLabDone}
+          onToggle={() => onToggleCompleteLab(world.id)}
+          activityName={`${world.badgeLabel} Space Lab`}
+        />
       </section>
 
       {/* Guided Topics & Learner Notes */}
