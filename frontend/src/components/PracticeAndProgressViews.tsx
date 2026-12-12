@@ -221,30 +221,33 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
                   <p className="text-body-sm mt-1">{content.diagram.description}</p>
                 </div>
               )}
-              <section className="rounded-xl border border-primary/30 p-4 flex flex-col gap-3" aria-labelledby="ohms-model-title">
-                <div>
-                  <p className="text-label-md text-primary font-semibold">INTERACTIVE MODEL</p>
-                  <h4 id="ohms-model-title" className="font-headline text-title-lg">Explore the relationship between voltage, resistance and current</h4>
-                  <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">This simplified Ohm’s law model assumes a component with constant resistance. Change one value and observe the calculated current.</p>
-                </div>
-                <label className="flex flex-col gap-1">
-                  <span className="font-semibold">Voltage: {modelVoltage} V</span>
-                  <input aria-label="Voltage in volts" type="range" min="1" max="12" step="1" value={modelVoltage} onChange={(event) => setModelVoltage(Number(event.target.value))} className="w-full accent-primary" />
-                  <span className="flex justify-between text-xs"><span>1 V</span><span>12 V</span></span>
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="font-semibold">Resistance: {modelResistance} Ω</span>
-                  <input aria-label="Resistance in ohms" type="range" min="1" max="12" step="1" value={modelResistance} onChange={(event) => setModelResistance(Number(event.target.value))} className="w-full accent-primary" />
-                  <span className="flex justify-between text-xs"><span>1 Ω</span><span>12 Ω</span></span>
-                </label>
-                <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                  <div><p className="text-xs uppercase tracking-wide">Voltage</p><p className="text-title-lg font-bold tabular-nums">{modelVoltage} V</p></div>
-                  <div><p className="text-xs uppercase tracking-wide">Resistance</p><p className="text-title-lg font-bold tabular-nums">{modelResistance} Ω</p></div>
-                  <div><p className="text-xs uppercase tracking-wide">Current</p><p className="text-title-lg font-bold tabular-nums">{(modelVoltage / modelResistance).toFixed(2)} A</p></div>
-                </div>
-                <p className="text-body-sm" aria-live="polite">Using I = V ÷ R: {modelVoltage} ÷ {modelResistance} = {(modelVoltage / modelResistance).toFixed(2)} amperes. {modelVoltage === 6 && modelResistance === 3 ? 'Try moving either slider to see what changes.' : modelVoltage / modelResistance > 2 ? 'The current is relatively high in this model.' : modelVoltage / modelResistance < 0.5 ? 'The current is relatively low in this model.' : 'The current changes with the voltage-to-resistance ratio.'}</p>
-                <button type="button" onClick={() => { setModelVoltage(6); setModelResistance(3); }} className="self-start rounded-full border border-primary px-3 py-2 text-sm">Reset model</button>
-              </section>
+              {(activeLessonId === 'ohms_law' || activeLessonId === 'resistance') && (
+                <section className="rounded-xl border border-primary/30 p-4 flex flex-col gap-3" aria-labelledby="ohms-model-title">
+                  <div>
+                    <p className="text-label-md text-primary font-semibold">INTERACTIVE MODEL</p>
+                    <h4 id="ohms-model-title" className="font-headline text-title-lg">Explore the relationship between voltage, resistance and current</h4>
+                    <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">This simplified Ohm’s law model assumes a component with constant resistance. Change one value and observe the calculated current.</p>
+                  </div>
+                  <label className="flex flex-col gap-1">
+                    <span className="font-semibold">Voltage: {modelVoltage} V</span>
+                    <input aria-label="Voltage in volts" type="range" min="1" max="12" step="1" value={modelVoltage} onChange={(event) => setModelVoltage(Number(event.target.value))} className="w-full accent-primary" />
+                    <span className="flex justify-between text-xs"><span>1 V</span><span>12 V</span></span>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="font-semibold">Resistance: {modelResistance} Ω</span>
+                    <input aria-label="Resistance in ohms" type="range" min="1" max="12" step="1" value={modelResistance} onChange={(event) => setModelResistance(Number(event.target.value))} className="w-full accent-primary" />
+                    <span className="flex justify-between text-xs"><span>1 Ω</span><span>12 Ω</span></span>
+                  </label>
+                  <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                    <div><p className="text-xs uppercase tracking-wide">Voltage</p><p className="text-title-lg font-bold tabular-nums">{modelVoltage} V</p></div>
+                    <div><p className="text-xs uppercase tracking-wide">Resistance</p><p className="text-title-lg font-bold tabular-nums">{modelResistance} Ω</p></div>
+                    <div><p className="text-xs uppercase tracking-wide">Current</p><p className="text-title-lg font-bold tabular-nums">{(modelVoltage / modelResistance).toFixed(2)} A</p></div>
+                  </div>
+                  <p className="text-body-sm" aria-live="polite">Using I = V ÷ R: {modelVoltage} ÷ {modelResistance} = {(modelVoltage / modelResistance).toFixed(2)} amperes. {modelVoltage === 6 && modelResistance === 3 ? 'Try moving either slider to see what changes.' : modelVoltage / modelResistance > 2 ? 'The current is relatively high in this model.' : modelVoltage / modelResistance < 0.5 ? 'The current is relatively low in this model.' : 'The current changes with the voltage-to-resistance ratio.'}</p>
+                  <button type="button" onClick={() => { setModelVoltage(6); setModelResistance(3); }} className="self-start rounded-full border border-primary px-3 py-2 text-sm">Reset model</button>
+                </section>
+              )}
+
             </article>
           </section>
         );
