@@ -57,7 +57,7 @@ export function SubjectSpaceView({
   };
 
   useEffect(() => {
-    if (!accessibility.readAloud || accessibility.voiceMuted) return;
+    if (accessibility.voiceMuted) return;
     setActiveTranscript(world.narrationSummary);
     setShowTranscript(true);
     speakText(world.narrationSummary, {
@@ -68,7 +68,7 @@ export function SubjectSpaceView({
       onEnd: () => setIsSpeaking(false),
     });
     return () => stopSpeaking();
-  }, [world.id, world.narrationSummary, accessibility.readAloud, accessibility.voiceMuted, accessibility.speechRate, accessibility.preferredVoiceURI]);
+  }, [world.id, world.narrationSummary, accessibility.voiceMuted, accessibility.speechRate, accessibility.preferredVoiceURI]);
 
   const handleStopSpeak = () => {
     stopSpeaking();
@@ -271,7 +271,7 @@ export function SubjectSpaceView({
                       type="button"
                       onClick={() => {
                         setExpandedTopicId(isExpanded ? '' : topic.id);
-                        if (!isExpanded && accessibility.readAloud) handleSpeak(topic.narrationText);
+                        if (!isExpanded && !accessibility.voiceMuted) handleSpeak(topic.narrationText);
                         else if (isExpanded) handleStopSpeak();
                       }}
                       className="text-left flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine rounded-lg"
