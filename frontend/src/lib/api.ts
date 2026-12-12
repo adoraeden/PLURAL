@@ -170,7 +170,7 @@ export const pluralApi = {
   getLearner: (learnerId: string) =>
     request<ApiLearner>(`/learners/${encodeURIComponent(learnerId)}`),
 
-  updateProfile: (learnerId: string, profile: Partial<ApiLearner['profile']>) =>
+  updateProfile: (learnerId: string, profile: Partial<ApiLearner['profile']> & { display_name?: string }) =>
     request<ApiLearner>(`/learners/${encodeURIComponent(learnerId)}/profile`, {
       method: 'PATCH',
       body: JSON.stringify(profile),
