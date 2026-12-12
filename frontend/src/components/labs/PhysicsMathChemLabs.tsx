@@ -2,11 +2,9 @@ import { useState } from 'react';
 
 interface LabProps {
   onSpeak: (text: string) => void;
-  onCompleteLab: () => void;
-  isCompleted: boolean;
 }
 
-export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) {
+export function PhysicsSpaceLab({ onSpeak }: LabProps) {
   const [tab, setTab] = useState<'circuits' | 'prism' | 'forces'>('circuits');
 
   // Electricity & Circuits state
