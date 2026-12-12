@@ -2,11 +2,9 @@ import { useState } from 'react';
 
 interface LabProps {
   onSpeak: (text: string) => void;
-  onCompleteLab: () => void;
-  isCompleted: boolean;
 }
 
-export function ScienceInquiryLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) {
+export function ScienceInquiryLab({ onSpeak }: LabProps) {
   const [sunlight, setSunlight] = useState(70);
   const [rainfall, setRainfall] = useState(60);
   const [temperature, setTemperature] = useState(22);
