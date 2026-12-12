@@ -41,7 +41,7 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       .then((data) => {
         if (!cancelled) {
           setAssessment(data);
-          if (accessibility.readAloud && data.questions[0]) {
+          if (!accessibility.voiceMuted && data.questions[0]) {
             const started = speakText(data.questions[0].prompt, {
               rate: accessibility.speechRate,
               muted: accessibility.voiceMuted,
@@ -53,10 +53,10 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       })
       .catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load electricity assessment.'); });
     return () => { cancelled = true; };
-  }, [accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
+  }, [accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
 
   useEffect(() => {
-    if (!assessment || !accessibility.readAloud || accessibility.voiceMuted) return;
+    if (!assessment || accessibility.voiceMuted) return;
     const nextQuestion = assessment.questions.find((question) => !feedback[question.id]);
     if (!nextQuestion || Object.keys(feedback).length === 0) return;
     speakText(nextQuestion.prompt, {
@@ -64,10 +64,10 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       muted: accessibility.voiceMuted,
       preferredVoiceURI: accessibility.preferredVoiceURI,
     });
-  }, [assessment, feedback, accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
+  }, [assessment, feedback, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
 
   useEffect(() => {
-    if (!recommendation?.assignment || !accessibility.readAloud || accessibility.voiceMuted) return;
+    if (!recommendation?.assignment || accessibility.voiceMuted) return;
     const content = recommendation.assignment.intervention.content;
     const narration = [
       recommendation.assignment.intervention.title,
@@ -80,7 +80,7 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       muted: accessibility.voiceMuted,
       preferredVoiceURI: accessibility.preferredVoiceURI,
     });
-  }, [recommendation, accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
+  }, [recommendation, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
 
   const submit = async (questionId: string, selectedOptionId?: string) => {
     if (!learnerId) return;
