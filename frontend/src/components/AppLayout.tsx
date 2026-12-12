@@ -87,9 +87,9 @@ export function AppLayout() {
             </nav>
           ) : (
             <nav aria-label="Main navigation" className="primary-nav">
-              <Link to="/#pillars" className="nav-link">How it works</Link>
-              <Link to="/about" className="nav-link">About</Link>
-              <Link to="/demo" className="nav-link">Try a demo</Link>
+              <NavLink to="/#pillars" className={navClass}>How it works</NavLink>
+              <NavLink to="/about" className={navClass}>About</NavLink>
+              <NavLink to="/demo" className={navClass}>Try a demo</NavLink>
               <Link to="/start" className="nav-cta">Start exploring</Link>
             </nav>
           )}
