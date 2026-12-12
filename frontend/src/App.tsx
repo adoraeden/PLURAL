@@ -11,6 +11,7 @@ import {
 import { MAYA_AVATAR_URL, SUBJECT_WORLDS } from './data/subjects';
 import { DEMO_LEARNER_PRESETS } from './data/demoProfiles';
 import { stopSpeaking } from './utils/speech';
+import { pluralApi } from './lib/api';
 import { Sidebar } from './components/Sidebar';
 import { ExploreView } from './components/ExploreView';
 import { SubjectSpaceView } from './components/SubjectSpaceView';
@@ -24,6 +25,8 @@ import {
   HelpPipView,
   PreferencesModal,
 } from './components/SupportAndModals';
+
+const LEARNER_ID_KEY = 'plural_api_learner_id_v1';
 
 const STORAGE_KEYS = {
   profile: 'plural_learner_profile_v1',
@@ -81,6 +84,33 @@ export default function App() {
   const [exploreFilter, setExploreFilter] = useState<FormatFilter>('all');
   const [practiceSubjectFilter, setPracticeSubjectFilter] = useState<SubjectId | 'all'>('all');
   const [teacherDemoLearnerId, setTeacherDemoLearnerId] = useState<DemoProfileId>('maya');
+
+  const [apiLearnerId, setApiLearnerId] = useState<string | null>(() => window.localStorage.getItem(LEARNER_ID_KEY));
+  const [learnerStatus, setLearnerStatus] = useState<'loading' | 'ready' | 'error'>( 'loading' );
+  const [learnerError, setLearnerError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const connectLearner = async () => {
+      try {
+        const savedId = window.localStorage.getItem(LEARNER_ID_KEY);
+        const learner = savedId
+          ? await pluralApi.getLearner(savedId).catch(() => pluralApi.createLearner(profile.name))
+          : await pluralApi.createLearner(profile.name);
+        if (cancelled) return;
+        window.localStorage.setItem(LEARNER_ID_KEY, learner.id);
+        setApiLearnerId(learner.id);
+        setLearnerStatus('ready');
+        setLearnerError(null);
+      } catch (error) {
+        if (cancelled) return;
+        setLearnerStatus('error');
+        setLearnerError(error instanceof Error ? error.message : 'Could not connect learner profile.');
+      }
+    };
+    void connectLearner();
+    return () => { cancelled = true; };
+  }, []);
 
   const [showPreferences, setShowPreferences] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
@@ -370,6 +400,9 @@ export default function App() {
             onUpdateAccessibility={handleUpdateAccessibility}
             onAnswerQuestion={handleAnswerQuestion}
             onEnterSubject={handleEnterSubject}
+            apiLearnerId={apiLearnerId}
+            learnerStatus={learnerStatus}
+            learnerError={learnerError}
           />
         ) : activeNav === 'progress' ? (
           <ProgressView
