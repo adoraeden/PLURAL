@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CircuitDiagram } from '../components/CircuitDiagram'
+import { CircuitLab } from '../components/CircuitLab'
 import { ReadAloud } from '../components/ReadAloud'
 import { useLearner } from '../context/LearnerContext'
 import { api, ApiError } from '../lib/api'
@@ -197,6 +198,8 @@ export function LessonPage() {
               <p className="text-lg leading-relaxed text-ink">{bodyText}</p>
             )}
           </div>
+
+          {conceptId === 'ohms_law' ? <div className="mt-10"><CircuitLab /></div> : null}
 
           {content.diagram ? (
             <div className="mt-10">
