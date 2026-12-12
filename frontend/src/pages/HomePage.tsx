@@ -88,6 +88,8 @@ export function HomePage() {
 
   return (
     <div className="learning-home">
+      <Pip mood="welcome" className="home-pip" message="Your learning space is ready. Choose a topic and explore it in the way that works for you." />
+
       <section className="welcome-banner welcome-banner-compact" aria-labelledby="home-heading">
         <div className="welcome-copy">
           <span className="eyebrow-pill"><span aria-hidden="true">✦</span> YOUR LEARNING SPACE</span>
