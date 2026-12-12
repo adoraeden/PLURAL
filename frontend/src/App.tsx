@@ -160,6 +160,43 @@ export default function App() {
     return () => { cancelled = true; };
   }, [onboardingComplete, profile.name]);
 
+  // Keep the server-side learner identity and supported accessibility preferences aligned.
+  useEffect(() => {
+    if (!apiLearnerId || learnerStatus !== 'ready') return;
+    let cancelled = false;
+    const syncProfile = async () => {
+      try {
+        await pluralApi.updateProfile(apiLearnerId, {
+          display_name: profile.name.trim(),
+          text_scale:
+            accessibility.textScale === 'xlarge'
+              ? 130
+              : accessibility.textScale === 'large'
+                ? 115
+                : 100,
+          high_contrast: accessibility.highContrast,
+          reduced_motion: accessibility.reduceMotion,
+          read_aloud: !accessibility.voiceMuted,
+          preferred_explanation:
+            profile.modalityLabel === 'Step-by-Step'
+              ? 'steps'
+              : profile.modalityLabel === 'Audio-First'
+                ? 'simplified'
+                : 'structured',
+          response_mode: 'select',
+        });
+      } catch (error) {
+        if (!cancelled) {
+          setLearnerError(
+            error instanceof Error ? error.message : 'Could not sync learner preferences.'
+          );
+        }
+      }
+    };
+    void syncProfile();
+    return () => { cancelled = true; };
+  }, [apiLearnerId, learnerStatus, profile.name, profile.modalityLabel, accessibility]);
+
   // Persist local state
   useEffect(() => {
     try {
