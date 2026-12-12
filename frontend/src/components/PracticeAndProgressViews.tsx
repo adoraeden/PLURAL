@@ -336,6 +336,12 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
                 <div role="status" className="rounded-lg bg-light-surface-container-low p-3">
                   <p className="font-semibold">{followUpFeedback.is_correct ? 'Correct — your answer shows progress.' : 'There is still room to practise this concept.'}</p>
                   <p>{followUpFeedback.explanation}</p>
+                  {!followUpFeedback.is_correct && (
+                    <p className="mt-2 text-sm">
+                      <span className="font-semibold">Correct answer:</span>{' '}
+                      {followUp.question.options.find((option) => option.id === followUpFeedback.correct_option_id)?.text ?? 'Review the explanation above.'}
+                    </p>
+                  )}
                   <p>Updated mastery: {Math.round(followUpFeedback.p_mastery * 100)}%</p>
                 </div>
               )}
