@@ -423,7 +423,10 @@ export function PipCompanionCard({
                 <button
                   type="button"
                   onClick={() => {
-                    if (!accessibility.voiceMuted) stopSpeaking();
+                    if (!accessibility.voiceMuted) {
+                      stopSpeaking();
+                      setIsSpeaking(false);
+                    }
                     onToggleMute();
                   }}
                   aria-pressed={accessibility.voiceMuted}
