@@ -18,10 +18,11 @@ interface PracticeViewProps {
 }
 
 
-function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
+function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibility }: {
   learnerId: string | null;
   learnerStatus: 'loading' | 'ready' | 'error';
   learnerError: string | null;
+  accessibility: AccessibilitySettings;
 }) {
   const [assessment, setAssessment] = useState<ApiAssessment | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -32,14 +33,54 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
   const [followUpFeedback, setFollowUpFeedback] = useState<ApiAttemptFeedback | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [audioNotice, setAudioNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     pluralApi.getElectricityAssessment()
-      .then((data) => { if (!cancelled) setAssessment(data); })
+      .then((data) => {
+        if (!cancelled) {
+          setAssessment(data);
+          if (accessibility.readAloud && data.questions[0]) {
+            const started = speakText(data.questions[0].prompt, {
+              rate: accessibility.speechRate,
+              muted: accessibility.voiceMuted,
+              preferredVoiceURI: accessibility.preferredVoiceURI,
+            });
+            if (!started && !accessibility.voiceMuted) setAudioNotice('Your browser may require one interaction before audio can start. Choose an answer or use Read Aloud to enable spoken questions.');
+          }
+        }
+      })
       .catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load electricity assessment.'); });
     return () => { cancelled = true; };
-  }, []);
+  }, [accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
+
+  useEffect(() => {
+    if (!assessment || !accessibility.readAloud || accessibility.voiceMuted) return;
+    const nextQuestion = assessment.questions.find((question) => !feedback[question.id]);
+    if (!nextQuestion || Object.keys(feedback).length === 0) return;
+    speakText(nextQuestion.prompt, {
+      rate: accessibility.speechRate,
+      muted: accessibility.voiceMuted,
+      preferredVoiceURI: accessibility.preferredVoiceURI,
+    });
+  }, [assessment, feedback, accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
+
+  useEffect(() => {
+    if (!recommendation?.assignment || !accessibility.readAloud || accessibility.voiceMuted) return;
+    const content = recommendation.assignment.intervention.content;
+    const narration = [
+      recommendation.assignment.intervention.title,
+      content.description,
+      content.text,
+      ...(Array.isArray(content.steps) ? content.steps : []),
+    ].filter((part): part is string => typeof part === 'string' && part.trim().length > 0).join('. ');
+    if (narration) speakText(narration, {
+      rate: accessibility.speechRate,
+      muted: accessibility.voiceMuted,
+      preferredVoiceURI: accessibility.preferredVoiceURI,
+    });
+  }, [recommendation, accessibility.readAloud, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
 
   const submit = async (questionId: string) => {
     if (!learnerId) return;
@@ -94,6 +135,7 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
       {learnerStatus === 'loading' && <p role="status">Connecting your learner profile…</p>}
       {learnerStatus === 'error' && <p role="alert">{learnerError}</p>}
       {error && <p role="alert" className="rounded-lg bg-error-container p-3">{error}</p>}
+      {audioNotice && <p role="status" className="text-sm">{audioNotice}</p>}
       {!assessment && !error && <p role="status">Loading electricity questions…</p>}
       {assessment && assessment.questions.map((question, index) => {
         const result = feedback[question.id];
@@ -129,9 +171,9 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
       {assessment && (
         <div className="rounded-xl border-2 border-primary p-5 flex flex-col gap-3">
           <h2 className="font-headline text-title-lg">Your next learning step</h2>
-          <p>After answering some questions, ask PLURAL to review your learning evidence and recommend a next step.</p>
+          <p>PLURAL saves each submitted answer automatically. Once you have answered a question, request a recommendation to receive a targeted activity. Completing that activity unlocks a follow-up question so we can check whether it helped.</p>
           <button type="button" onClick={() => void nextStep()} disabled={!learnerId || busy || Object.keys(feedback).length === 0}
-            className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">Get adaptive recommendation</button>
+            className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">{recommendation ? 'Refresh recommendation' : 'Get my next learning step'}</button>
           {recommendation && (
             <div className="flex flex-col gap-2">
               <p className="font-semibold">{recommendation.kind === 'assessment' ? 'Keep practising' : recommendation.assignment?.intervention.title}</p>
@@ -139,6 +181,7 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
               {recommendation.assignment && (
                 <>
                   <p>{String(recommendation.assignment.intervention.content.description ?? recommendation.assignment.intervention.content.text ?? '')}</p>
+                  <p className="text-sm text-light-on-surface-variant">This activity is assigned to your learner record. It is not marked complete until you finish it below.</p>
                   <button type="button" onClick={() => void completeIntervention()} disabled={busy || !!recommendation.assignment.completed_at}
                     className="self-start rounded-full border-2 border-primary px-5 py-2 disabled:opacity-50">
                     {recommendation.assignment.completed_at ? 'Intervention completed' : 'Complete this learning activity'}
@@ -193,7 +236,7 @@ export function PracticeView({
   const [lastOutcome, setLastOutcome] = useState<'none' | 'correct' | 'incorrect' | 'hint'>('none');
 
   if (subjectFilter === 'physics') {
-    return <ElectricityJourney learnerId={apiLearnerId} learnerStatus={learnerStatus} learnerError={learnerError} />;
+    return <ElectricityJourney learnerId={apiLearnerId} learnerStatus={learnerStatus} learnerError={learnerError} accessibility={accessibility} />;
   }
 
   const filteredQuestions =
