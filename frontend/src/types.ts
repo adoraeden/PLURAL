@@ -82,6 +82,7 @@ export interface AccessibilitySettings {
   soundEffectsEnabled: boolean;
   captionsEnabled: boolean;
   preferredVoiceURI: string;
+  focusSegmentsMode: boolean;
   keyboardFirstMode: boolean;
 }
 
