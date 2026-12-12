@@ -141,7 +141,11 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
     if (!selected) return;
     setBusy(true); setError(null);
     try {
-      const result = await pluralApi.submitAttempt(learnerId, questionId, selected, voiceDrafts[questionId] ? 'voice' : 'select');
+      const spokenText = voiceDrafts[questionId]?.trim().toLocaleLowerCase();
+      const selectedText = assessment?.questions.find((question) => question.id === questionId)?.options
+        .find((option) => option.id === selected)?.text.trim().toLocaleLowerCase();
+      const confirmedVoice = !!spokenText && !!selectedText && spokenText === selectedText;
+      const result = await pluralApi.submitAttempt(learnerId, questionId, selected, confirmedVoice ? 'voice' : 'select');
       const updatedFeedback = { ...feedback, [questionId]: result };
       setFeedback(updatedFeedback);
       const allQuestionsAnswered = !!assessment && assessment.questions.every((question) => updatedFeedback[question.id]);
