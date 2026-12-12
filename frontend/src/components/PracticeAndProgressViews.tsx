@@ -552,6 +552,33 @@ export function ProgressView({
         </div>
       </header>
 
+      <section className="rounded-xl border-2 border-primary p-gutter-lg flex flex-col gap-3">
+        <h2 className="font-headline text-title-lg">Saved learning evidence · Electricity</h2>
+        {learnerStatus === 'loading' && <p role="status">Connecting to your learner record…</p>}
+        {serverProgressError && <p role="alert">{serverProgressError}</p>}
+        {serverProgress && (
+          <>
+            <p>{serverProgress.events.length} recorded answer events · {serverProgress.interventions.length} adaptive activities assigned</p>
+            {serverProgress.mastery.length === 0 ? <p>Answer an electricity question to begin building your mastery record.</p> : (
+              <ul className="flex flex-col gap-2">
+                {serverProgress.mastery.map((item) => (
+                  <li key={item.concept_id} className="flex flex-wrap justify-between gap-2">
+                    <span>{item.title}</span>
+                    <span>{item.assessed ? `${Math.round(item.p_mastery * 100)}% estimated mastery · ${item.attempts_count} attempts` : 'Not assessed yet'}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {serverProgress.interventions.length > 0 && (
+              <div><h3 className="font-semibold">Adaptive activities</h3>
+                <ul>{serverProgress.interventions.map((item) => <li key={item.id}>{item.intervention.title} — {item.completed_at ? 'Completed' : 'In progress'}</li>)}</ul>
+              </div>
+            )}
+          </>
+        )}
+        {!serverProgress && !serverProgressError && learnerStatus === 'ready' && <p role="status">Loading saved progress…</p>}
+      </section>
+
       {/* Overall Mastery Bar */}
       <section className="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
