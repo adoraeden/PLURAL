@@ -57,19 +57,7 @@ export function SubjectSpaceView({
     });
   };
 
-  useEffect(() => {
-    if (accessibility.voiceMuted) return;
-    setActiveTranscript(world.narrationSummary);
-    setShowTranscript(true);
-    speakText(world.narrationSummary, {
-      rate: accessibility.speechRate,
-      muted: accessibility.voiceMuted,
-      preferredVoiceURI: accessibility.preferredVoiceURI,
-      onStart: () => setIsSpeaking(true),
-      onEnd: () => setIsSpeaking(false),
-    });
-    return () => stopSpeaking();
-  }, [world.id, world.narrationSummary, accessibility.voiceMuted, accessibility.speechRate, accessibility.preferredVoiceURI]);
+  useEffect(() => () => stopSpeaking(), []);
 
   const handleStopSpeak = () => {
     stopSpeaking();
@@ -275,8 +263,7 @@ export function SubjectSpaceView({
                       type="button"
                       onClick={() => {
                         setExpandedTopicId(isExpanded ? '' : topic.id);
-                        if (!isExpanded && !accessibility.voiceMuted) handleSpeak(topic.narrationText);
-                        else if (isExpanded) handleStopSpeak();
+                        if (isExpanded) handleStopSpeak();
                       }}
                       className="text-left flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine rounded-lg"
                     >
