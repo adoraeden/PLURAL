@@ -16,7 +16,7 @@ const subjects = [
 ]
 
 export function LandingPage() {
-  usePageTitle('Inclusive learning has no single form')
+  usePageTitle('Every mind deserves a way to learn')
   const { learner } = useLearner()
   const destination = learner ? '/home' : '/start'
   const understandDestination = learner ? '/home#subjects' : '/demo'

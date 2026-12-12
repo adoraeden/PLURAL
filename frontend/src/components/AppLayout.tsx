@@ -8,12 +8,12 @@ function BrandMark() {
     <svg aria-hidden="true" viewBox="0 0 52 52" className="h-11 w-11 shrink-0" fill="none">
       <rect x="3" y="3" width="46" height="46" rx="17" fill="url(#plural-mark)" />
       <path d="M15 18.5c0-2.2 1.8-4 4-4h14c2.2 0 4 1.8 4 4v15c0 2.2-1.8 4-4 4H19c-2.2 0-4-1.8-4-4v-15Z" fill="white" fillOpacity=".96" />
-      <path d="M21 25.8c0-2.5 2-4.5 4.5-4.5h5M31 26.2c0 2.5-2 4.5-4.5 4.5h-5" stroke="#5B43C8" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="34.5" cy="17.5" r="3.5" fill="#FFD66B" />
+      <path d="M21 25.8c0-2.5 2-4.5 4.5-4.5h5M31 26.2c0 2.5-2 4.5-4.5 4.5h-5" stroke="#007A70" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="34.5" cy="17.5" r="3.5" fill="#F5B800" />
       <defs>
         <linearGradient id="plural-mark" x1="5" y1="4" x2="48" y2="49" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#7558E8" />
-          <stop offset="1" stopColor="#22B8A5" />
+          <stop stopColor="#007A70" />
+          <stop offset="1" stopColor="#0270B8" />
         </linearGradient>
       </defs>
     </svg>
