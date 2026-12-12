@@ -132,11 +132,6 @@ export function AccessibilityView({
               label: 'Keyboard-First Focus Rings',
               desc: 'Highlights every focused element with high-visibility golden rings.',
             },
-            {
-              key: 'autoTranscript' as const,
-              label: 'Always Show Audio Transcripts',
-              desc: 'Automatically opens live text transcripts inside subject labs.',
-            },
           ].map((toggle) => {
             const active = settings[toggle.key];
             return (
