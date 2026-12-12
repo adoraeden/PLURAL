@@ -23,9 +23,8 @@ export function CircuitLab() {
             <title id="circuit-title">Interactive series circuit</title>
             <desc id="circuit-description">{closed ? 'A closed circuit' : 'An open circuit'} with a {voltage} volt battery and a {resistance} ohm resistor. The calculated current is {current.toFixed(2)} amperes.</desc>
             <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M70 55 H150 M210 55 H350 V185 H70 V55" />
+              <path d="M70 55 H150 M210 55 H350 V90 M350 150 V185 H70 V55" />
               {closed ? <path d="M150 55 H210" stroke="#007A70" /> : <path d="M150 55 L190 30" stroke="#D63E2C" />}
-              <path d="M350 55 V90 M350 150 V185" />
               <path d="M330 90 H370 V150 H330 Z" stroke="#0270B8" />
               <path d="M70 55 V105 M50 105 H90 M58 122 H82 M70 122 V185" />
             </g>
@@ -36,7 +35,6 @@ export function CircuitLab() {
               <text x="70" y="215" textAnchor="middle">{voltage} V</text>
               <text x="350" y="215" textAnchor="middle">{resistance} Ω</text>
             </g>
-            {closed ? <path d="M235 55 H290" stroke="#007A70" strokeWidth="4" strokeLinecap="round" /> : null}
           </svg>
           <p className="circuit-stage-caption">{closed ? 'The circuit is complete, so current can flow.' : 'The switch is open, so the circuit is broken and current is zero.'}</p>
         </div>
