@@ -8,7 +8,7 @@ export const SUBJECT_WORLDS: SubjectWorld[] = [
     id: 'science',
     badgeLabel: 'Science Discovery',
     badgeIcon: 'public',
-    metaRight: 'Cross-Subject Labs',
+    metaRight: 'Preview · 3 sample topics',
     title: 'Integrated Science & Inquiry',
     description:
       'Start with everyday phenomena—weather, ecosystems, and energy—before diving into Biology, Physics, or Chemistry.',
@@ -60,7 +60,7 @@ export const SUBJECT_WORLDS: SubjectWorld[] = [
     id: 'biology',
     badgeLabel: 'Biology Space',
     badgeIcon: 'biotech',
-    metaRight: '8 Topics • 4 Labs',
+    metaRight: 'Demo extension · 3 sample topics',
     title: 'Living Systems & Cellular Energy',
     description:
       'Grow virtual plants, inspect cell diagrams layer by layer, and hear narrated walk-throughs.',
@@ -111,7 +111,7 @@ export const SUBJECT_WORLDS: SubjectWorld[] = [
     id: 'physics',
     badgeLabel: 'Physics Space',
     badgeIcon: 'bolt',
-    metaRight: '7 Topics • 5 Sims',
+    metaRight: 'Core subject · Electricity learning journey',
     title: 'Forces, Light & Motion',
     description:
       'Adjust gravity, friction, and prism angles with keyboard-friendly sliders and tactile vectors.',
@@ -171,7 +171,7 @@ export const SUBJECT_WORLDS: SubjectWorld[] = [
     id: 'math',
     badgeLabel: 'Mathematics Space',
     badgeIcon: 'calculate',
-    metaRight: '10 Topics • 6 Builders',
+    metaRight: 'Preview · 3 sample topics',
     title: 'Patterns, Ratios & Geometry',
     description:
       'Manipulate colour-coded blocks, explore worked examples one line at a time, and check shapes.',
@@ -222,7 +222,7 @@ export const SUBJECT_WORLDS: SubjectWorld[] = [
     id: 'chemistry',
     badgeLabel: 'Chemistry Space',
     badgeIcon: 'science',
-    metaRight: '6 Topics • 4 Mixers',
+    metaRight: 'Preview · 3 sample topics',
     title: 'Matter, Bonds & Reactions',
     description:
       'Combine molecules safely in a visual beaker, compare pH colours with labels, and hear reactions.',
