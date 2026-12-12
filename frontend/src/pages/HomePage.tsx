@@ -4,7 +4,6 @@ import { useLearner } from '../context/LearnerContext'
 import { api, ApiError } from '../lib/api'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Concept, LessonSummary } from '../lib/types'
-import { Pip } from '../components/Pip'
 
 const subjects = [
   {
