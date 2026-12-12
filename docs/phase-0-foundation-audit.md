@@ -1,7 +1,7 @@
 # Phase 0 — Foundation audit
 
 **Branch:** `redesign/student-experience`  
-**Status:** In progress; CI is green, browser-level verification remains outstanding.
+**Status:** In progress; GitHub CI is green. Local browser verification and final asset decisions remain outstanding.
 
 ## Verified foundation
 
@@ -9,34 +9,61 @@
 - The FastAPI backend test suite passes in GitHub Actions.
 - The frontend API types for learners, lessons, assessments, attempts, mastery, recommendations, intervention assignments, follow-ups, and saved progress match the corresponding Pydantic response shapes inspected in this branch.
 - Backend ownership boundaries are preserved: the browser submits selected answers; the server marks them and updates BKT mastery.
-- The documented core MVP remains the Physics/Electricity learning journey. Biology is an extension/demo; Mathematics and Chemistry are not complete end-to-end subjects; Teacher Workspace is illustrative.
-- Learner identity bootstrap now reuses a saved learner, creates a replacement only when the saved record returns HTTP 404, preserves the saved ID on transient failures, and shares an in-flight creation request across React StrictMode effect replay.
+- The documented core MVP is the Physics/Electricity adaptive learning journey. Biology is a demo extension; Science, Mathematics, and Chemistry are preview experiences; Teacher Workspace is illustrative.
+- Learner identity bootstrap reuses a saved learner, creates a replacement only when the saved record returns HTTP 404, preserves the saved ID on transient failures, and shares an in-flight creation request across React StrictMode effect replay.
+- The frontend API configuration is documented in `frontend/.env.example`: local development uses the Vite `/api` proxy, while production `VITE_API_BASE_URL` includes the `/api` prefix.
 
 ## Current CI evidence
 
-The latest run for the learner identity fix completed successfully:
-- Frontend checks: lint/type-check and build passed.
+Latest verified commit: `475b44e` — Phase 0 subject preview status clarified.
+
+- Frontend checks: passed.
 - Backend tests: passed.
+- Vercel preview feedback check: passed with no unresolved feedback.
 
-CI validates static checks and automated tests; it does not prove the complete experience works in a real browser with a running API and database.
+CI validates static checks, build output, and automated tests. It does not prove the complete experience works in a real browser with a running API and database. No manual production deployment has been performed.
 
-## Integration and product gaps
+## Integration boundaries confirmed
 
-1. **Runtime journey not yet verified on the imported frontend.** Verify learner bootstrap, opening the Electricity content, assessment submission, server feedback/BKT update, recommendation, intervention completion, follow-up submission, and saved progress after refresh.
-2. **Subject imagery depends on external URLs.** The five subject-world illustrations and the default learner avatar use Google-hosted image URLs rather than repository-managed assets. Their availability is outside this repository's control. Replace them with committed, licensed assets or reliable first-party assets, and retain meaningful alt text.
-3. **Pip is currently an inline SVG character.** The new frontend implements state-specific expressions/motion, speech, captions and controls in React; it does not yet use the original Stitch mascot artwork. Confirm whether this is the intended final character before investing in further mascot polish.
-4. **Accessibility settings have different scopes.** The UI includes more preferences than the backend profile schema. Only supported settings should be synchronized to the backend; local presentation-only preferences must remain clearly local and functional.
-5. **Environment setup documentation needs frontend API variables.** The Vite development proxy defaults to `http://127.0.0.1:8000`; production API origin is supplied through `VITE_API_BASE_URL`. The current `.env.example` still describes the earlier AI Studio Gemini/APP_URL setup and does not explain these API settings.
-6. **Teacher view and non-core subjects must remain clearly labelled.** Do not present illustrative teacher data or preview curriculum as persisted, assessed learning.
+### Server-backed learning
+
+The Electricity journey in Practice uses the FastAPI service for assessment questions, individual answer marking, BKT mastery updates, adaptive recommendations, intervention completion, follow-up questions, and progress retrieval. The server owns the answer key and correctness decision.
+
+The learner UUID is stored in browser local storage and reused to reconnect to the pseudonymous backend learner record. A failed connection does not silently replace an existing learner except when the backend explicitly returns 404.
+
+### Browser-local experience data
+
+The imported subject labs, bookmarks, topic/lab completion, notes, and general journey-completion indicators are stored in browser local storage. These are useful interactive demo experiences, but they are not yet part of the backend learner record and do not contribute to server-side BKT mastery.
+
+The Progress view intentionally shows two different kinds of information:
+- Server-backed Electricity evidence: mastery estimates, answer events, and adaptive activities.
+- Browser-local exploration state: visited worlds, completed sample labs/topics, bookmarks, and notes.
+
+The demo learner presets and Teacher Workspace snapshots are illustrative UI state, not separate authenticated learner accounts or live teacher analytics.
+
+### Accessibility preferences
+
+The imported frontend persists its full accessibility preference object in browser local storage and applies global document classes for theme, text scale, dyslexia spacing, high-contrast outlines, reduced motion, and keyboard-first focus. Audio voice, captions, and transcript behaviours are applied by the components that consume those settings.
+
+The backend learner profile supports only `text_scale`, `high_contrast`, `reduced_motion`, `read_aloud`, `preferred_explanation`, and `response_mode`. The imported frontend does not yet synchronize its accessibility settings with that backend profile. Several UI preferences are frontend-only; each must be tested for actual effect before being described as universally supported. This synchronization and full accessibility verification belong to the planned implementation work, not to an assumed existing capability.
+
+## Remaining Phase 0 gaps
+
+1. **Runtime journey not yet verified on the imported frontend.** Verify learner bootstrap, loading the Electricity assessment, submitting answers, server feedback/BKT update, recommendation, intervention completion, follow-up submission, and saved progress after refresh.
+2. **Subject imagery depends on external URLs.** Subject-world illustrations and the default learner avatar use Google-hosted URLs rather than repository-managed assets. A resilient image component provides labelled fallbacks, but this does not guarantee the intended artwork appears. Replace with committed, licensed assets or approved first-party assets once the source artwork is confirmed.
+3. **Pip artwork decision remains open.** The imported frontend uses an inline SVG character with state-specific expressions/motion, speech, captions, and controls. It does not use the original Stitch mascot artwork. Confirm the intended final character before further mascot polish.
+4. **Accessibility behaviour needs browser verification.** Global class application is present, but the full set of toggles has not been verified end-to-end in the imported UI. In particular, settings that are stored but not consumed by a component must not be presented as working adaptations.
+5. **Subject learning scope must remain explicit.** Only the Electricity assessment and adaptive learning record are currently backend-powered. Other subject labs are local interactions and the additional subject catalogues are previews or demo extensions.
+6. **Learner identity is pseudonymous, not authenticated.** The UUID is a bearer identifier; there is no login or account recovery. Keep the demo data non-sensitive and do not describe this as production-grade account security.
 
 ## Phase 1 entry criteria
 
 Do not start Phase 1 until:
 - The local browser journey listed above has been exercised against the backend and persisted database.
-- Image sources and the Pip artwork decision are resolved.
-- Frontend environment setup is documented for local development and production.
-- Remaining integration gaps are recorded with an explicit MVP decision.
+- Image sources and the Pip artwork decision are resolved or explicitly accepted as MVP limitations.
+- Accessibility controls have been checked in the running imported frontend, with inactive/partial settings identified honestly.
+- The frontend/backend integration boundaries and remaining work are accepted as the Phase 1 starting point.
 
 ## Out of scope for this audit
 
-No production deployment has been performed. Vercel deployment is intentionally deferred until the final release. This audit does not claim formal WCAG conformance, screen-reader validation, learner outcomes, or production security.
+No production deployment has been performed. Deployment remains deferred to the final release phase. This audit does not claim formal WCAG conformance, screen-reader validation, learner outcomes, or production security.
