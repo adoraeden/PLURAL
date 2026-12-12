@@ -168,6 +168,7 @@ def test_repeated_errors_lead_to_a_steps_intervention_and_follow_up(
     assert progress["events"]
     assert progress["events"][0]["concept_id"] == "voltage"
     assert progress["events"][0]["is_correct"] is True
+    assert progress["events"][0]["id"].endswith("-m")
     assert progress["interventions"][0]["id"] == assignment_id
     assert progress["interventions"][0]["completed_at"] is not None
 
