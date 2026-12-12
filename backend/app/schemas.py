@@ -15,8 +15,9 @@ class HealthOut(BaseModel):
 
 
 class ProfileUpdate(BaseModel):
-    """Voluntary presentation preferences. No diagnosis or medical data."""
+    """Learner display name and voluntary presentation preferences."""
 
+    display_name: str | None = Field(default=None, max_length=80)
     text_scale: Literal[100, 115, 130] | None = None
     high_contrast: bool | None = None
     reduced_motion: bool | None = None
