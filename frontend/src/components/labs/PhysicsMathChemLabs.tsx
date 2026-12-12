@@ -1,9 +1,4 @@
 import { useState } from 'react';
-import {
-  PHYSICS_CIRCUIT_ILLUSTRATION_URL,
-  PHYSICS_SERIES_PARALLEL_URL,
-} from '../../data/demoProfiles';
-import { ResilientImage } from '../ResilientImage';
 
 interface LabProps {
   onSpeak: (text: string) => void;
@@ -47,7 +42,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
 
   // Electricity & Circuits calculations (Ohm's Law)
   const effectiveResistance =
-    circuitType === 'parallel' ? resistance / 2 : resistance;
+    circuitType === 'parallel' ? resistance / 2 : resistance * 2;
   const currentAmps = switchClosed ? voltage / effectiveResistance : 0;
   const powerWatts = switchClosed ? voltage * currentAmps : 0;
   const bulbState = !switchClosed
@@ -105,93 +100,103 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
       {tab === 'circuits' ? (
         <div className="flex flex-col gap-gutter-md">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            {/* Illustrated Visual Stage + Interactive Circuit Readout */}
+            {/* Live circuit simulator: the diagram responds to every control below. */}
             <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-sky/60 p-gutter-md flex flex-col justify-between gap-gutter-md">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 text-label-md ${bulbState.badge}`}>
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    {bulbState.icon}
-                  </span>
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">{bulbState.icon}</span>
                   <span>{bulbState.label}</span>
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    onSpeak(
-                      `Circuit readout: ${circuitType} circuit with switch ${
-                        switchClosed ? 'closed' : 'open'
-                      }. Battery voltage is ${voltage.toFixed(
-                        1
-                      )} volts and effective resistance is ${effectiveResistance.toFixed(
-                        1
-                      )} ohms, producing ${currentAmps.toFixed(2)} amps of current.`
-                    )
-                  }
+                  onClick={() => onSpeak(`This is a ${circuitType} circuit. The switch is ${switchClosed ? 'closed' : 'open'}. The battery is ${voltage.toFixed(1)} volts. Each resistor is ${resistance} ohms. Total resistance is ${effectiveResistance.toFixed(1)} ohms, so the total current is ${currentAmps.toFixed(2)} amperes.`)}
                   className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-sky-soft text-on-sky-soft border-2 border-sky text-label-md cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    volume_up
-                  </span>
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
                   <span>Hear Circuit</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-stretch">
-                <figure className="sm:col-span-7 rounded-lg overflow-hidden border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface flex flex-col">
-                  <ResilientImage
-                    src={PHYSICS_CIRCUIT_ILLUSTRATION_URL}
-                    alt="Illustrated simple electric circuit with a turquoise battery, toggle switch, color-banded resistor, glowing yellow light bulb, and directional current arrows"
-                    fallbackIcon="bolt"
-                    fallbackLabel="Simple Electric Circuit"
-                    fallbackBgClass="bg-sky-soft text-on-sky-soft"
-                    className={`w-full h-44 object-cover transition-opacity ${
-                      switchClosed ? 'opacity-100' : 'opacity-65 grayscale-[30%]'
-                    }`}
-                  />
-                  <figcaption className="px-3 py-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                    Simple closed loop: battery pushes charge through switch, resistor, and bulb.
-                  </figcaption>
-                </figure>
-
-                <figure className="sm:col-span-5 rounded-lg overflow-hidden border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface flex flex-col">
-                  <ResilientImage
-                    src={PHYSICS_SERIES_PARALLEL_URL}
-                    alt="Side-by-side educational comparison of a single-loop series circuit on the left and a branched two-loop parallel circuit on the right"
-                    fallbackIcon="hub"
-                    fallbackLabel="Series vs. Parallel"
-                    fallbackBgClass="bg-sky-soft text-on-sky-soft"
-                    className="w-full h-44 object-cover"
-                  />
-                  <figcaption className="px-3 py-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                    Series (1 shared path) vs. Parallel (2 independent branches).
-                  </figcaption>
-                </figure>
-              </div>
+              <figure className="rounded-xl overflow-hidden border-2 border-sky/30 bg-[#102331] p-2">
+                <svg viewBox="0 0 640 340" role="img" aria-labelledby="circuit-title circuit-desc" className="w-full h-auto min-h-[220px]">
+                  <title id="circuit-title">{circuitType === 'series' ? 'Series circuit' : 'Parallel circuit'} simulator</title>
+                  <desc id="circuit-desc">{`A ${voltage.toFixed(1)} volt battery connected in a ${circuitType} circuit. The switch is ${switchClosed ? 'closed and current is flowing' : 'open and current is stopped'}. Total resistance is ${effectiveResistance.toFixed(1)} ohms and total current is ${currentAmps.toFixed(2)} amperes.`}</desc>
+                  <defs>
+                    <filter id="bulb-glow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    <linearGradient id="wire-gradient" x1="0" x2="1"><stop offset="0%" stopColor="#38BDF8"/><stop offset="100%" stopColor="#5EEAD4"/></linearGradient>
+                  </defs>
+                  <text x="24" y="28" fill="#D7EAF5" fontSize="15" fontWeight="600">{circuitType === 'series' ? 'ONE SHARED PATH · SERIES' : 'TWO INDEPENDENT PATHS · PARALLEL'}</text>
+                  <g fill="none" stroke="#8BA7B8" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+                    {circuitType === 'series' ? (
+                      <path d="M120 92 H245 M315 92 H500 V260 H120 V92"/>
+                    ) : (
+                      <path d="M120 92 H500 M120 260 H500 M120 92 V260 M500 92 V260 M120 176 H500" opacity="0.0"/>
+                    )}
+                    {circuitType === 'parallel' && <path d="M120 92 H220 V92 H500 V92 M120 260 H500 M120 92 V260 M500 92 V260 M220 92 V260 M500 92 V260" />}
+                  </g>
+                  {circuitType === 'series' ? (
+                    <>
+                      <g stroke="#F8C65B" strokeWidth="5" strokeLinecap="round">
+                        <path d="M245 92 H267"/><path d={switchClosed ? "M267 92 L313 92" : "M267 92 L302 66"}/>
+                      </g>
+                      <rect x="275" y="174" width="82" height="34" rx="7" fill="#F4B942" stroke="#FFF0B8" strokeWidth="3"/>
+                      <path d="M285 191 l10 -10 10 20 10 -20 10 20 10 -10" stroke="#704719" strokeWidth="3" fill="none"/>
+                      <path d="M357 191 H500" stroke="#8BA7B8" strokeWidth="6"/>
+                      <g transform="translate(120 92)">
+                        <rect x="-17" y="57" width="34" height="78" rx="8" fill="#0EA5A4" stroke="#99F6E4" strokeWidth="3"/>
+                        <path d="M-8 49 H8 M0 42 V56 M-8 96 H8" stroke="#E6FFFB" strokeWidth="3"/>
+                        <text x="-28" y="154" fill="#D7EAF5" fontSize="13">Battery</text>
+                      </g>
+                      <g transform="translate(500 92)">
+                        <circle cy="84" r="31" fill={switchClosed ? "#FDE68A" : "#334B5A"} opacity={switchClosed ? 0.95 : 0.5} filter={switchClosed && currentAmps > 0 ? "url(#bulb-glow)" : undefined}/>
+                        <path d="M-14 84 Q0 62 14 84 Q0 106 -14 84 M-10 112 H10 M-7 119 H7" stroke="#FFF7D6" strokeWidth="4" fill="none"/>
+                        <text x="-24" y="158" fill="#D7EAF5" fontSize="13">Bulb</text>
+                      </g>
+                      {switchClosed && <g fill="#67E8F9"><circle r="6"><animateMotion dur="2.8s" repeatCount="indefinite" path="M120 92 H500 V260 H120 V92"/></circle><circle r="5"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="M120 92 H500 V260 H120 V92"/></circle></g>}
+                    </>
+                  ) : (
+                    <>
+                      <g stroke="#F8C65B" strokeWidth="5" strokeLinecap="round">
+                        <path d="M220 92 H244"/><path d={switchClosed ? "M244 92 L288 92" : "M244 92 L278 66"}/>
+                      </g>
+                      <rect x="318" y="76" width="78" height="32" rx="7" fill="#F4B942" stroke="#FFF0B8" strokeWidth="3"/>
+                      <path d="M327 92 l10 -9 10 18 10 -18 10 18 10 -9" stroke="#704719" strokeWidth="3" fill="none"/>
+                      <rect x="318" y="244" width="78" height="32" rx="7" fill="#F4B942" stroke="#FFF0B8" strokeWidth="3"/>
+                      <path d="M327 260 l10 -9 10 18 10 -18 10 18 10 -9" stroke="#704719" strokeWidth="3" fill="none"/>
+                      <g transform="translate(120 92)">
+                        <rect x="-17" y="57" width="34" height="78" rx="8" fill="#0EA5A4" stroke="#99F6E4" strokeWidth="3"/>
+                        <path d="M-8 49 H8 M0 42 V56 M-8 96 H8" stroke="#E6FFFB" strokeWidth="3"/>
+                        <text x="-28" y="154" fill="#D7EAF5" fontSize="13">Battery</text>
+                      </g>
+                      {[{y:92,label:'Branch 1',begin:'0s'},{y:260,label:'Branch 2',begin:'-1.2s'}].map((branch) => (
+                        <g key={branch.label} transform={`translate(500 ${branch.y})`}>
+                          <circle cy="0" r="25" fill={switchClosed ? "#FDE68A" : "#334B5A"} opacity={switchClosed ? 0.95 : 0.5} filter={switchClosed ? "url(#bulb-glow)" : undefined}/>
+                          <path d="M-11 0 Q0 -17 11 0 Q0 17 -11 0 M-8 29 H8 M-5 35 H5" stroke="#FFF7D6" strokeWidth="3" fill="none"/>
+                          <text x="-34" y="58" fill="#D7EAF5" fontSize="12">{branch.label}</text>
+                        </g>
+                      ))}
+                      {switchClosed && <g fill="#67E8F9"><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M120 92 H500 M500 92 V260 H120"/></circle><circle r="5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M120 260 H500 V92 H120"/></circle></g>}
+                    </>
+                  )}
+                  <text x="24" y="326" fill="#B8D0DF" fontSize="13">{switchClosed ? 'Current is flowing — moving dots represent charge flow.' : 'Switch open — the path is broken and charge flow stops.'}</text>
+                </svg>
+                <figcaption className="px-2 py-2 text-body-sm text-[#D7EAF5]">
+                  Change the switch, circuit type, voltage or resistance. Watch the current readout and bulb state respond.
+                </figcaption>
+              </figure>
 
               <div className="grid grid-cols-3 gap-gutter-sm">
                 <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
-                  <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Formula
-                  </p>
-                  <p className="font-mono text-title-md text-sky tabular-nums">
-                    I = {voltage.toFixed(1)} / {effectiveResistance.toFixed(1)}
-                  </p>
+                  <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total resistance</p>
+                  <p className="font-mono text-title-md text-sky tabular-nums">{effectiveResistance.toFixed(1)} Ω</p>
                 </div>
                 <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
-                  <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Current (I)
-                  </p>
-                  <p className="font-mono text-title-lg text-primary tabular-nums">
-                    {currentAmps.toFixed(2)} A
-                  </p>
+                  <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total current (I)</p>
+                  <p className="font-mono text-title-lg text-primary tabular-nums">{currentAmps.toFixed(2)} A</p>
                 </div>
                 <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
-                  <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Bulb Power
-                  </p>
-                  <p className="font-mono text-title-lg text-warning tabular-nums">
-                    {powerWatts.toFixed(1)} W
-                  </p>
+                  <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total power</p>
+                  <p className="font-mono text-title-lg text-warning tabular-nums">{powerWatts.toFixed(1)} W</p>
                 </div>
               </div>
             </div>
@@ -267,7 +272,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
 
                 <label className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-label-lg">
-                    <span>Branch Resistance (R)</span>
+                    <span>Resistance per component (R)</span>
                     <span className="font-mono tabular-nums text-coral">{resistance} Ω</span>
                   </div>
                   <input
