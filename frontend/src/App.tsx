@@ -122,7 +122,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const connectLearner = async () => {
+    const runLearnerConnection = async () => {
       try {
         const learner = await connectLearner(profile.name);
         if (cancelled) return;
@@ -135,7 +135,7 @@ export default function App() {
         setLearnerError(error instanceof Error ? error.message : 'Could not connect learner profile.');
       }
     };
-    void connectLearner();
+    void runLearnerConnection();
     return () => { cancelled = true; };
   }, []);
 
