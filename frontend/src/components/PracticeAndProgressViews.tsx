@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation } from '../lib/api';
+import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation, ApiFollowUp } from '../lib/api';
 import { AccessibilitySettings, LearnerProgress, PipState, SubjectId } from '../types';
 import { PRACTICE_QUESTIONS, SUBJECT_COLOR_CLASSES, SUBJECT_WORLDS } from '../data/subjects';
 import { playPipSound, speakText } from '../utils/speech';
@@ -27,6 +27,9 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<Record<string, ApiAttemptFeedback>>({});
   const [recommendation, setRecommendation] = useState<ApiRecommendation | null>(null);
+  const [followUp, setFollowUp] = useState<ApiFollowUp | null>(null);
+  const [followUpAnswer, setFollowUpAnswer] = useState('');
+  const [followUpFeedback, setFollowUpFeedback] = useState<ApiAttemptFeedback | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -65,9 +68,10 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
     try {
       const assignment = await pluralApi.completeIntervention(learnerId, recommendation.assignment.id);
       setRecommendation({ ...recommendation, assignment });
-      const followUp = await pluralApi.getFollowUp(learnerId, assignment.id);
+      const nextQuestion = await pluralApi.getFollowUp(learnerId, assignment.id);
       setError(null);
-      setRecommendation({ ...recommendation, assignment, reason: `${recommendation.reason} Follow-up ready: ${followUp.question.prompt}` });
+      setFollowUp(nextQuestion);
+      setRecommendation({ ...recommendation, assignment });
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Could not complete intervention.');
     } finally { setBusy(false); }
@@ -132,6 +136,30 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
                     {recommendation.assignment.completed_at ? 'Intervention completed' : 'Complete this learning activity'}
                   </button>
                 </>
+              )}
+            </div>
+          )}
+          {followUp && (
+            <div className="mt-3 rounded-lg border border-primary p-4 flex flex-col gap-3">
+              <h3 className="font-semibold">Check what changed</h3>
+              <p>{followUp.question.prompt}</p>
+              {followUp.question.options.map((option) => (
+                <button key={option.id} type="button" disabled={!!followUpFeedback || busy}
+                  aria-pressed={followUpAnswer === option.id}
+                  onClick={() => setFollowUpAnswer(option.id)}
+                  className={`rounded-lg border p-3 text-left ${followUpAnswer === option.id ? 'border-primary bg-turquoise-soft' : 'border-light-outline-variant'}`}>
+                  {option.text}
+                </button>
+              ))}
+              {!followUpFeedback ? (
+                <button type="button" disabled={!followUpAnswer || busy} onClick={() => void submitFollowUp()}
+                  className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">Submit follow-up</button>
+              ) : (
+                <div role="status" className="rounded-lg bg-light-surface-container-low p-3">
+                  <p className="font-semibold">{followUpFeedback.is_correct ? 'Correct — your answer shows progress.' : 'There is still room to practise this concept.'}</p>
+                  <p>{followUpFeedback.explanation}</p>
+                  <p>Updated mastery: {Math.round(followUpFeedback.p_mastery * 100)}%</p>
+                </div>
               )}
             </div>
           )}
