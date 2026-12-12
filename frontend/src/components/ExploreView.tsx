@@ -145,8 +145,8 @@ export function ExploreView({
             Explore Worlds of Learning
           </h1>
           <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Each subject opens its own interactive space with experiments, visual guides, and audio
-            support.
+            Explore interactive subject spaces and sample activities. The backend-powered adaptive learning
+            journey currently lives in Physics · Electricity under Practice.
           </p>
         </div>
         <div
