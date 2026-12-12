@@ -58,9 +58,17 @@ export function SubjectSpaceView({
 
   useEffect(() => {
     if (!accessibility.readAloud || accessibility.voiceMuted) return;
-    handleSpeak(world.narrationSummary);
+    setActiveTranscript(world.narrationSummary);
+    setShowTranscript(true);
+    speakText(world.narrationSummary, {
+      rate: accessibility.speechRate,
+      muted: accessibility.voiceMuted,
+      preferredVoiceURI: accessibility.preferredVoiceURI,
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false),
+    });
     return () => stopSpeaking();
-  }, [world.id]);
+  }, [world.id, world.narrationSummary, accessibility.readAloud, accessibility.voiceMuted, accessibility.speechRate, accessibility.preferredVoiceURI]);
 
   const handleStopSpeak = () => {
     stopSpeaking();
