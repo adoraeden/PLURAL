@@ -115,7 +115,7 @@ export function AppLayout() {
 
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <p className="font-bold">plural. <span>Learning has no single form.</span></p>
+          <p className="font-bold">plural. <span>Every mind deserves a way to learn.</span></p>
           <p>Different minds. Different ways to learn. Equal room to grow.</p>
         </div>
       </footer>
