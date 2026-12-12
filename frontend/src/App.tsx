@@ -117,6 +117,8 @@ export default function App() {
   const [exploreFilter, setExploreFilter] = useState<FormatFilter>('all');
   const [practiceSubjectFilter, setPracticeSubjectFilter] = useState<SubjectId | 'all'>('all');
   const [teacherDemoLearnerId, setTeacherDemoLearnerId] = useState<DemoProfileId>('maya');
+  const [showcaseLearnerId, setShowcaseLearnerId] = useState<DemoProfileId>('maya');
+  const [showcaseAccessibility, setShowcaseAccessibility] = useState<AccessibilitySettings>(DEFAULT_ACCESSIBILITY);
 
   const [apiLearnerId, setApiLearnerId] = useState<string | null>(() => window.localStorage.getItem(LEARNER_ID_KEY));
   const [learnerStatus, setLearnerStatus] = useState<'loading' | 'ready' | 'error'>( 'loading' );
@@ -257,18 +259,12 @@ export default function App() {
     const preset = DEMO_LEARNER_PRESETS.find((p) => p.id === demoId);
     if (!preset) return;
 
-    setProfile({
-      name: preset.name,
-      modalityLabel: preset.modalityLabel,
-      avatarUrl: preset.avatarUrl,
-      accentColor: preset.accentColor,
-      activeDemoId: preset.id,
-    });
-    setTeacherDemoLearnerId(preset.id);
-    setAccessibility((prev) => ({
-      ...prev,
+    // Showcase personas are fictional previews, not the signed-in/local learner.
+    setShowcaseLearnerId(preset.id);
+    setShowcaseAccessibility({
+      ...DEFAULT_ACCESSIBILITY,
       ...preset.accessibilityPatch,
-    }));
+    });
   };
 
   const handleSelectNav = (nav: NavSection) => {
@@ -453,10 +449,12 @@ export default function App() {
           />
         ) : activeNav === 'experience' ? (
           <ExperiencePluralView
-            activeDemoId={profile.activeDemoId ?? 'maya'}
-            accessibility={accessibility}
+            activeDemoId={showcaseLearnerId}
+            accessibility={showcaseAccessibility}
             onSelectDemoProfile={handleSelectDemoProfile}
-            onUpdateAccessibility={handleUpdateAccessibility}
+            onUpdateAccessibility={(patch) =>
+              setShowcaseAccessibility((prev) => ({ ...prev, ...patch }))
+            }
             onEnterSubject={handleEnterSubject}
             onOpenTeacherDemo={handleOpenTeacherDemoForProfile}
           />
