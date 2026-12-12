@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { LabCompletionControl } from './LabCompletionControl';
 
 interface LabProps {
   onSpeak: (text: string) => void;
@@ -288,7 +287,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
                 </label>
               </div>
 
-              <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
+              
             </div>
           </div>
         </div>
@@ -457,7 +456,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
               </div>
             </div>
 
-            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
+            
           </div>
         </div>
       ) : (
@@ -592,7 +591,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
               </div>
             </div>
 
-            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
+            
           </div>
         </div>
       )}
@@ -855,7 +854,7 @@ export function MathSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) 
               </label>
             </div>
 
-            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
+            
           </div>
         </div>
       ) : (
@@ -919,7 +918,7 @@ export function MathSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) 
               </div>
             </div>
 
-            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
+            
           </div>
         </div>
       )}
@@ -1151,7 +1150,7 @@ export function ChemistrySpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabPr
           >
             Rinse Beaker
           </button>
-          <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
+          
         </div>
       </div>
     </div>
