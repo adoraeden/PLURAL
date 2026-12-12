@@ -122,7 +122,26 @@ export default function App() {
   const [learnerStatus, setLearnerStatus] = useState<'loading' | 'ready' | 'error'>( 'loading' );
   const [learnerError, setLearnerError] = useState<string | null>(null);
 
+
+
+  const [onboardingComplete, setOnboardingComplete] = useState(() => window.localStorage.getItem(ONBOARDING_KEY) === 'true');
+
+  const [showPreferences, setShowPreferences] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
+
+  const [profile, setProfile] = useState<LearnerProfile>(() =>
+    loadFromStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE)
+  );
+  const [accessibility, setAccessibility] = useState<AccessibilitySettings>(() =>
+    loadFromStorage(STORAGE_KEYS.accessibility, DEFAULT_ACCESSIBILITY)
+  );
+  const [progress, setProgress] = useState<LearnerProgress>(() =>
+    loadFromStorage(STORAGE_KEYS.progress, DEFAULT_PROGRESS)
+  );
+
+  // Create or restore the server learner only after first-run identity setup.
   useEffect(() => {
+    if (!onboardingComplete) return;
     let cancelled = false;
     const runLearnerConnection = async () => {
       try {
@@ -139,22 +158,7 @@ export default function App() {
     };
     void runLearnerConnection();
     return () => { cancelled = true; };
-  }, []);
-
-  const [onboardingComplete, setOnboardingComplete] = useState(() => window.localStorage.getItem(ONBOARDING_KEY) === 'true');
-
-  const [showPreferences, setShowPreferences] = useState(false);
-  const [showAbout, setShowAbout] = useState(false);
-
-  const [profile, setProfile] = useState<LearnerProfile>(() =>
-    loadFromStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE)
-  );
-  const [accessibility, setAccessibility] = useState<AccessibilitySettings>(() =>
-    loadFromStorage(STORAGE_KEYS.accessibility, DEFAULT_ACCESSIBILITY)
-  );
-  const [progress, setProgress] = useState<LearnerProgress>(() =>
-    loadFromStorage(STORAGE_KEYS.progress, DEFAULT_PROGRESS)
-  );
+  }, [onboardingComplete, profile.name]);
 
   // Persist local state
   useEffect(() => {
