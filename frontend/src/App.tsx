@@ -11,7 +11,7 @@ import {
 import { MAYA_AVATAR_URL, SUBJECT_WORLDS } from './data/subjects';
 import { DEMO_LEARNER_PRESETS } from './data/demoProfiles';
 import { stopSpeaking } from './utils/speech';
-import { pluralApi } from './lib/api';
+import { ApiError, ApiLearner, pluralApi } from './lib/api';
 import { Sidebar } from './components/Sidebar';
 import { ExploreView } from './components/ExploreView';
 import { SubjectSpaceView } from './components/SubjectSpaceView';
@@ -78,6 +78,37 @@ function loadFromStorage<T>(key: string, fallback: T): T {
   }
 }
 
+// Share the in-flight request across React StrictMode's development effect replay.
+let learnerConnection: Promise<ApiLearner> | null = null;
+
+function connectLearner(displayName: string): Promise<ApiLearner> {
+  if (!learnerConnection) {
+    learnerConnection = (async () => {
+      const savedId = window.localStorage.getItem(LEARNER_ID_KEY);
+      let learner: ApiLearner;
+
+      if (savedId) {
+        try {
+          learner = await pluralApi.getLearner(savedId);
+        } catch (error) {
+          // Only a genuinely missing record should create a replacement.
+          if (!(error instanceof ApiError) || error.status !== 404) throw error;
+          learner = await pluralApi.createLearner(displayName);
+        }
+      } else {
+        learner = await pluralApi.createLearner(displayName);
+      }
+
+      window.localStorage.setItem(LEARNER_ID_KEY, learner.id);
+      return learner;
+    })().finally(() => {
+      learnerConnection = null;
+    });
+  }
+
+  return learnerConnection;
+}
+
 export default function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('explore');
   const [activeSubjectId, setActiveSubjectId] = useState<SubjectId | null>(null);
@@ -93,12 +124,8 @@ export default function App() {
     let cancelled = false;
     const connectLearner = async () => {
       try {
-        const savedId = window.localStorage.getItem(LEARNER_ID_KEY);
-        const learner = savedId
-          ? await pluralApi.getLearner(savedId).catch(() => pluralApi.createLearner(profile.name))
-          : await pluralApi.createLearner(profile.name);
+        const learner = await connectLearner(profile.name);
         if (cancelled) return;
-        window.localStorage.setItem(LEARNER_ID_KEY, learner.id);
         setApiLearnerId(learner.id);
         setLearnerStatus('ready');
         setLearnerError(null);
