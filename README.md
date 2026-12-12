@@ -1,6 +1,6 @@
 # PLURAL
 
-**Learning has no single form.**
+**Every mind deserves a way to learn.**
 
 PLURAL is a disability-centred adaptive STEM learning platform built for **Rack It Up 2026**
 (Student Life & Learning, solo entry). It treats accessibility as architecture rather than a settings

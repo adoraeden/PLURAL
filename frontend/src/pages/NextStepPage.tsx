@@ -6,6 +6,7 @@ import {
 } from 'react'
 import { Link } from 'react-router-dom'
 import { ReadAloud } from '../components/ReadAloud'
+import { Pip } from '../components/Pip'
 import { VoiceAnswer } from '../components/VoiceAnswer'
 import { useLearner } from '../context/LearnerContext'
 import { api, ApiError } from '../lib/api'
@@ -326,6 +327,12 @@ export function NextStepPage() {
         >
           {answerError}
         </div>
+      ) : null}
+
+      {feedback ? (
+        <div className="mt-6"><Pip mood={feedback.is_correct ? 'celebrating' : 'gentle'} message={feedback.is_correct ? 'You worked that out. Keep building on it!' : 'That answer gives us a clue about what to practise next.'} /></div>
+      ) : followUp ? (
+        <div className="mt-6"><Pip mood="thinking" message="One more question will help check whether the activity made the idea clearer." /></div>
       ) : null}
 
       {feedback ? (

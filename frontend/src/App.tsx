@@ -9,14 +9,24 @@ import { NextStepPage } from './pages/NextStepPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { ProgressPage } from './pages/ProgressPage'
+import { PhotosynthesisPage } from './pages/PhotosynthesisPage'
+import { DemoPage } from './pages/DemoPage'
+import { AboutPage } from './pages/AboutPage'
+import { TeacherDemoPage } from './pages/TeacherDemoPage'
+import { AccessibilityPage } from './pages/AccessibilityPage'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<LandingPage />} />
+        <Route path="demo" element={<DemoPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="teacher-demo" element={<TeacherDemoPage />} />
+        <Route path="accessibility" element={<RequireLearner><AccessibilityPage /></RequireLearner>} />
         <Route path="start" element={<OnboardingPage />} />
         <Route path="settings" element={<OnboardingPage />} />
+        <Route path="learn/photosynthesis" element={<RequireLearner><PhotosynthesisPage /></RequireLearner>} />
         <Route
           path="home"
           element={

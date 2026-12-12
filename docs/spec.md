@@ -5,7 +5,7 @@
 ## 1. Project identity
 
 **Project name:** PLURAL
-**Tagline:** Learning has no single form.
+**Tagline:** Every mind deserves a way to learn.
 **Hackathon:** Rack It Up 2026
 **Theme:** Student Life & Learning
 **Team:** Solo

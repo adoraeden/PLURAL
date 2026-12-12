@@ -107,7 +107,7 @@ export function OnboardingPage() {
       } else {
         await createLearner(displayName.trim() || null, profile)
       }
-      navigate('/home', { replace: true })
+      navigate('/home', { replace: true, state: { startTour: !editing } })
     } catch (caught) {
       setError(
         caught instanceof ApiError
