@@ -189,11 +189,21 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
             <article className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-4 flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-headline text-title-lg">{activeLesson.lesson.title}</h3>
-                <button type="button" onClick={() => speakText(lessonText, { rate: accessibility.speechRate, muted: accessibility.voiceMuted, preferredVoiceURI: accessibility.preferredVoiceURI })}
-                  disabled={accessibility.voiceMuted} className="rounded-full border border-primary px-3 py-2 text-sm disabled:opacity-50">
-                  Read this explanation aloud
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => speakText(lessonText, { rate: accessibility.speechRate, muted: accessibility.voiceMuted, preferredVoiceURI: accessibility.preferredVoiceURI })}
+                    disabled={accessibility.voiceMuted} className="rounded-full border border-primary px-3 py-2 text-sm disabled:opacity-50">
+                    Read this explanation aloud
+                  </button>
+                  <button type="button" onClick={() => window.speechSynthesis?.cancel()}
+                    className="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-sm">
+                    Stop audio
+                  </button>
+                </div>
               </div>
+              <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{activeLesson.concept.summary}</p>
+              {activeLesson.concept.prerequisites.length > 0 && (
+                <p className="text-sm"><span className="font-semibold">Builds on:</span> {activeLesson.concept.prerequisites.map((id) => lessons.find((item) => item.concept.id === id)?.concept.title ?? id).join(', ')}</p>
+              )}
               {lessonFormat === 'steps' ? (
                 <ol className="list-decimal pl-6 flex flex-col gap-2">{(content.steps ?? []).map((step, index) => <li key={index}>{step}</li>)}</ol>
               ) : <p className="text-body-md leading-relaxed">{lessonText}</p>}
