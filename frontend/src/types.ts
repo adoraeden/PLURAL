@@ -76,13 +76,11 @@ export interface AccessibilitySettings {
   dyslexiaSpacing: boolean;
   highContrast: boolean;
   reduceMotion: boolean;
-  autoTranscript: boolean;
   speechRate: number;
   voiceMuted: boolean;
   soundEffectsEnabled: boolean;
   captionsEnabled: boolean;
   preferredVoiceURI: string;
-  focusSegmentsMode: boolean;
   keyboardFirstMode: boolean;
 }
 
