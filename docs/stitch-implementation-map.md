@@ -28,7 +28,7 @@
 | Interaction | 44px minimum targets; visible 3px focus ring; reduced-motion support |
 | Shapes | Squircle cards, pill actions, crisp borders; avoid generic SaaS card grids |
 
-The current React stylesheet already has theme variables, responsive rules, focus styling, high-contrast and reduced-motion hooks. Refine these rather than replacing the stylesheet wholesale. Stitch's specified Fredoka/Nunito Sans/Fira Code typography and turquoise-led colour system are the main design-system gaps to reconcile.
+The React stylesheet now imports Fredoka, Nunito Sans, Fira Code and Atkinson Hyperlegible, with warm light/dark tokens and turquoise-led accents. Learner navigation uses a compact bottom dock on small screens; visitor navigation remains in the header. Continue to verify real-device reflow, focus, contrast and touch targets rather than assuming the design export proves accessibility.
 
 ## Screen-by-screen mapping
 
@@ -40,7 +40,7 @@ The current React stylesheet already has theme variables, responsive rules, focu
 | `my_learning` | `/next-step` and `/progress` | Map active learning and saved preferences to real supported data; don't invent library persistence. |
 | `progress` | `/progress`, `ProgressPage.tsx` | Keep API-derived mastery/attempts; don't display fictional streaks or unsupported weekly metrics. |
 | `physics_learning_space` | `/home` + electricity lesson routes | Use as subject entry reference; don't add incomplete forces/light modules to MVP. |
-| `interactive_physics_circuit_lab_ohm_s_law` | Electricity lesson experience | Priority visual/interaction reference. Current lesson route is API-backed; build circuit controls only if connected to real lesson state and tested. |
+| `interactive_physics_circuit_lab_ohm_s_law` | `CircuitLab.tsx` inside `/lessons/ohms_law` | Implemented as a labelled ideal-circuit exploration with voltage/resistance sliders, open/closed switch, live current calculation and SVG text description. It is an exploration widget, not a scored assessment or persisted learner result. |
 | `interactive_physics_circuit_lab_mobile` | Same lesson route | Responsive variant; no separate business logic. |
 | `interactive_physics_circuit_lab_dark_mode` | Same lesson route | Theme variant; use shared theme tokens. |
 | `circuit_challenge_expression_ohm_s_law` | `/assessment` and `/next-step` | Reference for a practical challenge and alternative expression. Keep marking and BKT server-side; don't fabricate scores. |
@@ -63,20 +63,20 @@ The current React stylesheet already has theme variables, responsive rules, focu
 | `chemistry_learning_space` | No complete route | Design preview only; don't imply functional content. |
 | `mathematics_geometry_space` | No complete route | Design preview only; don't imply functional content. |
 | `spoken_response_voice_interaction_with_pip` | `VoiceAnswer.tsx` in assessment | Existing speech-to-text capability; transcript must be visible and confirmed before submission. |
-| `mascot_expressions_interaction_states` | No dedicated Pip component yet | Create reusable, optional Pip component for a small number of states; support text-first equivalent and reduced motion. |
+| `mascot_expressions_interaction_states` | `Pip.tsx` | Reusable optional text-first companion used on Home and Next Step feedback. It is not the only carrier of correctness or instructions. |
 
 ## Priority implementation sequence
 
 ### P0 — Preserve and align the core journey
 1. Keep the existing API-backed Home, Lesson, Assessment, Next Step and Progress pages.
-2. Align shared typography, colour tokens, borders, spacing and responsive navigation with Stitch.
-3. Add a reusable, non-blocking Pip component to Home and selected learner feedback states; Pip must never be the only carrier of information.
+2. Align shared typography, colour tokens, borders, spacing and responsive navigation with Stitch. (Typography and the mobile learner dock are now implemented.)
+3. Add a reusable, non-blocking Pip component to Home and selected learner feedback states; implemented in `Pip.tsx`, and Pip is never the only carrier of information.
 4. Keep accessibility settings truthful and testable; preserve keyboard and reduced-motion support.
 5. Clearly distinguish implemented Physics/electricity, the Photosynthesis demo, and design-only subject previews.
 
 ### P1 — Circuit learning experience
-1. Inspect the existing electricity lesson data, assessment contract and diagram component before adding controls.
-2. Build a functional Ohm's law exploration only where controls can be mathematically correct and accessible by keyboard and screen reader.
+1. Inspect the existing electricity lesson data, assessment contract and diagram component before adding controls. Completed for the Ohm’s law exploration.
+2. Build a functional Ohm's law exploration only where controls can be mathematically correct and accessible by keyboard and screen reader. Implemented; manual assistive-technology verification remains open.
 3. Use one source of truth for voltage, resistance and calculated current; current is (I=V/R), with a closed/open switch state.
 4. Make the challenge's target current and answer/explanation path explicit. Connect assessment to existing server-side marking/BKT only if the question contract supports it; otherwise keep it as a labelled interactive demonstration.
 
@@ -93,3 +93,13 @@ The current React stylesheet already has theme variables, responsive rules, focu
 - Replacing BKT/rule-based adaptation with an untrained neural network.
 - Treating a diagnosis or preset as a deterministic learning style.
 - Claiming accessibility certification or learner-outcome evidence without validation.
+
+
+## Current verification status (2026-12-12)
+
+- GitHub Actions CI for the current PR head: frontend install, lint and TypeScript/Vite build passed; backend dependency install and pytest passed.
+- The Ohm's law widget is a client-side ideal-circuit demonstration. It does not write assessment attempts or BKT evidence.
+- Learner mobile navigation now uses a five-destination bottom dock at widths up to 600px; secondary About and Switch demo links remain available on larger layouts / through direct routes.
+- Automated CI is not a substitute for browser-based visual review or manual assistive-technology testing.
+- A browser session against this private repository could not be launched in the isolated review desktop because GitHub clone authentication was unavailable. No claim of visual browser sign-off is made.
+- Manual NVDA, JAWS, VoiceOver and TalkBack sessions, disabled-learner co-design, and formal WCAG 2.2 AA assessment remain outstanding.
