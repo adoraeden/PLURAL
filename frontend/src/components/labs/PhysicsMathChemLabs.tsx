@@ -601,7 +601,7 @@ function gcd(a: number, b: number): number {
   return b === 0 ? a : gcd(b, a % b);
 }
 
-export function MathSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) {
+export function MathSpaceLab({ onSpeak }: LabProps) {
   const [tab, setTab] = useState<'ratios' | 'geometry'>('ratios');
   const [violetBlocks, setVioletBlocks] = useState(2);
   const [sunshineBlocks, setSunshineBlocks] = useState(3);
@@ -941,7 +941,7 @@ const REAGENTS: Reagent[] = [
   { id: 'soap', name: 'Mild Soap', formula: 'RCOO⁻Na⁺', ph: 10.4, kind: 'base', colorHex: '#6D35D4' },
 ];
 
-export function ChemistrySpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) {
+export function ChemistrySpaceLab({ onSpeak }: LabProps) {
   const [beakerItems, setBeakerItems] = useState<Reagent[]>([REAGENTS[2]]);
   const [transcript, setTranscript] = useState<string[]>([
     'Beaker initialized with Pure Water (H₂O, pH 7.0 — Neutral).',
