@@ -112,7 +112,7 @@ function connectLearner(displayName: string): Promise<ApiLearner> {
 }
 
 export default function App() {
-  const [activeNav, setActiveNav] = useState<NavSection>('explore');
+  const [activeNav, setActiveNav] = useState<NavSection>('experience');
   const [activeSubjectId, setActiveSubjectId] = useState<SubjectId | null>(null);
   const [exploreFilter, setExploreFilter] = useState<FormatFilter>('all');
   const [practiceSubjectFilter, setPracticeSubjectFilter] = useState<SubjectId | 'all'>('all');
@@ -514,7 +514,7 @@ export default function App() {
         )}
       </main>
 
-      {!onboardingComplete && (
+      {!onboardingComplete && activeNav !== 'experience' && activeNav !== 'teacher-demo' && (
         <LearnerOnboarding
           profile={profile}
           accessibility={accessibility}
