@@ -89,7 +89,13 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
     setBusy(true); setError(null);
     try {
       const result = await pluralApi.submitAttempt(learnerId, questionId, selected);
-      setFeedback((previous) => ({ ...previous, [questionId]: result }));
+      const updatedFeedback = { ...feedback, [questionId]: result };
+      setFeedback(updatedFeedback);
+      const allQuestionsAnswered = !!assessment && assessment.questions.every((question) => updatedFeedback[question.id]);
+      if (!result.is_correct || allQuestionsAnswered) {
+        const nextRecommendation = await pluralApi.getRecommendation(learnerId);
+        setRecommendation(nextRecommendation);
+      }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Could not submit answer.');
     } finally { setBusy(false); }
@@ -118,10 +124,11 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
     } finally { setBusy(false); }
   };
 
-  const submitFollowUp = async () => {
-    if (!learnerId || !followUp || !followUpAnswer) return;
+  const submitFollowUp = async (selectedOptionId?: string) => {
+    const selected = selectedOptionId ?? followUpAnswer;
+    if (!learnerId || !followUp || !selected) return;
     setBusy(true); setError(null);
-    try { setFollowUpFeedback(await pluralApi.submitAttempt(learnerId, followUp.question.id, followUpAnswer)); }
+    try { setFollowUpFeedback(await pluralApi.submitAttempt(learnerId, followUp.question.id, selected)); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not submit follow-up answer.'); }
     finally { setBusy(false); }
   };
@@ -199,14 +206,18 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
               {followUp.question.options.map((option) => (
                 <button key={option.id} type="button" disabled={!!followUpFeedback || busy}
                   aria-pressed={followUpAnswer === option.id}
-                  onClick={() => setFollowUpAnswer(option.id)}
+                  onClick={() => {
+                    setFollowUpAnswer(option.id);
+                    void submitFollowUp(option.id);
+                  }}
                   className={`rounded-lg border p-3 text-left ${followUpAnswer === option.id ? 'border-primary bg-turquoise-soft' : 'border-light-outline-variant'}`}>
                   {option.text}
                 </button>
               ))}
               {!followUpFeedback ? (
-                <button type="button" disabled={!followUpAnswer || busy} onClick={() => void submitFollowUp()}
-                  className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">Submit follow-up</button>
+                <p className="text-sm text-light-on-surface-variant" role="status">
+                  {followUpAnswer ? 'Saving your follow-up answer…' : 'Choose an answer. It will be checked and saved automatically.'}
+                </p>
               ) : (
                 <div role="status" className="rounded-lg bg-light-surface-container-low p-3">
                   <p className="font-semibold">{followUpFeedback.is_correct ? 'Correct — your answer shows progress.' : 'There is still room to practise this concept.'}</p>
