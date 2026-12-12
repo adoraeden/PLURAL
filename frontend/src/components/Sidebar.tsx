@@ -197,14 +197,14 @@ export function Sidebar({
           className="flex flex-row lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0"
         >
           <span className="hidden lg:block text-label-md uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-2 pt-1">
-            Learn
-          </span>
-          {LEARN_NAV_ITEMS.map(renderNavButton)}
-
-          <span className="hidden lg:block text-label-md uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-2 pt-3">
             Showcase
           </span>
           {DEMO_NAV_ITEMS.map(renderNavButton)}
+
+          <span className="hidden lg:block text-label-md uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-2 pt-3">
+            Learn
+          </span>
+          {LEARN_NAV_ITEMS.map(renderNavButton)}
 
           <span className="hidden lg:block text-label-md uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-2 pt-3">
             Support
