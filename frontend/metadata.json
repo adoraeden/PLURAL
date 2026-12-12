@@ -1,0 +1,8 @@
+{
+  "name": "PLURAL — Explore Worlds of Learning",
+  "description": "An inclusive, multi-modal interactive learning platform where each subject opens its own tactile space with simulations, visual guides, and audio support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

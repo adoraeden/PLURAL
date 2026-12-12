@@ -1,74 +1,407 @@
-import { Route, Routes } from 'react-router-dom'
-import { AppLayout } from './components/AppLayout'
-import { RequireLearner } from './components/RequireLearner'
-import { AssessmentPage } from './pages/AssessmentPage'
-import { HomePage } from './pages/HomePage'
-import { LandingPage } from './pages/LandingPage'
-import { LessonPage } from './pages/LessonPage'
-import { NextStepPage } from './pages/NextStepPage'
-import { NotFoundPage } from './pages/NotFoundPage'
-import { OnboardingPage } from './pages/OnboardingPage'
-import { ProgressPage } from './pages/ProgressPage'
-import { PhotosynthesisPage } from './pages/PhotosynthesisPage'
-import { DemoPage } from './pages/DemoPage'
-import { AboutPage } from './pages/AboutPage'
-import { TeacherDemoPage } from './pages/TeacherDemoPage'
-import { AccessibilityPage } from './pages/AccessibilityPage'
+import { useEffect, useState } from 'react';
+import {
+  AccessibilitySettings,
+  DemoProfileId,
+  FormatFilter,
+  LearnerProfile,
+  LearnerProgress,
+  NavSection,
+  SubjectId,
+} from './types';
+import { MAYA_AVATAR_URL, SUBJECT_WORLDS } from './data/subjects';
+import { DEMO_LEARNER_PRESETS } from './data/demoProfiles';
+import { stopSpeaking } from './utils/speech';
+import { Sidebar } from './components/Sidebar';
+import { ExploreView } from './components/ExploreView';
+import { SubjectSpaceView } from './components/SubjectSpaceView';
+import { HomeView, MyLearningView } from './components/HomeAndLearningViews';
+import { PracticeView, ProgressView } from './components/PracticeAndProgressViews';
+import { ExperiencePluralView } from './components/ExperiencePluralView';
+import { TeacherDemoView } from './components/TeacherDemoView';
+import {
+  AboutModal,
+  AccessibilityView,
+  HelpPipView,
+  PreferencesModal,
+} from './components/SupportAndModals';
+
+const STORAGE_KEYS = {
+  profile: 'plural_learner_profile_v1',
+  accessibility: 'plural_accessibility_v1',
+  progress: 'plural_progress_v1',
+};
+
+const DEFAULT_PROFILE: LearnerProfile = {
+  name: 'Maya Lin',
+  modalityLabel: 'Visual + Guided',
+  avatarUrl: MAYA_AVATAR_URL,
+  accentColor: 'primary',
+  activeDemoId: 'maya',
+};
+
+const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
+  theme: 'light',
+  textScale: 'normal',
+  dyslexiaSpacing: false,
+  highContrast: false,
+  reduceMotion: false,
+  autoTranscript: false,
+  speechRate: 1.0,
+  voiceMuted: false,
+  soundEffectsEnabled: true,
+  captionsEnabled: true,
+  preferredVoiceURI: '',
+  focusSegmentsMode: false,
+  keyboardFirstMode: false,
+};
+
+const DEFAULT_PROGRESS: LearnerProgress = {
+  visitedSubjects: ['biology'],
+  completedLabs: [],
+  completedTopics: [],
+  bookmarkedSubjects: ['biology'],
+  bookmarkedTopics: [],
+  answeredQuestions: {},
+  notes: [],
+};
+
+function loadFromStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return { ...fallback, ...JSON.parse(raw) };
+  } catch {
+    return fallback;
+  }
+}
 
 export default function App() {
+  const [activeNav, setActiveNav] = useState<NavSection>('explore');
+  const [activeSubjectId, setActiveSubjectId] = useState<SubjectId | null>(null);
+  const [exploreFilter, setExploreFilter] = useState<FormatFilter>('all');
+  const [practiceSubjectFilter, setPracticeSubjectFilter] = useState<SubjectId | 'all'>('all');
+  const [teacherDemoLearnerId, setTeacherDemoLearnerId] = useState<DemoProfileId>('maya');
+
+  const [showPreferences, setShowPreferences] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
+
+  const [profile, setProfile] = useState<LearnerProfile>(() =>
+    loadFromStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE)
+  );
+  const [accessibility, setAccessibility] = useState<AccessibilitySettings>(() =>
+    loadFromStorage(STORAGE_KEYS.accessibility, DEFAULT_ACCESSIBILITY)
+  );
+  const [progress, setProgress] = useState<LearnerProgress>(() =>
+    loadFromStorage(STORAGE_KEYS.progress, DEFAULT_PROGRESS)
+  );
+
+  // Persist local state
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [profile]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.accessibility, JSON.stringify(accessibility));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [accessibility]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progress));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [progress]);
+
+  // Apply live accessibility & theme classes to document root
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', accessibility.theme === 'dark');
+    root.classList.toggle('text-scale-large', accessibility.textScale === 'large');
+    root.classList.toggle('text-scale-xlarge', accessibility.textScale === 'xlarge');
+    root.classList.toggle('dyslexia-spacing', accessibility.dyslexiaSpacing);
+    root.classList.toggle('high-contrast', accessibility.highContrast);
+    root.classList.toggle('reduce-motion', accessibility.reduceMotion);
+    root.classList.toggle('keyboard-first', accessibility.keyboardFirstMode);
+  }, [accessibility]);
+
+  const handleUpdateAccessibility = (patch: Partial<AccessibilitySettings>) => {
+    setAccessibility((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleSelectDemoProfile = (demoId: DemoProfileId) => {
+    stopSpeaking();
+    const preset = DEMO_LEARNER_PRESETS.find((p) => p.id === demoId);
+    if (!preset) return;
+
+    setProfile({
+      name: preset.name,
+      modalityLabel: preset.modalityLabel,
+      avatarUrl: preset.avatarUrl,
+      accentColor: preset.accentColor,
+      activeDemoId: preset.id,
+    });
+    setTeacherDemoLearnerId(preset.id);
+    setAccessibility((prev) => ({
+      ...prev,
+      ...preset.accessibilityPatch,
+    }));
+  };
+
+  const handleSelectNav = (nav: NavSection) => {
+    stopSpeaking();
+    setActiveSubjectId(null);
+    setActiveNav(nav);
+    if (nav === 'practice') {
+      setPracticeSubjectFilter('all');
+    }
+  };
+
+  const handleEnterSubject = (subjectId: SubjectId) => {
+    stopSpeaking();
+    setActiveSubjectId(subjectId);
+    setActiveNav('explore');
+    setProgress((prev) => ({
+      ...prev,
+      visitedSubjects: [
+        subjectId,
+        ...prev.visitedSubjects.filter((id) => id !== subjectId),
+      ],
+    }));
+  };
+
+  const handleExploreWithFilter = (filter: FormatFilter) => {
+    stopSpeaking();
+    setActiveSubjectId(null);
+    setExploreFilter(filter);
+    setActiveNav('explore');
+  };
+
+  const handleGoToPracticeForSubject = (subjectId: SubjectId) => {
+    stopSpeaking();
+    setActiveSubjectId(null);
+    setPracticeSubjectFilter(subjectId);
+    setActiveNav('practice');
+  };
+
+  const handleOpenTeacherDemoForProfile = (id: DemoProfileId) => {
+    stopSpeaking();
+    setActiveSubjectId(null);
+    setTeacherDemoLearnerId(id);
+    setActiveNav('teacher-demo');
+  };
+
+  const handleOpenExperienceForProfile = (id: DemoProfileId) => {
+    handleSelectDemoProfile(id);
+    setActiveSubjectId(null);
+    setActiveNav('experience');
+  };
+
+  const handleToggleBookmarkSubject = (subjectId: SubjectId) => {
+    setProgress((prev) => {
+      const exists = prev.bookmarkedSubjects.includes(subjectId);
+      return {
+        ...prev,
+        bookmarkedSubjects: exists
+          ? prev.bookmarkedSubjects.filter((id) => id !== subjectId)
+          : [...prev.bookmarkedSubjects, subjectId],
+      };
+    });
+  };
+
+  const handleToggleCompleteLab = (subjectId: SubjectId) => {
+    setProgress((prev) => {
+      const exists = prev.completedLabs.includes(subjectId);
+      return {
+        ...prev,
+        completedLabs: exists
+          ? prev.completedLabs.filter((id) => id !== subjectId)
+          : [...prev.completedLabs, subjectId],
+      };
+    });
+  };
+
+  const handleToggleCompleteTopic = (topicId: string) => {
+    setProgress((prev) => {
+      const exists = prev.completedTopics.includes(topicId);
+      return {
+        ...prev,
+        completedTopics: exists
+          ? prev.completedTopics.filter((id) => id !== topicId)
+          : [...prev.completedTopics, topicId],
+      };
+    });
+  };
+
+  const handleToggleBookmarkTopic = (topicId: string) => {
+    setProgress((prev) => {
+      const exists = prev.bookmarkedTopics.includes(topicId);
+      return {
+        ...prev,
+        bookmarkedTopics: exists
+          ? prev.bookmarkedTopics.filter((id) => id !== topicId)
+          : [...prev.bookmarkedTopics, topicId],
+      };
+    });
+  };
+
+  const handleAddNote = (subjectId: SubjectId, text: string) => {
+    const newNote = {
+      id: `note-${Date.now()}`,
+      subjectId,
+      text,
+      createdAt: new Date().toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+      }),
+    };
+    setProgress((prev) => ({
+      ...prev,
+      notes: [newNote, ...prev.notes],
+    }));
+  };
+
+  const handleDeleteNote = (noteId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      notes: prev.notes.filter((n) => n.id !== noteId),
+    }));
+  };
+
+  const handleAnswerQuestion = (
+    questionId: string,
+    selectedIndex: number,
+    isCorrect: boolean
+  ) => {
+    setProgress((prev) => ({
+      ...prev,
+      answeredQuestions: {
+        ...prev.answeredQuestions,
+        [questionId]: { selectedIndex, isCorrect },
+      },
+    }));
+  };
+
+  const activeSubjectWorld = activeSubjectId
+    ? SUBJECT_WORLDS.find((w) => w.id === activeSubjectId) ?? null
+    : null;
+
   return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<LandingPage />} />
-        <Route path="demo" element={<DemoPage />} />
-        <Route path="about" element={<AboutPage />} />
-        <Route path="teacher-demo" element={<TeacherDemoPage />} />
-        <Route path="accessibility" element={<RequireLearner><AccessibilityPage /></RequireLearner>} />
-        <Route path="start" element={<OnboardingPage />} />
-        <Route path="settings" element={<OnboardingPage />} />
-        <Route path="learn/photosynthesis" element={<RequireLearner><PhotosynthesisPage /></RequireLearner>} />
-        <Route
-          path="home"
-          element={
-            <RequireLearner>
-              <HomePage />
-            </RequireLearner>
-          }
+    <div className="min-h-screen flex flex-col lg:flex-row bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-150">
+      <Sidebar
+        activeNav={activeNav}
+        onSelectNav={handleSelectNav}
+        onOpenPreferences={() => setShowPreferences(true)}
+        onOpenAbout={() => setShowAbout(true)}
+        profile={profile}
+      />
+
+      <main className="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
+        {activeSubjectWorld ? (
+          <SubjectSpaceView
+            world={activeSubjectWorld}
+            progress={progress}
+            accessibility={accessibility}
+            onUpdateAccessibility={handleUpdateAccessibility}
+            onBackToExplore={() => setActiveSubjectId(null)}
+            onToggleBookmarkSubject={handleToggleBookmarkSubject}
+            onToggleCompleteLab={handleToggleCompleteLab}
+            onToggleCompleteTopic={handleToggleCompleteTopic}
+            onToggleBookmarkTopic={handleToggleBookmarkTopic}
+            onAddNote={handleAddNote}
+            onGoToPractice={handleGoToPracticeForSubject}
+          />
+        ) : activeNav === 'explore' ? (
+          <ExploreView
+            activeFilter={exploreFilter}
+            onChangeFilter={setExploreFilter}
+            onEnterSubject={handleEnterSubject}
+            completedLabs={progress.completedLabs}
+          />
+        ) : activeNav === 'home' ? (
+          <HomeView
+            profile={profile}
+            progress={progress}
+            accessibility={accessibility}
+            onUpdateAccessibility={handleUpdateAccessibility}
+            onEnterSubject={handleEnterSubject}
+            onExploreWithFilter={handleExploreWithFilter}
+            onNavigate={handleSelectNav}
+          />
+        ) : activeNav === 'experience' ? (
+          <ExperiencePluralView
+            activeDemoId={profile.activeDemoId ?? 'maya'}
+            accessibility={accessibility}
+            onSelectDemoProfile={handleSelectDemoProfile}
+            onUpdateAccessibility={handleUpdateAccessibility}
+            onEnterSubject={handleEnterSubject}
+            onOpenTeacherDemo={handleOpenTeacherDemoForProfile}
+          />
+        ) : activeNav === 'teacher-demo' ? (
+          <TeacherDemoView
+            selectedDemoId={teacherDemoLearnerId}
+            accessibility={accessibility}
+            onSelectDemoId={setTeacherDemoLearnerId}
+            onOpenExperienceForProfile={handleOpenExperienceForProfile}
+            onEnterSubject={handleEnterSubject}
+          />
+        ) : activeNav === 'my-learning' ? (
+          <MyLearningView
+            progress={progress}
+            onEnterSubject={handleEnterSubject}
+            onToggleBookmarkSubject={handleToggleBookmarkSubject}
+            onToggleBookmarkTopic={handleToggleBookmarkTopic}
+            onDeleteNote={handleDeleteNote}
+            onGoExplore={() => handleSelectNav('explore')}
+          />
+        ) : activeNav === 'practice' ? (
+          <PracticeView
+            key={practiceSubjectFilter}
+            initialSubjectFilter={practiceSubjectFilter}
+            progress={progress}
+            accessibility={accessibility}
+            onUpdateAccessibility={handleUpdateAccessibility}
+            onAnswerQuestion={handleAnswerQuestion}
+            onEnterSubject={handleEnterSubject}
+          />
+        ) : activeNav === 'progress' ? (
+          <ProgressView
+            progress={progress}
+            onEnterSubject={handleEnterSubject}
+            onResetProgress={() => setProgress(DEFAULT_PROGRESS)}
+          />
+        ) : activeNav === 'accessibility' ? (
+          <AccessibilityView
+            settings={accessibility}
+            onUpdate={handleUpdateAccessibility}
+            onResetDefaults={() => setAccessibility(DEFAULT_ACCESSIBILITY)}
+          />
+        ) : (
+          <HelpPipView
+            accessibility={accessibility}
+            onUpdateAccessibility={handleUpdateAccessibility}
+            onOpenAccessibility={() => handleSelectNav('accessibility')}
+            onOpenExplore={() => handleSelectNav('explore')}
+          />
+        )}
+      </main>
+
+      {showPreferences && (
+        <PreferencesModal
+          profile={profile}
+          onSave={setProfile}
+          onClose={() => setShowPreferences(false)}
         />
-        <Route
-          path="lessons/:conceptId"
-          element={
-            <RequireLearner>
-              <LessonPage />
-            </RequireLearner>
-          }
-        />
-        <Route
-          path="assessment"
-          element={
-            <RequireLearner>
-              <AssessmentPage />
-            </RequireLearner>
-          }
-        />
-        <Route
-          path="next-step"
-          element={
-            <RequireLearner>
-              <NextStepPage />
-            </RequireLearner>
-          }
-        />
-        <Route
-          path="progress"
-          element={
-            <RequireLearner>
-              <ProgressPage />
-            </RequireLearner>
-          }
-        />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  )
+      )}
+
+      {showAbout && <AboutModal onClose={() => setShowAbout(false)} />}
+    </div>
+  );
 }
