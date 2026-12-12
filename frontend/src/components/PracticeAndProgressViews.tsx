@@ -77,6 +77,14 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
     } finally { setBusy(false); }
   };
 
+  const submitFollowUp = async () => {
+    if (!learnerId || !followUp || !followUpAnswer) return;
+    setBusy(true); setError(null);
+    try { setFollowUpFeedback(await pluralApi.submitAttempt(learnerId, followUp.question.id, followUpAnswer)); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not submit follow-up answer.'); }
+    finally { setBusy(false); }
+  };
+
   return (
     <section className="flex flex-col gap-5">
       <header>
