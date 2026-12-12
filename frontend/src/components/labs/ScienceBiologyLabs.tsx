@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LabCompletionControl } from './LabCompletionControl';
 
 interface LabProps {
   onSpeak: (text: string) => void;
@@ -263,17 +264,7 @@ export function ScienceInquiryLab({ onSpeak, onCompleteLab, isCompleted }: LabPr
           >
             Reset
           </button>
-          <button
-            type="button"
-            onClick={onCompleteLab}
-            className={`flex-1 min-h-[40px] px-4 rounded-full font-label text-label-lg transition-colors cursor-pointer ${
-              isCompleted
-                ? 'bg-success-container text-on-success-container border-2 border-success'
-                : 'bg-coral text-on-coral hover:opacity-90'
-            }`}
-          >
-            {isCompleted ? 'Inquiry Lab Completed' : 'Record Discovery'}
-          </button>
+          <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
         </div>
       </div>
     </div>
@@ -542,17 +533,7 @@ export function BiologySpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onCompleteLab}
-              className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                isCompleted
-                  ? 'bg-success-container text-on-success-container border-2 border-success'
-                  : 'bg-lime text-on-lime hover:opacity-90'
-              }`}
-            >
-              {isCompleted ? 'Biology Lab Completed' : 'Complete Biology Lab'}
-            </button>
+            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
           </div>
         </div>
       ) : (
@@ -707,17 +688,7 @@ export function BiologySpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onCompleteLab}
-              className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                isCompleted
-                  ? 'bg-success-container text-on-success-container border-2 border-success'
-                  : 'bg-lime text-on-lime hover:opacity-90'
-              }`}
-            >
-              {isCompleted ? 'Biology Lab Completed' : 'Complete Biology Lab'}
-            </button>
+            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
           </div>
         </div>
       )}
