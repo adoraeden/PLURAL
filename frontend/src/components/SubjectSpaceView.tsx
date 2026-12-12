@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AccessibilitySettings, LearnerProgress, SubjectId, SubjectWorld } from '../types';
 import { SUBJECT_COLOR_CLASSES } from '../data/subjects';
 import { playPipSound, speakText, stopSpeaking } from '../utils/speech';
@@ -55,6 +55,12 @@ export function SubjectSpaceView({
       onEnd: () => setIsSpeaking(false),
     });
   };
+
+  useEffect(() => {
+    if (!accessibility.readAloud || accessibility.voiceMuted) return;
+    handleSpeak(world.narrationSummary);
+    return () => stopSpeaking();
+  }, [world.id]);
 
   const handleStopSpeak = () => {
     stopSpeaking();
@@ -255,7 +261,11 @@ export function SubjectSpaceView({
                   <div className="flex items-start justify-between gap-3">
                     <button
                       type="button"
-                      onClick={() => setExpandedTopicId(isExpanded ? '' : topic.id)}
+                      onClick={() => {
+                        setExpandedTopicId(isExpanded ? '' : topic.id);
+                        if (!isExpanded && accessibility.readAloud) handleSpeak(topic.narrationText);
+                        else if (isExpanded) handleStopSpeak();
+                      }}
                       className="text-left flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine rounded-lg"
                     >
                       <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
