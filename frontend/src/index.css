@@ -459,3 +459,29 @@
   .pip-card { width: min(100% - 1.25rem, 1440px); align-items: flex-start; padding: .85rem; }
   .pip-avatar { width: 3.5rem; height: 3.5rem; }
 }
+
+
+/* Interactive Ohm's law lab */
+.circuit-lab { padding: clamp(1.1rem, 3vw, 2rem); border: 2px solid var(--app-line); border-radius: 1.5rem; background: var(--app-surface); color: var(--app-ink); }
+.circuit-lab-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.circuit-lab-kicker { margin: 0; color: var(--app-teal); font-size: .72rem; font-weight: 900; letter-spacing: .12em; }
+.circuit-lab-heading h2 { margin: .35rem 0 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.circuit-lab-heading p { margin: .45rem 0 0; color: var(--app-muted); }
+.circuit-lab-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; flex: none; border-radius: 1rem; background: #E3F3FF; font-size: 1.8rem; }
+.circuit-lab-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(15rem, .9fr); gap: 1.25rem; margin-top: 1.25rem; }
+.circuit-stage { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 1rem; border: 1px solid var(--app-line); border-radius: 1rem; background: var(--app-bg); }
+.circuit-stage svg { width: 100%; height: auto; max-height: 18rem; }
+.circuit-stage-caption { margin: .5rem 0 0; color: var(--app-muted); font-size: .88rem; }
+.circuit-controls { display: flex; flex-direction: column; gap: .9rem; }
+.circuit-control { display: block; padding: .9rem; border: 1px solid var(--app-line); border-radius: .9rem; }
+.circuit-control > span { display: flex; justify-content: space-between; gap: 1rem; }
+.circuit-control output { color: var(--app-teal); font-weight: 900; font-variant-numeric: tabular-nums; }
+.circuit-control input { display: block; width: 100%; min-height: 2.75rem; margin-top: .5rem; accent-color: var(--app-teal); cursor: pointer; }
+.circuit-control small { color: var(--app-muted); }
+.circuit-switch { min-height: 2.9rem; padding: .65rem 1rem; border: 2px solid var(--app-teal); border-radius: 999px; background: var(--app-purple-soft); color: var(--app-ink); font-weight: 900; cursor: pointer; }
+.circuit-result { display: flex; flex-direction: column; gap: .2rem; padding: 1rem; border-radius: 1rem; background: var(--app-purple-soft); }
+.circuit-result > span { font-size: .85rem; font-weight: 800; }
+.circuit-result strong { font-family: "Fira Code", monospace; font-size: 2rem; color: var(--app-teal); }
+.circuit-result code { overflow-wrap: anywhere; color: var(--app-muted); font-size: .78rem; }
+.circuit-lab-note { margin: 1rem 0 0; color: var(--app-muted); font-size: .82rem; }
+@media (max-width: 720px) { .circuit-lab-grid { grid-template-columns: 1fr; } }
