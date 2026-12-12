@@ -86,8 +86,6 @@ export function SubjectSpaceView({
   const renderLab = () => {
     const commonProps = {
       onSpeak: handleSpeak,
-      onCompleteLab: () => onToggleCompleteLab(world.id),
-      isCompleted: isLabDone,
     };
 
     switch (world.id) {
