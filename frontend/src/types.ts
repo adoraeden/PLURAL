@@ -76,6 +76,7 @@ export interface AccessibilitySettings {
   dyslexiaSpacing: boolean;
   highContrast: boolean;
   reduceMotion: boolean;
+  autoTranscript: boolean;
   speechRate: number;
   voiceMuted: boolean;
   soundEffectsEnabled: boolean;
