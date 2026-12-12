@@ -50,13 +50,11 @@ const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   dyslexiaSpacing: false,
   highContrast: false,
   reduceMotion: false,
-  autoTranscript: false,
   speechRate: 1.0,
   voiceMuted: false,
   soundEffectsEnabled: true,
   captionsEnabled: true,
   preferredVoiceURI: '',
-  focusSegmentsMode: false,
   keyboardFirstMode: false,
 };
 
