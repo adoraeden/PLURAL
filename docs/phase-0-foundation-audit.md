@@ -1,7 +1,7 @@
 # Phase 0 — Foundation audit
 
 **Branch:** `redesign/student-experience`  
-**Status:** In progress; GitHub CI is green. Local browser verification and final asset decisions remain outstanding.
+**Status:** Foundation handover accepted; Phase 1 is active. The outstanding browser, asset, and accessibility checks remain explicit follow-up work and are not represented as completed.
 
 ## Verified foundation
 
@@ -79,3 +79,22 @@ Do not start Phase 1 until:
 ## Out of scope for this audit
 
 No production deployment has been performed. Deployment remains deferred to the final release phase. This audit does not claim formal WCAG conformance, screen-reader validation, learner outcomes, or production security.
+
+
+## Phase 0 exit decision — 12 December 2026
+
+Phase 0 is closed as an implementation and architecture handover so the team can proceed into the learner-facing foundation work. This is **not** a claim that every runtime or accessibility check is complete.
+
+Accepted constraints carried into Phase 1:
+- Local browser retesting of the current imported frontend against the backend remains required.
+- Subject imagery still includes externally hosted sources; Pip remains an inline SVG pending an approved final artwork decision.
+- Accessibility controls require browser-level verification; any setting without a demonstrated effect must remain labelled inactive or be implemented before claiming support.
+- Pseudonymous browser identity is not account authentication or recovery.
+- Subject labs, topics, notes, and bookmarks remain browser-local; they do not update backend BKT mastery.
+- Physics/Electricity remains the only complete server-backed adaptive learning journey. Other subject experiences are local demonstrations/previews.
+
+The latest branch CI run for commit `d873da9` passed frontend checks and backend tests. This validates type-check/build and automated backend tests, not the full browser journey.
+
+## Phase 1 — Foundation, Onboarding and Learner Identity
+
+**First implementation milestone:** a first-run learner setup that collects a display name and an optional presentation preference, applies the selected supported accessibility settings, and persists the onboarding-complete state in this browser. Preferences remain editable later. This is a pseudonymous demo identity, not a secure login system.
