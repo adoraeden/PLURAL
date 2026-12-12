@@ -181,7 +181,10 @@ export function AccessibilityView({
                 type="checkbox"
                 checked={settings.voiceMuted}
                 onChange={(e) => {
-                  if (e.target.checked) stopSpeaking();
+                  if (e.target.checked) {
+                    stopSpeaking();
+                    setIsTestingVoice(false);
+                  }
                   onUpdate({ voiceMuted: e.target.checked });
                 }}
                 className="mt-1 w-5 h-5 accent-primary cursor-pointer"
@@ -432,7 +435,10 @@ export function HelpPipView({
           <button
             type="button"
             onClick={() => {
-              if (!accessibility.voiceMuted) stopSpeaking();
+              if (!accessibility.voiceMuted) {
+                stopSpeaking();
+                setIsSpeaking(false);
+              }
               onUpdateAccessibility({ voiceMuted: !accessibility.voiceMuted });
             }}
             className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border-2 border-on-sunshine/25 text-label-md cursor-pointer"
