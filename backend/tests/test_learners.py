@@ -87,7 +87,7 @@ def test_profile_update_trims_display_name_and_allows_blank_name(client: TestCli
         json={"display_name": "   "},
     )
     assert cleared.status_code == 200
-    assert cleared.json()["display_name"] == ""
+    assert cleared.json()["display_name"] is None
 
 
 def test_display_name_over_limit_is_rejected(client: TestClient) -> None:
