@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation } from '../lib/api';
 import { AccessibilitySettings, LearnerProgress, PipState, SubjectId } from '../types';
 import { PRACTICE_QUESTIONS, SUBJECT_COLOR_CLASSES, SUBJECT_WORLDS } from '../data/subjects';
 import { playPipSound, speakText } from '../utils/speech';
@@ -11,6 +12,133 @@ interface PracticeViewProps {
   onUpdateAccessibility: (patch: Partial<AccessibilitySettings>) => void;
   onAnswerQuestion: (questionId: string, selectedIndex: number, isCorrect: boolean) => void;
   onEnterSubject: (subjectId: SubjectId) => void;
+  apiLearnerId: string | null;
+  learnerStatus: 'loading' | 'ready' | 'error';
+  learnerError: string | null;
+}
+
+
+function ElectricityJourney({ learnerId, learnerStatus, learnerError }: {
+  learnerId: string | null;
+  learnerStatus: 'loading' | 'ready' | 'error';
+  learnerError: string | null;
+}) {
+  const [assessment, setAssessment] = useState<ApiAssessment | null>(null);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [feedback, setFeedback] = useState<Record<string, ApiAttemptFeedback>>({});
+  const [recommendation, setRecommendation] = useState<ApiRecommendation | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    pluralApi.getElectricityAssessment()
+      .then((data) => { if (!cancelled) setAssessment(data); })
+      .catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load electricity assessment.'); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const submit = async (questionId: string) => {
+    if (!learnerId) return;
+    const selected = answers[questionId];
+    if (!selected) return;
+    setBusy(true); setError(null);
+    try {
+      const result = await pluralApi.submitAttempt(learnerId, questionId, selected);
+      setFeedback((previous) => ({ ...previous, [questionId]: result }));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not submit answer.');
+    } finally { setBusy(false); }
+  };
+
+  const nextStep = async () => {
+    if (!learnerId) return;
+    setBusy(true); setError(null);
+    try { setRecommendation(await pluralApi.getRecommendation(learnerId)); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not get next step.'); }
+    finally { setBusy(false); }
+  };
+
+  const completeIntervention = async () => {
+    if (!learnerId || !recommendation?.assignment) return;
+    setBusy(true); setError(null);
+    try {
+      const assignment = await pluralApi.completeIntervention(learnerId, recommendation.assignment.id);
+      setRecommendation({ ...recommendation, assignment });
+      const followUp = await pluralApi.getFollowUp(learnerId, assignment.id);
+      setError(null);
+      setRecommendation({ ...recommendation, assignment, reason: `${recommendation.reason} Follow-up ready: ${followUp.question.prompt}` });
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not complete intervention.');
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <section className="flex flex-col gap-5">
+      <header>
+        <h1 className="font-headline text-headline-lg">Electricity: learn, practise, adapt</h1>
+        <p className="text-body-md">Your answers are checked by PLURAL's learning engine. Mastery and progress are saved to your learner record.</p>
+      </header>
+      {learnerStatus === 'loading' && <p role="status">Connecting your learner profile…</p>}
+      {learnerStatus === 'error' && <p role="alert">{learnerError}</p>}
+      {error && <p role="alert" className="rounded-lg bg-error-container p-3">{error}</p>}
+      {!assessment && !error && <p role="status">Loading electricity questions…</p>}
+      {assessment && assessment.questions.map((question, index) => {
+        const result = feedback[question.id];
+        return (
+          <article key={question.id} className="rounded-xl border-2 border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
+            <p className="text-label-md text-primary">Question {index + 1} · {assessment.concepts.find((concept) => concept.id === question.concept_id)?.title}</p>
+            <h2 className="font-headline text-title-lg">{question.prompt}</h2>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {question.options.map((option) => (
+                <button key={option.id} type="button" disabled={!!result || learnerStatus !== 'ready' || busy}
+                  aria-pressed={answers[question.id] === option.id}
+                  onClick={() => setAnswers((previous) => ({ ...previous, [question.id]: option.id }))}
+                  className={`rounded-lg border-2 p-3 text-left min-h-12 ${answers[question.id] === option.id ? 'border-primary bg-turquoise-soft' : 'border-light-outline-variant'}`}>
+                  {option.text}
+                </button>
+              ))}
+            </div>
+            {!result ? (
+              <button type="button" disabled={!answers[question.id] || learnerStatus !== 'ready' || busy}
+                onClick={() => void submit(question.id)} className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">
+                Check answer
+              </button>
+            ) : (
+              <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3">
+                <p className="font-bold">{result.is_correct ? 'Correct — well done!' : 'Not quite. Let’s work through it.'}</p>
+                <p>{result.explanation}</p>
+                <p className="text-sm mt-1">Estimated mastery: {Math.round(result.p_mastery * 100)}%</p>
+              </div>
+            )}
+          </article>
+        );
+      })}
+      {assessment && (
+        <div className="rounded-xl border-2 border-primary p-5 flex flex-col gap-3">
+          <h2 className="font-headline text-title-lg">Your next learning step</h2>
+          <p>After answering some questions, ask PLURAL to review your learning evidence and recommend a next step.</p>
+          <button type="button" onClick={() => void nextStep()} disabled={!learnerId || busy || Object.keys(feedback).length === 0}
+            className="self-start rounded-full bg-primary text-on-primary px-5 py-2 disabled:opacity-50">Get adaptive recommendation</button>
+          {recommendation && (
+            <div className="flex flex-col gap-2">
+              <p className="font-semibold">{recommendation.kind === 'assessment' ? 'Keep practising' : recommendation.assignment?.intervention.title}</p>
+              <p>{recommendation.reason}</p>
+              {recommendation.assignment && (
+                <>
+                  <p>{String(recommendation.assignment.intervention.content.description ?? recommendation.assignment.intervention.content.text ?? '')}</p>
+                  <button type="button" onClick={() => void completeIntervention()} disabled={busy || !!recommendation.assignment.completed_at}
+                    className="self-start rounded-full border-2 border-primary px-5 py-2 disabled:opacity-50">
+                    {recommendation.assignment.completed_at ? 'Intervention completed' : 'Complete this learning activity'}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
 }
 
 export function PracticeView({
@@ -20,10 +148,17 @@ export function PracticeView({
   onUpdateAccessibility,
   onAnswerQuestion,
   onEnterSubject,
+  apiLearnerId,
+  learnerStatus,
+  learnerError,
 }: PracticeViewProps) {
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>(initialSubjectFilter);
   const [revealedHints, setRevealedHints] = useState<Record<string, number>>({});
   const [lastOutcome, setLastOutcome] = useState<'none' | 'correct' | 'incorrect' | 'hint'>('none');
+
+  if (subjectFilter === 'physics') {
+    return <ElectricityJourney learnerId={apiLearnerId} learnerStatus={learnerStatus} learnerError={learnerError} />;
+  }
 
   const filteredQuestions =
     subjectFilter === 'all'
