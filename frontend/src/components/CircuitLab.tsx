@@ -24,8 +24,7 @@ export function CircuitLab() {
             <desc id="circuit-description">{closed ? 'A closed circuit' : 'An open circuit'} with a {voltage} volt battery and a {resistance} ohm resistor. The calculated current is {current.toFixed(2)} amperes.</desc>
             <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M70 55 H150 M210 55 H350 V185 H70 V55" />
-              <path d="M150 55 L190 30" stroke={closed ? '#007A70' : '#D63E2C'} />
-              {closed ? <path d="M190 55 H210" stroke="#007A70" /> : null}
+              {closed ? <path d="M150 55 H210" stroke="#007A70" /> : <path d="M150 55 L190 30" stroke="#D63E2C" />}
               <path d="M350 55 V90 M350 150 V185" />
               <path d="M330 90 H370 V150 H330 Z" stroke="#0270B8" />
               <path d="M70 55 V105 M50 105 H90 M58 122 H82 M70 122 V185" />
