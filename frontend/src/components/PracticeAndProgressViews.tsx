@@ -279,6 +279,12 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
               <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3">
                 <p className="font-bold">{result.is_correct ? 'Correct — well done!' : 'Not quite. Let’s work through it.'}</p>
                 <p>{result.explanation}</p>
+                {!result.is_correct && (
+                  <p className="mt-2 text-sm">
+                    <span className="font-semibold">Correct answer:</span>{' '}
+                    {question.options.find((option) => option.id === result.correct_option_id)?.text ?? 'Review the explanation above.'}
+                  </p>
+                )}
                 <p className="text-sm mt-1">Estimated mastery: {Math.round(result.p_mastery * 100)}%</p>
               </div>
             )}
