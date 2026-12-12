@@ -55,6 +55,21 @@ def test_profile_update_persists(client: TestClient) -> None:
     assert reloaded["profile"]["response_mode"] == "voice"
 
 
+def test_profile_update_persists_display_name(client: TestClient) -> None:
+    learner_id = client.post(
+        "/api/learners", json={"display_name": "First name"}
+    ).json()["id"]
+
+    update = client.patch(
+        f"/api/learners/{learner_id}/profile",
+        json={"display_name": "Updated learner"},
+    )
+
+    assert update.status_code == 200
+    assert update.json()["display_name"] == "Updated learner"
+    assert client.get(f"/api/learners/{learner_id}").json()["display_name"] == "Updated learner"
+
+
 def test_unknown_preference_value_is_rejected(client: TestClient) -> None:
     learner_id = client.post("/api/learners", json={}).json()["id"]
 
