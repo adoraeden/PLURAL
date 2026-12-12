@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LabCompletionControl } from './LabCompletionControl';
 
 interface LabProps {
   onSpeak: (text: string) => void;
@@ -287,17 +288,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
                 </label>
               </div>
 
-              <button
-                type="button"
-                onClick={onCompleteLab}
-                className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                  isCompleted
-                    ? 'bg-success-container text-on-success-container border-2 border-success'
-                    : 'bg-sky text-on-sky hover:opacity-90'
-                }`}
-              >
-                {isCompleted ? 'Physics Sim Completed' : 'Complete Circuit Lab'}
-              </button>
+              <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
             </div>
           </div>
         </div>
@@ -466,17 +457,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onCompleteLab}
-              className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                isCompleted
-                  ? 'bg-success-container text-on-success-container border-2 border-success'
-                  : 'bg-sky text-on-sky hover:opacity-90'
-              }`}
-            >
-              {isCompleted ? 'Physics Sim Completed' : 'Complete Physics Sim'}
-            </button>
+            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
           </div>
         </div>
       ) : (
@@ -611,17 +592,7 @@ export function PhysicsSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProp
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onCompleteLab}
-              className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                isCompleted
-                  ? 'bg-success-container text-on-success-container border-2 border-success'
-                  : 'bg-sky text-on-sky hover:opacity-90'
-              }`}
-            >
-              {isCompleted ? 'Physics Sim Completed' : 'Complete Physics Sim'}
-            </button>
+            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
           </div>
         </div>
       )}
@@ -884,17 +855,7 @@ export function MathSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) 
               </label>
             </div>
 
-            <button
-              type="button"
-              onClick={onCompleteLab}
-              className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                isCompleted
-                  ? 'bg-success-container text-on-success-container border-2 border-success'
-                  : 'bg-violet text-on-violet hover:opacity-90'
-              }`}
-            >
-              {isCompleted ? 'Math Builder Completed' : 'Complete Math Builder'}
-            </button>
+            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
           </div>
         </div>
       ) : (
@@ -958,17 +919,7 @@ export function MathSpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabProps) 
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onCompleteLab}
-              className={`min-h-[44px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-                isCompleted
-                  ? 'bg-success-container text-on-success-container border-2 border-success'
-                  : 'bg-violet text-on-violet hover:opacity-90'
-              }`}
-            >
-              {isCompleted ? 'Math Builder Completed' : 'Complete Math Builder'}
-            </button>
+            <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
           </div>
         </div>
       )}
@@ -1200,17 +1151,7 @@ export function ChemistrySpaceLab({ onSpeak, onCompleteLab, isCompleted }: LabPr
           >
             Rinse Beaker
           </button>
-          <button
-            type="button"
-            onClick={onCompleteLab}
-            className={`flex-1 min-h-[42px] px-4 rounded-full font-label text-label-lg cursor-pointer ${
-              isCompleted
-                ? 'bg-success-container text-on-success-container border-2 border-success'
-                : 'bg-pink text-on-pink hover:opacity-90'
-            }`}
-          >
-            {isCompleted ? 'Chemistry Mixer Completed' : 'Complete Mixer Lab'}
-          </button>
+          <LabCompletionControl isCompleted={isCompleted} onToggle={onCompleteLab} activityName="this activity" />
         </div>
       </div>
     </div>
