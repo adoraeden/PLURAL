@@ -585,7 +585,8 @@ export function ProgressView({
       </header>
 
       <section className="rounded-xl border-2 border-primary p-gutter-lg flex flex-col gap-3">
-        <h2 className="font-headline text-title-lg">Saved learning evidence · Electricity</h2>
+        <h2 className="font-headline text-title-lg">Server-backed learning evidence · Electricity</h2>
+        <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">This section shows answers, mastery estimates, and adaptive activities recorded by the learning server. The subject completion and bookmark summaries below are saved locally in this browser.</p>
         {learnerStatus === 'loading' && <p role="status">Connecting to your learner record…</p>}
         {serverProgressError && <p role="alert">{serverProgressError}</p>}
         {serverProgress && (
