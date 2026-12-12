@@ -1,16 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fira+Code:wght@400;500;600&family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900;1000&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --color-paper: var(--app-bg);
   --color-surface: var(--app-surface);
   --color-ink: var(--app-ink);
   --color-ink-soft: var(--app-muted);
   --color-line: var(--app-line);
-  --color-brand: #6748d7;
-  --color-brand-dark: #5033b6;
-  --color-brand-soft: #eee9ff;
+  --color-brand: #007A70;
+  --color-brand-dark: #005B53;
+  --color-brand-soft: #DDF7F4;
   --color-warm: #a85b16;
   --color-success: #18794e;
   --color-danger: #a11b12;
@@ -19,42 +19,42 @@
 
 :root {
   color-scheme: light;
-  --app-bg: #fffaf2;
+  --app-bg: #FAF8F4;
   --app-surface: #ffffff;
-  --app-ink: #292343;
-  --app-muted: #716b83;
-  --app-line: #eee7f5;
+  --app-ink: #181C1B;
+  --app-muted: #424947;
+  --app-line: #C5CCC9;
   --app-shadow: 0 18px 55px rgba(75, 53, 126, .09);
-  --app-purple: #6748d7;
-  --app-purple-soft: #f0ebff;
-  --app-teal: #21a99a;
-  --app-yellow: #ffd66b;
-  --app-coral: #ff8c78;
-  --app-blue: #75b9f2;
-  --app-pink: #f6c5dc;
+  --app-purple: #007A70;
+  --app-purple-soft: #DDF7F4;
+  --app-teal: #007A70;
+  --app-yellow: #F5B800;
+  --app-coral: #D63E2C;
+  --app-blue: #0270B8;
+  --app-pink: #C4256A;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-bg: #171526;
-  --app-surface: #242137;
-  --app-ink: #f6f1ff;
-  --app-muted: #c0b9d2;
-  --app-line: #3a3451;
+  --app-bg: #121615;
+  --app-surface: #1A1F1E;
+  --app-ink: #E4EAE8;
+  --app-muted: #B8C2BF;
+  --app-line: #3A4340;
   --app-shadow: 0 18px 55px rgba(0, 0, 0, .22);
-  --app-purple: #a895ff;
-  --app-purple-soft: #332b51;
-  --app-teal: #58d1c1;
-  --app-yellow: #f5ce70;
-  --app-coral: #ff9e8f;
-  --app-blue: #8ac8fa;
-  --app-pink: #f4b6d4;
+  --app-purple: #16B8A8;
+  --app-purple-soft: #00332E;
+  --app-teal: #16B8A8;
+  --app-yellow: #F5B800;
+  --app-coral: #FF8A7A;
+  --app-blue: #64B8EF;
+  --app-pink: #F18AB7;
 }
 
 @layer base {
   html { font-size: calc(112.5% * var(--text-scale, 1)); scroll-behavior: smooth; background: var(--app-bg); }
   body { margin: 0; background: var(--app-bg); color: var(--app-ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: "Fredoka", "Nunito Sans", sans-serif; line-height: 1.2; text-wrap: balance; }
   p { text-wrap: pretty; }
   a { text-underline-offset: .2em; }
   :focus-visible { outline: 3px solid var(--app-teal); outline-offset: 3px; border-radius: 6px; }
