@@ -13,6 +13,7 @@ import { DEMO_LEARNER_PRESETS } from './data/demoProfiles';
 import { stopSpeaking } from './utils/speech';
 import { ApiError, ApiLearner, pluralApi } from './lib/api';
 import { Sidebar } from './components/Sidebar';
+import { LearnerOnboarding } from './components/LearnerOnboarding';
 import { ExploreView } from './components/ExploreView';
 import { SubjectSpaceView } from './components/SubjectSpaceView';
 import { HomeView, MyLearningView } from './components/HomeAndLearningViews';
@@ -27,6 +28,7 @@ import {
 } from './components/SupportAndModals';
 
 const LEARNER_ID_KEY = 'plural_api_learner_id_v1';
+const ONBOARDING_KEY = 'plural_onboarding_complete_v1';
 
 const STORAGE_KEYS = {
   profile: 'plural_learner_profile_v1',
@@ -139,6 +141,8 @@ export default function App() {
     return () => { cancelled = true; };
   }, []);
 
+  const [onboardingComplete, setOnboardingComplete] = useState(() => window.localStorage.getItem(ONBOARDING_KEY) === 'true');
+
   const [showPreferences, setShowPreferences] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
 
@@ -188,6 +192,20 @@ export default function App() {
     root.classList.toggle('reduce-motion', accessibility.reduceMotion);
     root.classList.toggle('keyboard-first', accessibility.keyboardFirstMode);
   }, [accessibility]);
+
+  const handleCompleteOnboarding = (
+    nextProfile: LearnerProfile,
+    accessibilityPatch: Partial<AccessibilitySettings>
+  ) => {
+    setProfile(nextProfile);
+    setAccessibility((prev) => ({ ...prev, ...accessibilityPatch }));
+    try {
+      window.localStorage.setItem(ONBOARDING_KEY, 'true');
+    } catch {
+      // The learner can still continue if browser storage is unavailable.
+    }
+    setOnboardingComplete(true);
+  };
 
   const handleUpdateAccessibility = (patch: Partial<AccessibilitySettings>) => {
     setAccessibility((prev) => ({ ...prev, ...patch }));
@@ -454,6 +472,14 @@ export default function App() {
           />
         )}
       </main>
+
+      {!onboardingComplete && (
+        <LearnerOnboarding
+          profile={profile}
+          accessibility={accessibility}
+          onComplete={handleCompleteOnboarding}
+        />
+      )}
 
       {showPreferences && (
         <PreferencesModal
