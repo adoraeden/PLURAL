@@ -22,9 +22,9 @@ const SUPPORT_CHOICES = [
   },
   {
     id: 'steps',
-    label: 'Short, focused steps',
-    description: 'Prefer a calmer pace and fewer moving effects.',
-    patch: { reduceMotion: true, focusSegmentsMode: true },
+    label: 'Calmer visual motion',
+    description: 'Reduce decorative movement and transitions.',
+    patch: { reduceMotion: true },
   },
   {
     id: 'keyboard',
