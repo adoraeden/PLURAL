@@ -185,7 +185,12 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
     const selected = selectedOptionId ?? followUpAnswer;
     if (!learnerId || !followUp || !selected) return;
     setBusy(true); setError(null);
-    try { setFollowUpFeedback(await pluralApi.submitAttempt(learnerId, followUp.question.id, selected)); }
+    try {
+      const spokenText = voiceDrafts[followUp.question.id]?.trim().toLocaleLowerCase();
+      const selectedText = followUp.question.options.find((option) => option.id === selected)?.text.trim().toLocaleLowerCase();
+      const confirmedVoice = !!spokenText && !!selectedText && spokenText === selectedText;
+      setFollowUpFeedback(await pluralApi.submitAttempt(learnerId, followUp.question.id, selected, confirmedVoice ? 'voice' : 'select'));
+    }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not submit follow-up answer.'); }
     finally { setBusy(false); }
   };
@@ -381,6 +386,19 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
             <div className="mt-3 rounded-lg border border-primary p-4 flex flex-col gap-3">
               <h3 className="font-semibold">Check what changed</h3>
               <p>{followUp.question.prompt}</p>
+              {!followUpFeedback && (
+                <div className="flex flex-col gap-2">
+                  <button type="button" disabled={busy || listeningQuestion === followUp.question.id}
+                    onClick={() => captureVoiceAnswer(followUp.question.id)}
+                    className="self-start rounded-full border border-primary px-4 py-2 text-sm disabled:opacity-50">
+                    {listeningQuestion === followUp.question.id ? 'Listening…' : 'Answer by voice'}
+                  </button>
+                  {voiceDrafts[followUp.question.id] && (
+                    <p className="text-sm"><span className="font-semibold">Heard:</span> “{voiceDrafts[followUp.question.id]}”. Choose the matching option to confirm.</p>
+                  )}
+                  {voiceNotice && <p role="status" className="text-sm">{voiceNotice}</p>}
+                </div>
+              )}
               {followUp.question.options.map((option) => (
                 <button key={option.id} type="button" disabled={!!followUpFeedback || busy}
                   aria-pressed={followUpAnswer === option.id}
