@@ -423,3 +423,6 @@
 .subject-section,.featured-learning{padding-top:2.5rem}.section-heading,.featured-heading{align-items:flex-start;flex-direction:column;gap:.7rem}.subject-grid,.concept-grid,.landing-subject-grid,.landing-pillar-grid{grid-template-columns:1fr}.subject-card{min-height:0}.continue-card{align-items:flex-start;flex-direction:column;padding:1rem}.continue-button{width:100%;justify-content:center}.learner-preference-strip{padding:1rem}.landing-hero{padding:1.25rem}.landing-hero h1{font-size:clamp(2.2rem,11vw,3.4rem)}.landing-actions{align-items:stretch;flex-direction:column}.landing-actions a{justify-content:center}.site-footer-inner{width:calc(100% - 1.5rem)}
 }
 @media(prefers-reduced-motion:reduce){.landing-subject,.landing-pillar{transition:none}.landing-subject:hover,.landing-pillar:hover{transform:none}}
+
+.welcome-banner-compact{min-height:0;display:block;padding:clamp(1.4rem,3vw,2.2rem);border-radius:26px}.welcome-banner-compact .welcome-copy{max-width:820px}.welcome-banner-compact .welcome-copy h1{font-size:clamp(1.9rem,3.5vw,3rem);line-height:1.12}.welcome-banner-compact .welcome-copy p{margin-top:.65rem;font-size:1rem}.welcome-banner-compact .welcome-button{margin-top:1rem}
+@media(max-width:600px){.welcome-banner-compact{padding:1.2rem;border-radius:20px}.welcome-banner-compact .welcome-copy h1{font-size:clamp(1.8rem,8vw,2.5rem)}}
