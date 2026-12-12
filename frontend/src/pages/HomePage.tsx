@@ -78,129 +78,66 @@ export function HomePage() {
       .finally(() => {
         if (active) setLoading(false)
       })
-    return () => { active = false }
-  }, [])
+    return (
+    <div className="plural-dashboard">
+      <header className="dashboard-topline">
+        <div>
+          <p className="dashboard-breadcrumb">LEARNER SPACE <span>/</span> DISCOVER</p>
+          <h1 id="home-heading">{learner?.display_name ? `Welcome back, ${learner.display_name}` : 'A space to learn your way'}</h1>
+          <p className="dashboard-intro">Explore ideas, choose how you learn, and take the next step at your own pace.</p>
+        </div>
+        <Link to="/accessibility" className="dashboard-profile-link" aria-label="Open accessibility and learning preferences">◉ <span>Your preferences</span></Link>
+      </header>
 
-  useEffect(() => load(), [load])
-
-  const lessonByConcept = new Map(lessons.map((lesson) => [lesson.concept_id, lesson]))
-  const firstLesson = lessons[0]
-
-  return (
-    <div className="learning-home">
-      <Pip mood="welcome" className="home-pip" message="Your learning space is ready. Choose a topic and explore it in the way that works for you." />
-
-      <section className="welcome-banner welcome-banner-compact" aria-labelledby="home-heading">
-        <div className="welcome-copy">
-          <span className="eyebrow-pill"><span aria-hidden="true">✦</span> YOUR LEARNING SPACE</span>
-          <h1 id="home-heading">
-            {learner?.display_name ? <>Welcome back, {learner.display_name}.</> : <>What would you like to learn today?</>}
-          </h1>
-          <p>Pick up where you left off, explore a subject or practise an idea.</p>
-          <a href="#subjects" className="welcome-button">Browse subjects <span aria-hidden="true">↓</span></a>
+      <section className="dashboard-welcome" aria-label="PLURAL learning approach">
+        <div className="dashboard-welcome-copy">
+          <span className="dashboard-kicker">EVERY MIND DESERVES A WAY TO LEARN</span>
+          <h2>Understand it.<br /><em>In your own way.</em></h2>
+          <p>Learning can look different from one person to another. PLURAL gives you choices in how you explore, practise and express what you know.</p>
+          <a href="#dashboard-subjects" className="dashboard-primary-action">Explore learning <span aria-hidden="true">→</span></a>
+        </div>
+        <div className="dashboard-welcome-art" aria-hidden="true">
+          <div className="dashboard-orbit orbit-a" /><div className="dashboard-orbit orbit-b" />
+          <span className="dashboard-art-spark spark-a">✳</span><span className="dashboard-art-spark spark-b">✦</span>
+          <div className="dashboard-art-core"><span>✺</span><small>YOUR<br />POTENTIAL</small></div>
+          <div className="dashboard-art-note">CURIOUS<br />MINDS WELCOME</div>
         </div>
       </section>
 
-      <section className="learner-preference-strip" aria-label="Your current learning preferences">
-        <div><p className="section-kicker">YOUR LEARNING SETUP</p><h2>Set up to learn your way</h2><p>These preferences shape how PLURAL presents lessons and offers support. You can change them whenever you need.</p></div>
-        <div className="preference-chips">
-          <span>📖 {learner?.profile.preferred_explanation === 'steps' ? 'Step-by-step' : learner?.profile.preferred_explanation === 'simplified' ? 'Simplified' : 'Structured'} explanations</span>
-          <span>🔠 {learner?.profile.text_scale ?? 100}% text size</span>
-          {learner?.profile.read_aloud ? <span>🔊 Read-aloud available</span> : null}
-          {learner?.profile.response_mode === 'voice' ? <span>🎙 Voice answers offered</span> : <span>⌨️ On-screen answers</span>}
-          {learner?.profile.high_contrast ? <span>◐ High contrast</span> : null}
-        </div>
-        <Link to="/accessibility">Adjust preferences →</Link>
+      <section className="dashboard-pillars" aria-label="How PLURAL supports learning">
+        <article><span className="pillar-symbol understand-symbol">◉</span><div><h3>Understand</h3><p>Clear explanations in different formats.</p></div></article>
+        <article><span className="pillar-symbol adapt-symbol">↗</span><div><h3>Adapt</h3><p>Support that responds to your progress.</p></div></article>
+        <article><span className="pillar-symbol express-symbol">✎</span><div><h3>Express</h3><p>Different ways to show what you know.</p></div></article>
       </section>
 
-      <section id="subjects" className="subject-section" aria-labelledby="subjects-heading">
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">PICK YOUR ADVENTURE</p>
-            <h2 id="subjects-heading">What would you like to explore?</h2>
-            <p className="section-description">Choose a subject. There is more than one way to understand every idea.</p>
-          </div>
-          <span className="subject-count">5 subject worlds</span>
+      <section id="dashboard-subjects" className="dashboard-subject-section" aria-labelledby="subjects-heading">
+        <div className="dashboard-section-heading">
+          <div><span className="dashboard-kicker">FIND YOUR NEXT CURIOSITY</span><h2 id="subjects-heading">Explore subjects</h2><p>Start with an idea that interests you. You can move at your own pace.</p></div>
+          <Link to="/home#physics-learning">View learning topics <span aria-hidden="true">→</span></Link>
         </div>
-
-        <div className="subject-grid">
+        <div className="dashboard-subject-grid">
           {subjects.map((subject) => (
-            <article key={subject.name} className={`subject-card ${subject.color}`}>
-              <div className="subject-card-top">
-                <span className="subject-illustration" aria-hidden="true">{subject.icon}</span>
-                <span className={`subject-status ${'active' in subject && subject.active ? 'status-ready' : ''}`}>{subject.status}</span>
-              </div>
-              <h3>{subject.name}</h3>
-              <p>{subject.description}</p>
-              <span className="subject-topics">{subject.topics}</span>
-              {'href' in subject ? (
-                <Link to={subject.href} className="subject-action">Explore biology <span aria-hidden="true">↗</span></Link>
-              ) : 'active' in subject && subject.active && firstLesson ? (
-                <Link to={`/lessons/${firstLesson.concept_id}`} className="subject-action">Explore physics <span aria-hidden="true">↗</span></Link>
-              ) : (
-                <span className="subject-action subject-coming">More adventures coming <span aria-hidden="true">✦</span></span>
-              )}
+            <article key={subject.name} className={`dashboard-subject-card ${subject.color}`}>
+              <div className="dashboard-subject-top"><span className="dashboard-subject-icon" aria-hidden="true">{subject.icon}</span><span className="dashboard-subject-status">{'active' in subject && subject.active ? 'AVAILABLE' : 'COMING LATER'}</span></div>
+              <h3>{subject.name}</h3><p>{subject.description}</p>
+              <span className="dashboard-subject-topics">{subject.topics}</span>
+              {'href' in subject ? <Link to={subject.href} className="dashboard-subject-link">Explore preview <span aria-hidden="true">↗</span></Link> : 'active' in subject && subject.active && firstLesson ? <Link to={`/lessons/${firstLesson.concept_id}`} className="dashboard-subject-link">Start exploring <span aria-hidden="true">↗</span></Link> : <span className="dashboard-subject-link dashboard-disabled">In the PLURAL roadmap</span>}
             </article>
           ))}
         </div>
       </section>
 
-      <section id="physics-learning" className="featured-learning" aria-labelledby="featured-heading">
-        <div className="featured-heading">
-          <div>
-            <p className="section-kicker">READY WHEN YOU ARE</p>
-            <h2 id="featured-heading">Your physics adventure</h2>
-            <p>Start with electricity and discover how the world lights up.</p>
-          </div>
-          <span className="featured-doodle" aria-hidden="true">⚡</span>
-        </div>
-
-        {loading ? <p role="status" className="mt-5">Getting your learning activities ready…</p> : null}
-        {error ? (
-          <div role="alert" className="mt-5 rounded-2xl border border-danger bg-danger-soft p-5 text-danger">
-            <p>{error}</p>
-            <button type="button" onClick={load} className="mt-2 font-bold underline">Try again</button>
-          </div>
-        ) : null}
-
-        {!loading && !error ? (
-          <>
-            {firstLesson ? (
-              <div className="continue-card">
-                <div className="continue-icon" aria-hidden="true">💡</div>
-                <div className="continue-copy">
-                  <span className="mini-label">START HERE</span>
-                  <h3>{firstLesson.title}</h3>
-                  <p>A friendly first step into electricity. Learn at your own pace and choose how explanations work for you.</p>
-                </div>
-                <Link to={`/lessons/${firstLesson.concept_id}`} className="continue-button">Open learning space <span aria-hidden="true">→</span></Link>
-              </div>
-            ) : null}
-
-            <div className="concept-grid">
-              {concepts.map((concept, index) => {
-                const lesson = lessonByConcept.get(concept.id)
-                return (
-                  <article className="concept-card" key={concept.id}>
-                    <span className="concept-number">{String(index + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3>{concept.title}</h3>
-                      <p>{concept.summary}</p>
-                      {lesson ? <Link to={`/lessons/${concept.id}`}>Explore this idea <span aria-hidden="true">↗</span></Link> : <span className="text-sm text-ink-soft">Activity coming soon</span>}
-                    </div>
-                  </article>
-                )
-              })}
-            </div>
-          </>
-        ) : null}
+      <section className="dashboard-learning-section" id="physics-learning" aria-labelledby="featured-heading">
+        <div className="dashboard-section-heading"><div><span className="dashboard-kicker">YOUR LEARNING PATH</span><h2 id="featured-heading">Electricity, step by step</h2><p>Build an understanding of the ideas behind simple electric circuits.</p></div><span className="dashboard-subject-tag">⚡ PHYSICS</span></div>
+        {loading ? <p role="status">Preparing your learning activities…</p> : null}
+        {error ? <div role="alert" className="dashboard-error"><p>{error}</p><button type="button" onClick={load}>Try again</button></div> : null}
+        {!loading && !error ? <>
+          {firstLesson ? <article className="dashboard-featured-lesson"><div className="featured-lesson-icon" aria-hidden="true">💡</div><div className="featured-lesson-copy"><span className="dashboard-kicker">A GOOD PLACE TO BEGIN</span><h3>{firstLesson.title}</h3><p>Explore the core idea with accessible explanations and activities. You can change your learning preferences at any time.</p></div><Link to={`/lessons/${firstLesson.concept_id}`} className="dashboard-primary-action">Open lesson <span aria-hidden="true">→</span></Link></article> : <p>No lessons are available yet.</p>}
+          <div className="dashboard-concepts">{concepts.map((concept,index)=>{const lesson=lessonByConcept.get(concept.id);return <article key={concept.id}><span>{String(index+1).padStart(2,'0')}</span><div><h3>{concept.title}</h3><p>{concept.summary}</p>{lesson?<Link to={`/lessons/${concept.id}`}>Explore this idea ↗</Link>:<small>Activity coming soon</small>}</div></article>})}</div>
+        </> : null}
       </section>
 
-      <section className="learning-reminder" aria-label="A note about learning">
-        <span aria-hidden="true">🌈</span>
-        <p><strong>Your pace. Your way.</strong> You can change how PLURAL looks, sounds and responds whenever you need to.</p>
-        <Link to="/settings">Make it yours <span aria-hidden="true">→</span></Link>
-      </section>
+      <section className="dashboard-preferences"><div><span className="dashboard-kicker">YOUR LEARNING SETUP</span><h2>Make this space work for you</h2><p>Preferences are choices, not labels. Change them whenever you want.</p><div className="dashboard-preference-chips"><span>📖 {learner?.profile.preferred_explanation === 'steps' ? 'Step-by-step' : learner?.profile.preferred_explanation === 'simplified' ? 'Simplified' : 'Structured'} explanations</span><span>🔠 {learner?.profile.text_scale ?? 100}% text size</span>{learner?.profile.read_aloud ? <span>🔊 Read-aloud available</span> : null}<span>{learner?.profile.response_mode === 'voice' ? '🎙 Voice answers offered' : '⌨ On-screen answers'}</span>{learner?.profile.high_contrast ? <span>◐ High contrast</span> : null}</div></div><Link to="/accessibility">Adjust preferences →</Link></section>
     </div>
   )
 }
