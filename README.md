@@ -102,10 +102,58 @@ All six are also embedded in [`docs/screenshots/README.md`](docs/screenshots/REA
   they happen. Nothing is fabricated.
 - Accessibility claims are limited to what has been tested. No WCAG conformance is claimed.
 
-## Build phases
+## The build roadmap
 
-1. Foundation: shell, design tokens, API health check.
-2. Knowledge tracing: tested BKT engine and evaluation harness.
-3. Electricity journey: lesson, assessment, recommendation, intervention, progress.
-4. Adaption evidence: reviewed dataset and documented experiment.
-5. Deployment and submission assets.
+PLURAL is being developed as a complete learning experience, not a collection of disconnected
+accessibility demos. The roadmap follows one learner journey: establish identity, understand a
+concept, demonstrate understanding, receive an evidence-based next step, and review progress.
+
+| Phase | Focus | Status |
+| --- | --- | --- |
+| **0** | Project foundation and architecture handover | ✅ Closed |
+| **1** | Learner foundation, onboarding and persistent pseudonymous identity | ✅ Implemented |
+| **2** | **UNDERSTAND** — multimodal lessons and interactive learning spaces | ✅ Implemented |
+| **3** | Assessment and learning records | ✅ Implemented |
+| **4** | **ADAPT** — mastery estimation, prerequisites and transparent interventions | ✅ Implemented |
+| **5** | **EXPRESS** — accessible ways to demonstrate understanding | ✅ Implemented |
+| **6** | Adaptive-learning experimentation and evaluation | ✅ Prepared; evidence review remains |
+| **7** | Unified learner experience and Pip companion | ✅ Implemented |
+| **8** | Testing, accessibility and reliability | 🟡 In progress |
+| **9** | Deployment and production verification | ⏳ Upcoming |
+| **10** | Documentation and competition submission | ⏳ Upcoming |
+
+### The learning loop
+
+```text
+UNDERSTAND
+  Learn a concept through structured, simplified or step-by-step explanations
+       ↓
+EXPRESS
+  Answer using keyboard selection or confirmed speech input
+       ↓
+ADAPT
+  Estimate concept mastery and inspect prerequisite knowledge
+       ↓
+INTERVENE
+  Receive a transparent, reasoned next activity and a follow-up
+       ↓
+REVIEW
+  See recorded learning evidence and decide what to learn next
+       ↺
+```
+
+### What the phases are building toward
+
+- **A real learner path:** the public-facing showcase introduces the experience before optional learner onboarding.
+- **Accessible teaching:** multiple explanation formats, meaningful descriptions, read-aloud controls and interactive subject spaces.
+- **Evidence-aware adaptation:** Bayesian Knowledge Tracing (BKT), prerequisite relationships and explicit intervention reasons. A single incorrect answer is not treated as a diagnosis.
+- **Learner agency:** speech is optional, user-initiated and confirmed before submission; lab completion is explicitly marked by the learner.
+- **Honest evaluation:** synthetic experiments are labelled synthetic, and prepared third-party experiments are not presented as completed model training.
+
+### Current engineering checkpoint
+
+Phase 8 is the active phase. Recent reliability work includes learner-profile boundary tests, assessment response-mode validation, clearer completed-lab visibility in My Learning, and improved expanded/collapsed state semantics for keyboard and assistive-technology users.
+
+The latest GitHub Actions checks for these changes passed: backend tests and frontend TypeScript/lint plus production build. Browser and assistive-technology verification still requires a real local or deployed browser session; automated CI success is not a substitute for that check.
+
+**Next:** finish the Phase 8 audit and evidence, then move to Phase 9 deployment and production verification. Phase 10 submission documentation comes last.
