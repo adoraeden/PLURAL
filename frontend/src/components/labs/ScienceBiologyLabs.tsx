@@ -213,6 +213,7 @@ export function ScienceInquiryLab({ onSpeak }: LabProps) {
               min={10}
               max={100}
               value={sunlight}
+              aria-valuetext={`${sunlight} percent`}
               onChange={(e) => setSunlight(Number(e.target.value))}
               className="plural-slider bg-coral-soft text-coral w-full"
             />
@@ -228,6 +229,7 @@ export function ScienceInquiryLab({ onSpeak }: LabProps) {
               min={0}
               max={100}
               value={rainfall}
+              aria-valuetext={`${rainfall} millimeters`}
               onChange={(e) => setRainfall(Number(e.target.value))}
               className="plural-slider bg-sky-soft text-sky w-full"
             />
@@ -243,6 +245,7 @@ export function ScienceInquiryLab({ onSpeak }: LabProps) {
               min={4}
               max={42}
               value={temperature}
+              aria-valuetext={`${temperature} degrees Celsius`}
               onChange={(e) => setTemperature(Number(e.target.value))}
               className="plural-slider bg-sunshine-soft text-warning w-full"
             />
@@ -489,6 +492,7 @@ export function BiologySpaceLab({ onSpeak }: LabProps) {
                   min={0}
                   max={100}
                   value={light}
+                  aria-valuetext={`${light} percent`}
                   onChange={(e) => setLight(Number(e.target.value))}
                   className="plural-slider bg-sunshine-soft text-warning w-full"
                 />
@@ -504,6 +508,7 @@ export function BiologySpaceLab({ onSpeak }: LabProps) {
                   min={0}
                   max={100}
                   value={water}
+                  aria-valuetext={`${water} percent`}
                   onChange={(e) => setWater(Number(e.target.value))}
                   className="plural-slider bg-sky-soft text-sky w-full"
                 />
@@ -519,6 +524,7 @@ export function BiologySpaceLab({ onSpeak }: LabProps) {
                   min={0}
                   max={100}
                   value={co2}
+                  aria-valuetext={`${co2} percent`}
                   onChange={(e) => setCo2(Number(e.target.value))}
                   className="plural-slider bg-lime-soft text-lime w-full"
                 />
