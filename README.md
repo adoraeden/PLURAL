@@ -43,6 +43,7 @@ docs/          Specification, architecture, accessibility, evaluation, Adaption 
 | `docs/spec.md` | Source-of-truth specification and hackathon constraints. |
 | `docs/architecture.md` | Services, data model, API surface, trust boundaries, rule thresholds. |
 | `docs/accessibility.md` | What is implemented, audit evidence, and what is not verified. |
+| `docs/phase-8-accessibility-reliability-audit.md` | Phase 8 code-level findings, CI evidence and required manual checks. |
 | `docs/evaluation.md` | Test coverage, browser journey checks, synthetic BKT results, limitations. |
 | `docs/adaption-experiment.md` | Dataset, estimate workflow, run record, and credit accounting. |
 | `docs/deployment.md` | Vercel, Render, and Supabase setup, verification checklist, fallback. |
