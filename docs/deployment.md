@@ -75,14 +75,14 @@ Import the repository and configure:
 Environment variable, set for Production (and Preview if desired):
 
 ```text
-VITE_API_BASE_URL=https://<service>.onrender.com
+VITE_API_BASE_URL=https://<service>.onrender.com/api
 ```
 
 `frontend/vercel.json` rewrites every non-asset path to `index.html`, so direct
 navigation to `/home`, `/assessment`, `/next-step`, and `/progress` works. Without
 that rewrite, a refresh on a client route would 404.
 
-Vite embeds `VITE_API_BASE_URL` at build time. Changing it requires a redeploy,
+The frontend API client appends endpoint paths such as `/learners` to `VITE_API_BASE_URL`, so the value must include the backend `/api` prefix. Vite embeds `VITE_API_BASE_URL` at build time. Changing it requires a redeploy,
 not just an environment-variable edit.
 
 ## 4. Close the CORS loop

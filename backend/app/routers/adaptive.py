@@ -250,7 +250,7 @@ def get_progress(
     events = db.scalars(
         select(MasteryEvent)
         .where(MasteryEvent.learner_id == learner_id)
-        .order_by(MasteryEvent.created_at.desc())
+        .order_by(MasteryEvent.created_at.desc(), MasteryEvent.id.desc())
         .limit(50)
     ).all()
     assignments = db.scalars(

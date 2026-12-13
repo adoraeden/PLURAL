@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Subjects — PLURAL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="52a52e92a41dcb77===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#007A70',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#16B8A8',
+        'on-primary-container': '#002B26',
+        'secondary': '#6D35D4',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1EBFF',
+        'on-secondary-container': '#2D0E66',
+        'tertiary': '#D63E2C',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFE8E5',
+        'on-tertiary-container': '#5E140B',
+        'coral': '#D63E2C',
+        'on-coral': '#FFFFFF',
+        'coral-soft': '#FFE8E5',
+        'on-coral-soft': '#5E140B',
+        'sunshine': '#F5B800',
+        'on-sunshine': '#261A00',
+        'sunshine-soft': '#FFF7D6',
+        'on-sunshine-soft': '#3D2C00',
+        'turquoise': '#007A70',
+        'on-turquoise': '#FFFFFF',
+        'turquoise-soft': '#DDF7F4',
+        'on-turquoise-soft': '#00332E',
+        'sky': '#0270B8',
+        'on-sky': '#FFFFFF',
+        'sky-soft': '#E3F3FF',
+        'on-sky-soft': '#002B4A',
+        'lime': '#3F7D00',
+        'on-lime': '#FFFFFF',
+        'lime-soft': '#EAF8D6',
+        'on-lime-soft': '#1A3600',
+        'violet': '#6D35D4',
+        'on-violet': '#FFFFFF',
+        'violet-soft': '#F1EBFF',
+        'on-violet-soft': '#2D0E66',
+        'pink': '#C4256A',
+        'on-pink': '#FFFFFF',
+        'pink-soft': '#FFE8F2',
+        'on-pink-soft': '#540829',
+        'success': '#23783E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCF5E3',
+        'on-success-container': '#0C381A',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#3D2200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-surface': '#FAF8F4',
+        'light-on-surface': '#181C1B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#ECE8DF',
+        'light-surface-container-high': '#E3DFD4',
+        'light-on-surface-variant': '#424947',
+        'light-outline': '#6C7572',
+        'light-outline-variant': '#C5CCC9',
+        'dark-surface': '#121615',
+        'dark-on-surface': '#E4EAE8',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#1A1F1E',
+        'dark-surface-container': '#222826',
+        'dark-surface-container-high': '#2C3331',
+        'dark-on-surface-variant': '#B8C2BF',
+        'dark-outline': '#85918E',
+        'dark-outline-variant': '#3A4340',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Fredoka:wght@500;600;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Redesigned Persistent Desktop Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b-2 lg:border-b-0 lg:border-r-2 border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-sm hover:border-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+          <div class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+            <span class="w-4 h-4 rounded-full bg-coral border-2 border-light-surface-container-lowest"></span>
+            <span class="w-4 h-4 rounded-sm rotate-12 bg-sunshine border-2 border-light-surface-container-lowest"></span>
+            <span class="w-4 h-4 rounded-md bg-primary border-2 border-light-surface-container-lowest"></span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight leading-none">PLURAL</span>
+            <span class="text-label-md text-light-on-surface-variant truncate mt-0.5">Learning has no single form</span>
+          </div>
+        </a>
+        <nav aria-label="Student navigation" class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto">
+          <span class="hidden lg:block text-label-md uppercase tracking-wider text-light-on-surface-variant px-2 pt-1">Learn</span>
+          <a href="#home" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest hover:border-light-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="w-8 h-8 rounded-lg bg-turquoise-soft text-on-turquoise-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span></span>
+            <span>Home</span>
+          </a>
+          <a href="#explore" aria-current="page" class="inline-flex items-center justify-between gap-2 min-h-[44px] px-2.5 py-1.5 rounded-xl bg-primary text-on-primary border-2 border-primary font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-lg bg-light-surface-container-lowest/20 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span></span>
+              <span>Explore</span>
+            </span>
+            <span class="hidden lg:block w-2 h-2 rounded-full bg-sunshine shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="#my-learning" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest hover:border-light-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="w-8 h-8 rounded-lg bg-lime-soft text-on-lime-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmarks</span></span>
+            <span>My Learning</span>
+          </a>
+          <a href="#practice" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest hover:border-light-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="w-8 h-8 rounded-lg bg-coral-soft text-on-coral-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span></span>
+            <span>Practice</span>
+          </a>
+          <a href="#progress" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest hover:border-light-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="w-8 h-8 rounded-lg bg-violet-soft text-on-violet-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span></span>
+            <span>Progress</span>
+          </a>
+          <span class="hidden lg:block text-label-md uppercase tracking-wider text-light-on-surface-variant px-2 pt-3">Support</span>
+          <a href="#accessibility" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest hover:border-light-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="w-8 h-8 rounded-lg bg-turquoise-soft text-on-turquoise-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">accessibility_new</span></span>
+            <span>Accessibility</span>
+          </a>
+          <a href="#help" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest hover:border-light-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+            <span class="w-8 h-8 rounded-lg bg-sunshine-soft text-on-sunshine-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_emotions</span></span>
+            <span>Help &amp; Pip</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-sm border-t-2 border-light-outline-variant">
+        <div class="grid grid-cols-2 gap-1.5">
+          <a href="#preferences" class="inline-flex items-center justify-center min-h-8 px-2 rounded-lg bg-light-surface-container text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors">Preferences</a>
+          <a href="#about" class="inline-flex items-center justify-center min-h-8 px-2 rounded-lg bg-light-surface-container text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors">About</a>
+        </div>
+        <div class="flex items-center gap-gutter-sm p-gutter-sm rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCr4F7g9RkRF3jPdSYo4LFMdx0IQs_can4dJOGLAkoNgvaXbnQHFxSTVG5mSXzXcBjJr9mr98A-V9X00jMJNFYwO3lyPTEbRDcikoPmohpd4xlI8DP_qmX2AJ9ovmfda0khMelc0u2cimgSmWoyi4Ra_yrgRs-pcmcXtMrpj286_qzKvTi7q88ebJwSt4kI3A0ganZ-2qaO4vUSmXAgj5n6-MLg4OVbVT6a35sTLpSHJYmweOUI9Q9KhM9xBUw" alt="Maya Lin" class="w-10 h-10 rounded-full object-cover border-2 border-primary shrink-0" data-stitch-original-src="a23da79cb9d84bb7===../../images/student_avatar_maya.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="text-label-lg text-light-on-surface truncate">Maya Lin</p>
+            <p class="text-body-sm text-primary truncate">Visual + Guided</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Active learner profile"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-md border-b-2 border-light-outline-variant">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Explore Worlds of Learning</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Each subject opens its own interactive space with experiments, visual guides, and audio support.</p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Filter by support format">
+          <button type="button" aria-pressed="true" class="min-h-[36px] px-gutter-md rounded-full bg-turquoise-soft text-on-turquoise-soft border-2 border-primary text-label-md">All Worlds</button>
+          <button type="button" aria-pressed="false" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant text-label-md">Interactive Labs</button>
+          <button type="button" aria-pressed="false" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant text-label-md">Audio-First</button>
+        </div>
+      </header>
+
+      <!-- 5 Distinct Subject Worlds -->
+      <section aria-label="Subject worlds" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Science Hub -->
+        <article class="md:col-span-2 rounded-xl bg-coral-soft border-2 border-coral overflow-hidden flex flex-col md:flex-row items-stretch justify-between">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQAjvY9PHMpp_eEDECCZOE8ppfg7VZNWoMuj3EFiORhGDooc0CejB_qFg7qYe5r-g_mF4nzmwYoGqzJuNmX67fM0zOjjJMxr8IY17VTH8j5jyfVnMSu9MZw49cM7zIv2zFBc5LEzrt50HsyQByaNhJp-5DOpzQGZGJCRfraMmlTp6F49YgvpRO0equp_Bg2anEfyrd1YVZQVA5C8voxZjc4mIP63NqreD73Nd2V82wBz5YvbeuxEvQRUadjzic" alt="Telescope, magnifying glass, and globe illustration" class="w-full md:w-72 h-48 md:h-auto object-cover border-b-2 md:border-b-0 md:border-r-2 border-coral shrink-0" data-stitch-original-src="14833c478f18945e===../../images/subject_science_world.jpg">
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-coral text-on-coral text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">public</span>
+                  <span>Science Discovery</span>
+                </span>
+                <span class="text-label-md text-on-coral-soft">Cross-Subject Labs</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-coral-soft">Integrated Science &amp; Inquiry</h2>
+              <p class="text-body-md text-on-coral-soft">Start with everyday phenomena—weather, ecosystems, and energy—before diving into Biology, Physics, or Chemistry.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="text-label-md text-on-coral-soft">Visual • Audio • Guided</span>
+              <a href="#science-space" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-gutter-lg rounded-full bg-coral text-on-coral font-label text-label-lg hover:opacity-90">
+                <span>Enter Science</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Biology -->
+        <article class="rounded-xl bg-lime-soft border-2 border-lime overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAJGTVDyRQ7-izFFzKNR5n7le90q3v24_XOzNkzIrLXdKj4OLnHU5Wnkkb8HPIgPpwPssq-OPSc45djIulESV5Ud_PCLxS1uKq8CO7VGbuEW8Gh3b3OI7mq-1uObBbRoUg7EBzrG7x3-R_A4j1GV-4v9Fc49eBiRdzYNa7HKphlBvMeHlSHuidKNJ2lTw6KlfUEDuUbGbfloC8jmo_uHBOJNXs_f-UjvYITqFxN7d7Kgbkrgg0JwiK5giaDZKCZQ" alt="Microscope, botanical leaves, and butterfly illustration" class="w-full h-48 object-cover border-b-2 border-lime" data-stitch-original-src="cb2d4216b4a84626===../../images/subject_biology_world.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-lime text-on-lime text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">biotech</span>
+                  <span>Biology Space</span>
+                </span>
+                <span class="text-label-md text-on-lime-soft">8 Topics • 4 Labs</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-lime-soft">Living Systems &amp; Cellular Energy</h2>
+              <p class="text-body-md text-on-lime-soft">Grow virtual plants, inspect cell diagrams layer by layer, and hear narrated walk-throughs.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="text-label-md text-on-lime-soft">Visual • Audio • Guided</span>
+            <a href="#biology-space" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-gutter-lg rounded-full bg-lime text-on-lime font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+              <span>Enter Biology</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Physics -->
+        <article class="rounded-xl bg-sky-soft border-2 border-sky overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7lUBlNtu1DU4mHFwZReSwNrR-PJi-n9EUsEwQIZq0i-X8HzmKIh1xzCsazQ-Ij3zjw30v_ccTqM7EYU3IJcFVwNn-V59-Uz9lIwSwm31mO8v4Zh2WTZMCoILXEzk9W3o8o9p0WLlHEKGplBTsz-NInOcmtTM8ZHf1YRakZxlSwDGxfPXLQJ5hv5fQQ9bbVtUxiXbBemgI7ZX2sFBjEh84ONSB9Ph4rGnsBt0etoz2QyBQavKszAB3evO9_3vw" alt="Glass prism, pendulum, and planetary orbits illustration" class="w-full h-48 object-cover border-b-2 border-sky" data-stitch-original-src="4a711bb663e3b9e5===../../images/subject_physics_world.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-sky text-on-sky text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+                  <span>Physics Space</span>
+                </span>
+                <span class="text-label-md text-on-sky-soft">7 Topics • 5 Sims</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-sky-soft">Forces, Light &amp; Motion</h2>
+              <p class="text-body-md text-on-sky-soft">Adjust gravity, friction, and prism angles with keyboard-friendly sliders and tactile vectors.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="text-label-md text-on-sky-soft">Simulations • Step-by-Step</span>
+            <a href="#physics-space" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-gutter-lg rounded-full bg-sky text-on-sky font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+              <span>Enter Physics</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Mathematics -->
+        <article class="rounded-xl bg-violet-soft border-2 border-violet overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1ZBtNC0-lI1tOUD-5BPTio_yggCj_JGCdvoxtJYuUzkp7vESUkNdjyS1a_wXIR6rTY5xrdMZNDQFLV9aDzaKS56gt_xaTgk7wPxYxD29ND6eh0oi7Uu6HbAgsJuGkYBtPrgxEP7EI75RxICQcgzE02m-EH_ofCMJl8rikL_4sWWCY5A6oLjcK_UBLSlXT3IK6aVNFUXQMkwhAKQKPQ9zzBmYDn9_KotI-iNAa7P4vY9jBQnD5cMImA5HOJg" alt="Geometric polyhedra, golden spiral, and sine waves illustration" class="w-full h-48 object-cover border-b-2 border-violet" data-stitch-original-src="80cd4f4a2e2194de===../../images/subject_math_world.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-violet text-on-violet text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calculate</span>
+                  <span>Mathematics Space</span>
+                </span>
+                <span class="text-label-md text-on-violet-soft">10 Topics • 6 Builders</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-violet-soft">Patterns, Ratios &amp; Geometry</h2>
+              <p class="text-body-md text-on-violet-soft">Manipulate colour-coded blocks, explore worked examples one line at a time, and check shapes.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="text-label-md text-on-violet-soft">Colour-Coded • Worked Steps</span>
+            <a href="#math-space" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-gutter-lg rounded-full bg-violet text-on-violet font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+              <span>Enter Mathematics</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Chemistry -->
+        <article class="rounded-xl bg-pink-soft border-2 border-pink overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrABJVF0N84FC0XyLewk90-vUS71o8dV2W-HpQhwjEY7ZLr8f3PpIEK285tikndDo0UkI2g5OKN3GvcE8xtK10xRM8D7Sf74Eb77-WSmAnCf0g9YWfTxLQuJzFgh72KnwUS7x4KktKR4HF0sOcj6toNDxrC1QagKN1uCuwInLEpkrxw82BposeffxkgEvmqrag0UYHFr-xad106mP2u-igVU8C8_Sx_KSZBKZ3v8ZZYkS_NbcVUzFeHtYbf19dm9g5_s" alt="Bubbling flasks and molecular orbital rings illustration" class="w-full h-48 object-cover border-b-2 border-pink" data-stitch-original-src="d8df688795f7631e===../../images/subject_chemistry_world.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-pink text-on-pink text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+                  <span>Chemistry Space</span>
+                </span>
+                <span class="text-label-md text-on-pink-soft">6 Topics • 4 Mixers</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-pink-soft">Matter, Bonds &amp; Reactions</h2>
+              <p class="text-body-md text-on-pink-soft">Combine molecules safely in a visual beaker, compare pH colours with labels, and hear reactions.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="text-label-md text-on-pink-soft">Interactive Mixer • Transcripts</span>
+            <a href="#chemistry-space" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-gutter-lg rounded-full bg-pink text-on-pink font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine">
+              <span>Enter Chemistry</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

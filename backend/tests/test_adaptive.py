@@ -67,6 +67,34 @@ def test_recommendation_starts_with_assessment(client: TestClient) -> None:
     assert "assessment" in payload["reason"].lower()
 
 
+def test_single_incorrect_answer_does_not_trigger_repeated_error_rule(
+    client: TestClient,
+) -> None:
+    learner_id = _create_learner(client)
+    question = next(
+        item for item in _assessment_questions(client)
+        if item["concept_id"] == "current"
+    )
+    response = client.post(
+        "/api/attempts",
+        json={
+            "learner_id": learner_id,
+            "question_id": question["id"],
+            "selected_option_id": _wrong_option(question),
+        },
+    )
+    assert response.status_code == 201
+
+    recommendation = client.post(
+        f"/api/learners/{learner_id}/recommendation"
+    )
+    assert recommendation.status_code == 200
+    payload = recommendation.json()
+    assert payload["rule_id"] == "low_mastery"
+    assert payload["assignment"]["intervention"]["kind"] == "simplified"
+    assert "1 of your 1 answers" not in payload["reason"]
+
+
 def test_repeated_errors_lead_to_a_steps_intervention_and_follow_up(
     client: TestClient,
 ) -> None:
@@ -140,6 +168,7 @@ def test_repeated_errors_lead_to_a_steps_intervention_and_follow_up(
     assert progress["events"]
     assert progress["events"][0]["concept_id"] == "voltage"
     assert progress["events"][0]["is_correct"] is True
+    assert progress["events"][0]["id"].endswith("-m")
     assert progress["interventions"][0]["id"] == assignment_id
     assert progress["interventions"][0]["completed_at"] is not None
 

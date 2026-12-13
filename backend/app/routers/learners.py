@@ -69,6 +69,9 @@ def update_profile(
         db.add(profile)
 
     updates = payload.model_dump(exclude_unset=True, exclude_none=True)
+    display_name = updates.pop("display_name", None)
+    if display_name is not None:
+        learner.display_name = display_name.strip() or None
     for field, value in updates.items():
         setattr(profile, field, value)
 
