@@ -70,10 +70,27 @@ const DEFAULT_PROGRESS: LearnerProgress = {
   notes: [],
 };
 
-function loadFromStorage<T>(key: string, fallback: T): T {
+function readStoredValue(key: string): string | null {
   try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredValue(key: string, value: string): boolean {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadFromStorage<T>(key: string, fallback: T): T {
+  const raw = readStoredValue(key);
+  if (!raw) return fallback;
+  try {
     return { ...fallback, ...JSON.parse(raw) };
   } catch {
     return fallback;
@@ -86,7 +103,7 @@ let learnerConnection: Promise<ApiLearner> | null = null;
 function connectLearner(displayName: string): Promise<ApiLearner> {
   if (!learnerConnection) {
     learnerConnection = (async () => {
-      const savedId = window.localStorage.getItem(LEARNER_ID_KEY);
+      const savedId = readStoredValue(LEARNER_ID_KEY);
       let learner: ApiLearner;
 
       if (savedId) {
@@ -101,7 +118,7 @@ function connectLearner(displayName: string): Promise<ApiLearner> {
         learner = await pluralApi.createLearner(displayName);
       }
 
-      window.localStorage.setItem(LEARNER_ID_KEY, learner.id);
+      writeStoredValue(LEARNER_ID_KEY, learner.id);
       return learner;
     })().finally(() => {
       learnerConnection = null;
@@ -126,7 +143,7 @@ export default function App() {
 
 
 
-  const [onboardingComplete, setOnboardingComplete] = useState(() => window.localStorage.getItem(ONBOARDING_KEY) === 'true');
+  const [onboardingComplete, setOnboardingComplete] = useState(() => readStoredValue(ONBOARDING_KEY) === 'true');
 
   const [showPreferences, setShowPreferences] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
@@ -202,7 +219,7 @@ export default function App() {
   // Persist local state
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+      writeStoredValue(STORAGE_KEYS.profile, JSON.stringify(profile));
     } catch {
       // Ignore quota errors
     }
@@ -210,7 +227,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.accessibility, JSON.stringify(accessibility));
+      writeStoredValue(STORAGE_KEYS.accessibility, JSON.stringify(accessibility));
     } catch {
       // Ignore quota errors
     }
@@ -218,7 +235,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progress));
+      writeStoredValue(STORAGE_KEYS.progress, JSON.stringify(progress));
     } catch {
       // Ignore quota errors
     }
@@ -243,7 +260,7 @@ export default function App() {
     setProfile(nextProfile);
     setAccessibility((prev) => ({ ...prev, ...accessibilityPatch }));
     try {
-      window.localStorage.setItem(ONBOARDING_KEY, 'true');
+      writeStoredValue(ONBOARDING_KEY, 'true');
     } catch {
       // The learner can still continue if browser storage is unavailable.
     }
