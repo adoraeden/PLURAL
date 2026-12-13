@@ -33,6 +33,10 @@ because a screen exists: its intended behavior, tests, limitations and evidence 
   learner-controlled, browser-local checklist and is not represented as server-assessed mastery.
 - Improved expanded/collapsed state semantics for guided topics and Pip help disclosures.
 - Preserved explicit learner action for lab narration; opening a lab does not autoplay narration.
+- Removed automatic speech from practice questions, adaptive interventions and follow-up prompts; each now has an explicit read-aloud action.
+- Added cancellable voice-answer capture with a visible stop control and cleanup when the practice journey unmounts. Spoken text remains a draft until the learner selects a matching answer.
+- Added keyboard focus containment to onboarding and moves focus to the first preference option when entering step two.
+- Guarded browser storage reads and writes so unavailable local storage falls back safely instead of throwing during learner setup. Persistence is still unavailable when the browser blocks storage.
 
 ## Latest automated verification
 
@@ -69,6 +73,7 @@ verification.
 ## Phase 8 exit criteria
 
 - [ ] Finish the code-level reliability and accessibility audit.
+- [ ] Manually verify onboarding focus behavior, speech-recognition permissions/cancellation, interactive lab controls, reduced motion and responsive layouts in supported browsers and assistive technologies.
 - [ ] Ensure meaningful automated regression tests cover critical server behavior.
 - [ ] Run and pass the complete backend and frontend CI checks after the final Phase 8 changes.
 - [ ] Record browser verification gaps explicitly; do not claim checks that were not performed.
