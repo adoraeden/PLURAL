@@ -508,7 +508,6 @@ export function HelpPipView({
                   type="button"
                   onClick={() => setSelectedTipId(isOpen ? '' : tip.id)}
                   aria-expanded={isOpen}
-                  aria-controls={`pip-tip-${tip.id}`}
                   className="w-full flex items-center justify-between gap-2 text-left font-headline text-title-md cursor-pointer"
                 >
                   <span>{tip.question}</span>
@@ -517,10 +516,7 @@ export function HelpPipView({
                   </span>
                 </button>
                 {isOpen && (
-                  <p
-                    id={`pip-tip-${tip.id}`}
-                    className="mt-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                  >
+                  <p className="mt-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     {tip.answer}
                   </p>
                 )}
