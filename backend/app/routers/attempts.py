@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import Concept, Learner, Question
+from ..models import Concept, InterventionAssignment, Learner, Question
 from ..schemas import (
     AssessmentSubmit,
     AssessmentSubmitOut,
@@ -38,6 +38,27 @@ def _validate_option(question: Question, selected_option_id: str) -> None:
                 f"Question {question.id} has no option "
                 f"'{selected_option_id}'. Choose one of the listed options."
             ),
+        )
+
+
+def _validate_follow_up_eligibility(
+    db: Session, learner_id: str, question: Question
+) -> None:
+    """Follow-up questions need a completed intervention for their concept."""
+    if question.purpose != "follow_up":
+        return
+
+    completed_assignment = db.scalar(
+        select(InterventionAssignment).where(
+            InterventionAssignment.learner_id == learner_id,
+            InterventionAssignment.concept_id == question.concept_id,
+            InterventionAssignment.completed_at.is_not(None),
+        )
+    )
+    if completed_assignment is None:
+        raise HTTPException(
+            status_code=409,
+            detail="Complete the intervention before the follow-up question.",
         )
 
 
@@ -86,6 +107,7 @@ def create_attempt(
         raise HTTPException(status_code=500, detail="Question has no concept")
 
     _validate_option(question, payload.selected_option_id)
+    _validate_follow_up_eligibility(db, payload.learner_id, question)
     is_correct = payload.selected_option_id == question.correct_option_id
 
     _, change = record_attempt(
@@ -136,6 +158,11 @@ def submit_electricity_assessment(
 
     for answer in payload.answers:
         _validate_option(questions[answer.question_id], answer.selected_option_id)
+
+    for answer in payload.answers:
+        _validate_follow_up_eligibility(
+            db, payload.learner_id, questions[answer.question_id]
+        )
 
     results: list[AttemptFeedback] = []
     for answer in payload.answers:
