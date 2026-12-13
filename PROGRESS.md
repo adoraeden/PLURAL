@@ -1,55 +1,81 @@
-# Build progress
+# PLURAL — Build progress
 
-Visible phase tracking for PLURAL. Each entry is a tested, committed increment.
+> **Current phase:** Phase 8 — Testing, Accessibility and Reliability  
+> **Working branch:** `redesign/student-experience`  
+> **Roadmap:** See the phase overview in [README.md](README.md).
 
-## Status
+PLURAL is developed in focused, reviewable increments. A phase is not considered complete
+because a screen exists: its intended behavior, tests, limitations and evidence must be reviewed.
 
-| Phase | Deliverable | State | Commit |
+## Roadmap status
+
+| Phase | Focus | State | Notes |
 | --- | --- | --- | --- |
-| M0a | Foundation: repo, accessible shell, FastAPI health check | ✅ Done | `29f7a4a` |
-| M1 | Bayesian Knowledge Tracing + tests + synthetic evaluation | ✅ Done | `69e1718` |
-| M2 | Database schema, seeded electricity content, read APIs | ✅ Done | `3affcaa` |
-| M3 | Onboarding, lesson views, circuit description, read-aloud | ✅ Done | `61fbea6` |
-| M4 | Assessment, attempts, BKT integration | ✅ Done | `7d933fb` |
-| M5 | Recommendation, intervention, follow-up, progress | ✅ Done | `640140b` |
-| M6 | EXPRESS voice enhancement and accessibility pass | ✅ Done | `aaef133` |
-| M7 | Adaption dataset, estimate, run, written evidence | 🟡 Prepared; estimate pending | — |
-| M8 | Evaluation write-up, architecture and accessibility docs | ✅ Done | `0e2eee2` |
-| M9 | Deployment hardening and cross-browser checks | ➖ Skipped by decision; configs ready | `e011930` |
-| M10 | Demo assets and final submission checks | 🟡 Demo script and checklist ready | — |
+| 0 | Project foundation and architecture handover | ✅ Closed | Accepted limitations recorded in `docs/phase-0-foundation-audit.md`. |
+| 1 | Foundation, onboarding and learner identity | ✅ Implemented | Pseudonymous learner identity; not secure account authentication. |
+| 2 | UNDERSTAND — multimodal learning engine | ✅ Implemented | Complete server-backed electricity lesson journey; other subject content has narrower/demo scope. |
+| 3 | Assessment and learning records | ✅ Implemented | Server-recorded attempts, progress evidence and deterministic event ordering. |
+| 4 | ADAPT — adaptive learning intelligence | ✅ Implemented | BKT estimates and transparent rule-based interventions; not diagnosis. |
+| 5 | EXPRESS — accessible responses | ✅ Implemented | Keyboard selection and optional, confirmed browser speech input. |
+| 6 | Adaptive-learning experimentation | 🟡 Prepared | Synthetic BKT evaluation exists. Adaption dataset prepared; no estimate or paid run performed. |
+| 7 | Unified learning experience and Pip | ✅ Implemented | Contextual companion, explicit narration controls and accessibility preferences. |
+| 8 | Testing, accessibility and reliability | 🟡 In progress | Automated regression coverage and accessibility/reliability audit underway. |
+| 9 | Deployment and production verification | ⏳ Upcoming | Requires hosted backend, correct frontend API configuration and live journey checks. |
+| 10 | Documentation and competition submission | ⏳ Upcoming | Final evidence, demo assets and submission review. |
 
-## Verified so far
+## Recent Phase 8 work
 
-- `backend`: 47 tests passing (`pytest`), including BKT formulas, prerequisite graph,
-  lesson formats, server-side marking, rule selection, assignment reuse, follow-up gating,
-  and progress. The assessment never exposes the answer key.
-- `frontend`: production build and lint pass; semantic shell with skip link, landmarks, visible
-  focus, and reduced-motion handling. Browser-checked: onboarding creates a learner, preferences
-  persist through the API, lessons switch between all three formats, the circuit diagram has a full
-  text description, and read-aloud controls appear only when enabled.
-- Assessment browser check: 10 questions, keyboard selection, incomplete-answer alert with focus,
-  server marking, 8/10 result, voltage 18% and the other concepts 87%.
-- Adaptive loop browser check: recommendation reason ("2 of your 2 answers on it were incorrect"),
-  step-by-step intervention, completion gating, follow-up question, correct answer moving voltage
-  from 18% to 52%, and a progress timeline that records the change.
-- EXPRESS browser check: voice answers stay behind an explicit start button, show what was heard,
-  match it to an option, and record only after confirmation. Matched, unmatched, retry, and
-  confirmation paths checked; removing the speech APIs shows the written fallback and keeps all
-  selection and keyboard answers.
-- Accessibility audit: Lighthouse accessibility score **100** on `/`, `/home`, `/assessment`,
-  `/next-step`, and `/progress`, with best-practice score 100 and valid `robots.txt`.
-- Adaption preparation: a deterministic generator builds 10 reviewed examples across 5 concepts
-  (CSV + JSONL + manifest with SHA-256), and `docs/adaption-experiment.md` records the honest
-  pending state. No estimate requested and no credits spent yet.
-- Docs: architecture, accessibility evidence and gaps, evaluation, and a deployment runbook are
-  committed. Deployment configs (`render.yaml`, `vercel.json`) and the psycopg 3 URL handling are
-  tested locally. The live deployment was skipped because hosting accounts were not available;
-  that is recorded as a limitation rather than presented as done.
-- Demo preparation: timed walkthrough with failure fallbacks and a definition-of-done checklist.
-  Screenshots and the live deployment URL remain.
-- Synthetic BKT evaluation: 32,000 predictions, labelled synthetic, results committed.
+- Added learner display-name boundary tests: whitespace is trimmed, blank values normalize to
+  `null`, and values over the 80-character limit are rejected.
+- Added a regression test that unsupported assessment response modes are rejected without
+  creating learning evidence.
+- Added an explicitly completed-labs section to **My Learning**. Completion remains a
+  learner-controlled, browser-local checklist and is not represented as server-assessed mastery.
+- Improved expanded/collapsed state semantics for guided topics and Pip help disclosures.
+- Preserved explicit learner action for lab narration; opening a lab does not autoplay narration.
 
-## Phase rule
+## Latest automated verification
 
-The core journey must work by **Saturday 17:30 IST**. Feature freeze at **Saturday 23:30 IST**.
-After the freeze: bug fixes, evidence, documentation, and submission assets only.
+GitHub Actions CI completed successfully for the recent Phase 8 commits:
+
+| Change | CI run | Result |
+| --- | ---: | --- |
+| Assessment response-mode validation test | 49068928471 | ✅ Success |
+| Completed labs in My Learning | 49068974274 | ✅ Success |
+| Guided-topic disclosure state | 49069023900 | ✅ Success |
+| Disclosure semantics alignment | 49069043550 | ✅ Success |
+| Pip help disclosure state | 49069047471 | ✅ Success |
+
+The repository CI workflow runs backend tests and frontend checks (TypeScript/lint and production
+build). These results do **not** establish browser, screen-reader, mobile-device or live-production
+verification.
+
+## Evaluation and integrity notes
+
+- BKT parameters are demonstration priors, not values learned from disabled students.
+- Synthetic BKT simulation results are synthetic and do not establish real-world learning gains.
+- The Adaption dataset contains 10 prepared examples across five electricity concepts. No estimate
+  has been requested and no credits have been spent; do not initiate a paid run without explicit
+  approval.
+- Browser speech recognition depends on browser support and user permission. Written keyboard
+  response remains available.
+- Pseudonymous browser identity is not secure authentication or account recovery.
+- Lab completion, bookmarks and subject/topic summaries are browser-local. They are separate from
+  server-recorded assessment evidence and BKT mastery.
+- The live frontend deployment does not provide a complete learner journey until a backend is
+  hosted and the deployed frontend is configured to use it.
+- No WCAG conformance or real learner outcome claim is made without the corresponding verification.
+
+## Phase 8 exit criteria
+
+- [ ] Finish the code-level reliability and accessibility audit.
+- [ ] Ensure meaningful automated regression tests cover critical server behavior.
+- [ ] Run and pass the complete backend and frontend CI checks after the final Phase 8 changes.
+- [ ] Record browser verification gaps explicitly; do not claim checks that were not performed.
+
+## Remaining phases
+
+- **Phase 9 — Deployment and Production Verification:** provision/verify backend hosting, database,
+  frontend environment configuration, CORS, health checks and the complete live learner journey.
+- **Phase 10 — Documentation and Competition Submission:** finalize the demo script, screenshots,
+  evidence, known limitations and submission checklist after production decisions are settled.
