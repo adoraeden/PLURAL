@@ -137,7 +137,7 @@ export default function App() {
   const [showcaseLearnerId, setShowcaseLearnerId] = useState<DemoProfileId>('maya');
   const [showcaseAccessibility, setShowcaseAccessibility] = useState<AccessibilitySettings>(DEFAULT_ACCESSIBILITY);
 
-  const [apiLearnerId, setApiLearnerId] = useState<string | null>(() => window.localStorage.getItem(LEARNER_ID_KEY));
+  const [apiLearnerId, setApiLearnerId] = useState<string | null>(() => readStoredValue(LEARNER_ID_KEY));
   const [learnerStatus, setLearnerStatus] = useState<'loading' | 'ready' | 'error'>( 'loading' );
   const [learnerError, setLearnerError] = useState<string | null>(null);
 
