@@ -1,4 +1,5 @@
-import { KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { AccessibilitySettings, LearnerProfile } from '../types';
 
 interface LearnerOnboardingProps {
