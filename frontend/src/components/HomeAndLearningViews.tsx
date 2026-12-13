@@ -243,6 +243,10 @@ export function MyLearningView({
     progress.bookmarkedSubjects.includes(w.id)
   );
 
+  const completedLabWorlds = SUBJECT_WORLDS.filter((w) =>
+    progress.completedLabs.includes(w.id)
+  );
+
   const savedTopics = SUBJECT_WORLDS.flatMap((world) =>
     world.topics
       .filter((topic) => progress.bookmarkedTopics.includes(topic.id))
@@ -259,6 +263,46 @@ export function MyLearningView({
           Your bookmarked worlds, saved topics, and personal field notes across subjects.
         </p>
       </header>
+
+
+      {/* Completed Labs */}
+      <section className="flex flex-col gap-gutter-sm">
+        <h2 className="font-headline text-headline-md">
+          Completed Interactive Labs ({completedLabWorlds.length})
+        </h2>
+        <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          These are labs you explicitly marked complete. This checklist is saved in this browser
+          and is separate from server-assessed subject mastery.
+        </p>
+        {completedLabWorlds.length === 0 ? (
+          <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Labs you mark complete will appear here.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {completedLabWorlds.map((world) => (
+              <li
+                key={world.id}
+                className="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-3"
+              >
+                <div>
+                  <p className="font-headline text-title-md">{world.badgeLabel} Space Lab</p>
+                  <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Marked complete by you
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onEnterSubject(world.id)}
+                  className="min-h-[40px] px-4 rounded-full bg-turquoise-soft text-on-turquoise-soft text-label-md cursor-pointer"
+                >
+                  Reopen Lab
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       {/* Saved Worlds */}
       <section className="flex flex-col gap-gutter-sm">
