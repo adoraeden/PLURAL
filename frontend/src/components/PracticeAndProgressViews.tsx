@@ -71,46 +71,11 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
           void Promise.all(data.concepts.map((concept) => pluralApi.getLesson(concept.id)))
             .then((items) => { if (!cancelled) setLessons(items); })
             .catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load lesson content.'); });
-          if (!accessibility.voiceMuted && data.questions[0]) {
-            const started = speakText(data.questions[0].prompt, {
-              rate: accessibility.speechRate,
-              muted: accessibility.voiceMuted,
-              preferredVoiceURI: accessibility.preferredVoiceURI,
-            });
-            if (!started && !accessibility.voiceMuted) setAudioNotice('Your browser may require one interaction before audio can start. Choose an answer or use Read Aloud to enable spoken questions.');
-          }
         }
       })
       .catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load electricity assessment.'); });
     return () => { cancelled = true; };
-  }, [accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
-
-  useEffect(() => {
-    if (!assessment || accessibility.voiceMuted) return;
-    const nextQuestion = assessment.questions.find((question) => !feedback[question.id]);
-    if (!nextQuestion || Object.keys(feedback).length === 0) return;
-    speakText(nextQuestion.prompt, {
-      rate: accessibility.speechRate,
-      muted: accessibility.voiceMuted,
-      preferredVoiceURI: accessibility.preferredVoiceURI,
-    });
-  }, [assessment, feedback, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
-
-  useEffect(() => {
-    if (!recommendation?.assignment || accessibility.voiceMuted) return;
-    const content = recommendation.assignment.intervention.content;
-    const narration = [
-      recommendation.assignment.intervention.title,
-      content.description,
-      content.text,
-      ...(Array.isArray(content.steps) ? content.steps : []),
-    ].filter((part): part is string => typeof part === 'string' && part.trim().length > 0).join('. ');
-    if (narration) speakText(narration, {
-      rate: accessibility.speechRate,
-      muted: accessibility.voiceMuted,
-      preferredVoiceURI: accessibility.preferredVoiceURI,
-    });
-  }, [recommendation, accessibility.speechRate, accessibility.voiceMuted, accessibility.preferredVoiceURI]);
+  }, []);
 
   const captureVoiceAnswer = (questionId: string) => {
     const SpeechRecognition = (window as SpeechRecognitionWindow).SpeechRecognition
@@ -310,7 +275,21 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
         return (
           <article key={question.id} className="rounded-xl border-2 border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
             <p className="text-label-md text-primary">Question {index + 1} · {assessment.concepts.find((concept) => concept.id === question.concept_id)?.title}</p>
-            <h2 className="font-headline text-title-lg">{question.prompt}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-headline text-title-lg">{question.prompt}</h2>
+              <button
+                type="button"
+                disabled={accessibility.voiceMuted}
+                onClick={() => speakText(question.prompt, {
+                  rate: accessibility.speechRate,
+                  muted: accessibility.voiceMuted,
+                  preferredVoiceURI: accessibility.preferredVoiceURI,
+                })}
+                className="min-h-10 px-3 rounded-full border border-primary text-sm disabled:opacity-50"
+              >
+                Read question aloud
+              </button>
+            </div>
             <div className="grid gap-2 sm:grid-cols-2">
               {question.options.map((option) => (
                 <button key={option.id} type="button" disabled={!!result || learnerStatus !== 'ready' || busy}
@@ -373,6 +352,27 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
               {recommendation.assignment && (
                 <>
                   <p>{String(recommendation.assignment.intervention.content.description ?? recommendation.assignment.intervention.content.text ?? '')}</p>
+                  <button
+                    type="button"
+                    disabled={accessibility.voiceMuted}
+                    onClick={() => {
+                      const content = recommendation.assignment?.intervention.content;
+                      const narration = [
+                        recommendation.assignment?.intervention.title,
+                        content?.description,
+                        content?.text,
+                        ...(Array.isArray(content?.steps) ? content.steps : []),
+                      ].filter((part): part is string => typeof part === 'string' && part.trim().length > 0).join('. ');
+                      if (narration) speakText(narration, {
+                        rate: accessibility.speechRate,
+                        muted: accessibility.voiceMuted,
+                        preferredVoiceURI: accessibility.preferredVoiceURI,
+                      });
+                    }}
+                    className="self-start rounded-full border border-primary px-4 py-2 text-sm disabled:opacity-50"
+                  >
+                    Read activity aloud
+                  </button>
                   <p className="text-sm text-light-on-surface-variant">This activity is assigned to your learner record. It is not marked complete until you finish it below.</p>
                   <button type="button" onClick={() => void completeIntervention()} disabled={busy || !!recommendation.assignment.completed_at}
                     className="self-start rounded-full border-2 border-primary px-5 py-2 disabled:opacity-50">
@@ -385,7 +385,21 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
           {followUp && (
             <div className="mt-3 rounded-lg border border-primary p-4 flex flex-col gap-3">
               <h3 className="font-semibold">Check what changed</h3>
-              <p>{followUp.question.prompt}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p>{followUp.question.prompt}</p>
+                <button
+                  type="button"
+                  disabled={accessibility.voiceMuted}
+                  onClick={() => speakText(followUp.question.prompt, {
+                    rate: accessibility.speechRate,
+                    muted: accessibility.voiceMuted,
+                    preferredVoiceURI: accessibility.preferredVoiceURI,
+                  })}
+                  className="min-h-10 px-3 rounded-full border border-primary text-sm disabled:opacity-50"
+                >
+                  Read question aloud
+                </button>
+              </div>
               {!followUpFeedback && (
                 <div className="flex flex-col gap-2">
                   <button type="button" disabled={busy || listeningQuestion === followUp.question.id}
