@@ -107,8 +107,14 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
                 autoFocus
                 value={name}
                 onChange={(event) => setName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault();
+                    setStep(2);
+                  }
+                }}
                 maxLength={60}
-                className="min-h-12 rounded-xl border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-4 text-body-lg focus:outline-none focus:border-primary"
+                className="min-h-12 rounded-xl border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-4 text-body-lg focus:outline-none focus:border-primary focus-visible:ring-4 focus-visible:ring-sunshine"
                 placeholder="Your name"
               />
             </label>

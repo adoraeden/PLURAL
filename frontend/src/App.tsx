@@ -424,6 +424,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-150">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-label focus:text-label-lg focus:text-on-primary focus:outline-none focus:ring-4 focus:ring-sunshine"
+      >
+        Skip to main content
+      </a>
       <Sidebar
         activeNav={activeNav}
         onSelectNav={handleSelectNav}
@@ -432,7 +438,7 @@ export default function App() {
         profile={profile}
       />
 
-      <main className="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
         {activeSubjectWorld ? (
           <SubjectSpaceView
             world={activeSubjectWorld}

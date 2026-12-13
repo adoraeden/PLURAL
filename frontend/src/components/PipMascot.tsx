@@ -430,7 +430,7 @@ export function PipCompanionCard({
                     onToggleMute();
                   }}
                   aria-pressed={accessibility.voiceMuted}
-                  aria-label={accessibility.voiceMuted ? 'Unmute Pip voice' : 'Mute Pip voice'}
+                  aria-label={accessibility.voiceMuted ? 'Muted — unmute Pip voice' : 'Voice On — mute Pip voice'}
                   className={`inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-full border-2 text-label-md cursor-pointer whitespace-nowrap ${
                     accessibility.voiceMuted
                       ? 'bg-coral-soft text-on-coral-soft border-coral'
@@ -451,8 +451,8 @@ export function PipCompanionCard({
                   aria-pressed={accessibility.soundEffectsEnabled}
                   aria-label={
                     accessibility.soundEffectsEnabled
-                      ? 'Turn off Pip sound chimes'
-                      : 'Turn on Pip sound chimes'
+                      ? 'Chimes On — turn off Pip sound chimes'
+                      : 'Chimes Off — turn on Pip sound chimes'
                   }
                   className="inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline-variant dark:border-dark-outline-variant text-label-md cursor-pointer whitespace-nowrap"
                 >
@@ -479,9 +479,9 @@ export function PipCompanionCard({
             </div>
           </div>
 
-          <h3 className="font-headline text-title-lg text-on-sunshine-soft dark:text-sunshine-soft">
+          <p className="font-headline text-title-lg text-on-sunshine-soft dark:text-sunshine-soft">
             {title}
-          </h3>
+          </p>
           <p className="text-body-md text-on-sunshine-soft dark:text-sunshine-soft">
             {message}
           </p>
