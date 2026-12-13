@@ -265,6 +265,8 @@ export function SubjectSpaceView({
                         setExpandedTopicId(isExpanded ? '' : topic.id);
                         if (isExpanded) handleStopSpeak();
                       }}
+                      aria-expanded={isExpanded}
+                      aria-controls={`topic-panel-${topic.id}`}
                       className="text-left flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine rounded-lg"
                     >
                       <p className="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -317,7 +319,10 @@ export function SubjectSpaceView({
                   )}
 
                   {isExpanded && (
-                    <div className="pt-2 mt-1 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+                    <div
+                      id={`topic-panel-${topic.id}`}
+                      className="pt-2 mt-1 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2"
+                    >
                       <p className="text-body-md text-light-on-surface dark:text-dark-on-surface">
                         {topic.narrationText}
                       </p>
