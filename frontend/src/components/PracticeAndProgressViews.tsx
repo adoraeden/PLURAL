@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { pluralApi, ApiAssessment, ApiAttemptFeedback, ApiRecommendation, ApiFollowUp, ApiProgress, ApiLesson } from '../lib/api';
 import { AccessibilitySettings, LearnerProgress, PipState, SubjectId } from '../types';
 import { PRACTICE_QUESTIONS, SUBJECT_COLOR_CLASSES, SUBJECT_WORLDS } from '../data/subjects';
@@ -59,6 +59,7 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
   const [voiceDrafts, setVoiceDrafts] = useState<Record<string, string>>({});
   const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
   const [listeningQuestion, setListeningQuestion] = useState<string | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -83,7 +84,10 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       setVoiceNotice('Voice answers are not supported in this browser. You can still choose an answer using the buttons.');
       return;
     }
+    recognitionRef.current?.stop();
     const recognition = new SpeechRecognition();
+    recognitionRef.current = recognition;
+    setVoiceDrafts((previous) => ({ ...previous, [questionId]: '' }));
     recognition.lang = navigator.language || 'en-US';
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
@@ -94,10 +98,26 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       if (transcript) setVoiceDrafts((previous) => ({ ...previous, [questionId]: transcript }));
     };
     recognition.onerror = () => setVoiceNotice('Voice input could not be captured. Check microphone permission or choose an answer instead.');
-    recognition.onend = () => setListeningQuestion((current) => current === questionId ? null : current);
+    recognition.onend = () => {
+      setListeningQuestion((current) => current === questionId ? null : current);
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
+    };
     try { recognition.start(); }
-    catch { setListeningQuestion(null); setVoiceNotice('Voice input could not start. Choose an answer using the buttons instead.'); }
+    catch {
+      recognitionRef.current = null;
+      setListeningQuestion(null);
+      setVoiceNotice('Voice input could not start. Choose an answer using the buttons instead.');
+    }
   };
+
+  const stopVoiceCapture = () => {
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    setListeningQuestion(null);
+    setVoiceNotice('Voice input stopped. You can review any captured text or choose an answer.');
+  };
+
+  useEffect(() => () => recognitionRef.current?.stop(), []);
 
   const submit = async (questionId: string, selectedOptionId?: string) => {
     if (!learnerId) return;
@@ -308,6 +328,11 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
                   className="self-start rounded-full border border-primary px-4 py-2 text-sm disabled:opacity-50">
                   {listeningQuestion === question.id ? 'Listening…' : 'Answer by voice'}
                 </button>
+                {listeningQuestion === question.id && (
+                  <button type="button" onClick={stopVoiceCapture} className="self-start rounded-full border px-4 py-2 text-sm">
+                    Stop listening
+                  </button>
+                )}
                 {voiceDrafts[question.id] && (
                   <div className="rounded-lg border border-primary/40 p-3 flex flex-col gap-2">
                     <p><span className="font-semibold">Heard:</span> “{voiceDrafts[question.id]}”</p>
@@ -405,6 +430,11 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
                     className="self-start rounded-full border border-primary px-4 py-2 text-sm disabled:opacity-50">
                     {listeningQuestion === followUp.question.id ? 'Listening…' : 'Answer by voice'}
                   </button>
+                  {listeningQuestion === followUp.question.id && (
+                    <button type="button" onClick={stopVoiceCapture} className="self-start rounded-full border px-4 py-2 text-sm">
+                      Stop listening
+                    </button>
+                  )}
                   {voiceDrafts[followUp.question.id] && (
                     <p className="text-sm"><span className="font-semibold">Heard:</span> “{voiceDrafts[followUp.question.id]}”. Choose the matching option to confirm.</p>
                   )}
