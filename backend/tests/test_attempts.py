@@ -274,3 +274,37 @@ def test_mastery_survives_separate_requests(client: TestClient) -> None:
     ohms_law = next(item for item in mastery if item["concept_id"] == "ohms_law")
     assert ohms_law["attempts_count"] == 1
     assert ohms_law["p_mastery"] > 0.25
+
+def test_attempt_endpoints_reject_invalid_response_mode_without_writing(
+    client: TestClient,
+) -> None:
+    learner_id = _create_learner(client)
+
+    single = client.post(
+        "/api/attempts",
+        json={
+            "learner_id": learner_id,
+            "question_id": "q-current-1",
+            "selected_option_id": "a",
+            "response_mode": "gesture",
+        },
+    )
+    assert single.status_code == 422
+
+    batch = client.post(
+        "/api/assessments/electricity/submit",
+        json={
+            "learner_id": learner_id,
+            "response_mode": "gesture",
+            "answers": [
+                {"question_id": "q-current-1", "selected_option_id": "a"}
+            ],
+        },
+    )
+    assert batch.status_code == 422
+
+    mastery = client.get(f"/api/learners/{learner_id}/mastery").json()
+    assert all(item["assessed"] is False for item in mastery)
+    progress = client.get(f"/api/learners/{learner_id}/progress").json()
+    assert progress["events"] == []
+
