@@ -56,7 +56,6 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
   const [followUpFeedback, setFollowUpFeedback] = useState<ApiAttemptFeedback | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [audioNotice, setAudioNotice] = useState<string | null>(null);
   const [voiceDrafts, setVoiceDrafts] = useState<Record<string, string>>({});
   const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
   const [listeningQuestion, setListeningQuestion] = useState<string | null>(null);
@@ -169,7 +168,6 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
       {learnerStatus === 'loading' && <p role="status">Connecting your learner profile…</p>}
       {learnerStatus === 'error' && <p role="alert">{learnerError}</p>}
       {error && <p role="alert" className="rounded-lg bg-error-container p-3">{error}</p>}
-      {audioNotice && <p role="status" className="text-sm">{audioNotice}</p>}
       {!assessment && !error && <p role="status">Loading electricity questions…</p>}
       {assessment && lessons.length > 0 && (() => {
         const activeLesson = lessons.find((item) => item.concept.id === activeLessonId) ?? lessons[0];
