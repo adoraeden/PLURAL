@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { AccessibilitySettings, LearnerProfile } from '../types';
 
 interface LearnerOnboardingProps {
@@ -44,7 +44,30 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
   const [name, setName] = useState(profile.name);
   const [choice, setChoice] = useState<(typeof SUPPORT_CHOICES)[number]['id']>('standard');
   const [step, setStep] = useState<1 | 2>(1);
+  const dialogRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const selected = SUPPORT_CHOICES.find((item) => item.id === choice) ?? SUPPORT_CHOICES[4];
+
+  useEffect(() => {
+    if (step === 2) headingRef.current?.focus();
+  }, [step]);
+
+  const keepFocusInsideDialog = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Tab') return;
+    const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusable?.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   const finish = () => {
     onComplete(
@@ -56,6 +79,8 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
   return (
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4">
       <section
+        ref={dialogRef}
+        onKeyDown={keepFocusInsideDialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby="plural-onboarding-title"
@@ -94,7 +119,7 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
         ) : (
           <>
             <div>
-              <h1 id="plural-onboarding-title" className="font-headline text-headline-lg">How would you like content presented?</h1>
+              <h1 ref={headingRef} tabIndex={-1} id="plural-onboarding-title" className="font-headline text-headline-lg focus:outline-none">How would you like content presented?</h1>
               <p className="mt-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Choose a starting point, not a label. These are optional preferences, not a diagnosis. You can change every setting later.
               </p>
