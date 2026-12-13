@@ -57,19 +57,21 @@ Requirements: Node.js 24+, Python 3.12+ (3.14 verified), Git.
 
 ### Backend
 
+The virtual environment lives in the repository root. The uvicorn command must run from the `backend/` directory so that the `app` package imports.
+
 ```powershell
-cd backend
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+cd backend
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
 Health check: <http://localhost:8000/api/health>
 
-Tests:
+Tests (run from the `backend/` directory):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest
+..\.venv\Scripts\python.exe -m pytest
 ```
 
 ### Frontend
@@ -155,6 +157,6 @@ REVIEW
 
 Phase 8 is the active phase. Recent reliability work includes learner-profile boundary tests, assessment response-mode validation, clearer completed-lab visibility in My Learning, and improved expanded/collapsed state semantics for keyboard and assistive-technology users.
 
-The latest GitHub Actions checks for these changes passed: backend tests and frontend TypeScript/lint plus production build. Browser and assistive-technology verification still requires a real local or deployed browser session; automated CI success is not a substitute for that check.
+The latest GitHub Actions checks for these changes passed: backend tests and frontend TypeScript/lint plus production build. Browser and assistive-technology verification still requires a real local or deployed browser session; automated CI success is not a substitute for that check. Recent Phase 8 additions include a skip-to-main-content link, corrected Pip toggle accessible names, Enter-to-advance in onboarding, and the Phase 8 accessibility audit with local browser evidence.
 
 **Next:** finish the Phase 8 audit and evidence, then move to Phase 9 deployment and production verification. Phase 10 submission documentation comes last.

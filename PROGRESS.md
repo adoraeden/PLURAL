@@ -37,6 +37,12 @@ because a screen exists: its intended behavior, tests, limitations and evidence 
 - Added cancellable voice-answer capture with a visible stop control and cleanup when the practice journey unmounts. Spoken text remains a draft until the learner selects a matching answer.
 - Added keyboard focus containment to onboarding and moves focus to the first preference option when entering step two.
 - Guarded browser storage reads and writes so unavailable local storage falls back safely instead of throwing during learner setup. Persistence is still unavailable when the browser blocks storage.
+- Added a skip-to-main-content link that precedes the navigation rail and moves focus to the main landmark.
+- Pip's Voice and Chimes toggle labels now include their visible text ("Voice On", "Chimes On"), fixing Label in Name.
+- Replaced the Pip companion `h3` with a paragraph to remove the skipped heading level.
+- Pressing Enter in the onboarding name field now advances to step 2, and the name field shows a keyboard focus ring.
+- Added `public/favicon.svg` and `public/robots.txt`, and linked the favicon in `index.html`.
+- Recorded the 13 December 2026 local browser verification (56 backend tests, lint, build, onboarding, electricity journey, lab sliders, reduced motion, high contrast, responsive layout, Lighthouse Home: accessibility 1.0, best practices 1.0, SEO 1.0). Manual screen-reader, Shift+Tab containment, microphone-permission and physical-device checks remain outstanding.
 
 ## Latest automated verification
 
