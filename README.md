@@ -1,162 +1,294 @@
-# PLURAL
+# PLURAL — Disability-Centred Adaptive STEM Learning
 
-**Every mind deserves a way to learn.**
+**Rack It Up 2026 Hackathon Submission**
 
-PLURAL is a disability-centred adaptive STEM learning platform built for **Rack It Up 2026**
-(Student Life & Learning, solo entry). It treats accessibility as architecture rather than a settings
-page added at the end.
+> Sometimes the lesson must fit the learner.
 
-> Status: active development. This repository grows in visible phases; each milestone is tested and
-> committed separately. It is a demonstration build, not a clinical or diagnostic tool. The full
-> journey runs locally; deployment configs are committed, but the live deployment was not completed
-> because hosting accounts were unavailable.
+PLURAL is a disability-centred adaptive STEM learning platform designed for students with disabilities and neurodivergent learners. It brings together learner-controlled accessibility preferences, interactive STEM learning, concept-based assessments and targeted learning support to make education more accessible and adaptable.
 
-## The three pillars
+**UNDERSTAND · ADAPT · EXPRESS**
 
-| Pillar | What it does in PLURAL |
-| --- | --- |
-| **UNDERSTAND** | Concepts in structured, simplified, and step-by-step forms; meaningful diagram descriptions; screen-reader-friendly markup; browser read-aloud. |
-| **ADAPT** | Per-concept Bayesian Knowledge Tracing, a prerequisite graph, and transparent rule-based interventions with a stated reason. |
-| **EXPRESS** | Keyboard-first assessment with optional spoken answers that are transcribed and confirmed before they count. |
+---
 
-The first complete journey is **basic electricity**: current, voltage, resistance, Ohm's law, and
-simple circuits.
+## 🔗 Project Links
 
-## What is deliberately out of scope
+| Resource | Link |
+|---|---|
+| **Live Application** | https://plural.vercel.app/ |
+| **GitHub Repository** | https://github.com/adoraeden/PLURAL |
+| **Demo Video** | https://drive.google.com/file/d/13_apT-5s36Uk7IL3Dbgo_zio007M7ymN/view?usp=sharing |
+| **Backend API** | https://plural-api-5lpm.onrender.com/ |
 
-No diagnosis, no disability inference, no medical data, no teacher dashboard, no LLM tutor, no
-microservices, and no full AAC system. Support preferences and pseudonymous learners only.
+## 🎯 The Problem
 
-## Repository layout
+Traditional digital learning environments often assume that every student learns, reads, processes information and demonstrates understanding in the same way.
+
+For students with disabilities and neurodivergent learners, this can create barriers:
+
+- Dense content and rigid presentation formats can make learning difficult to access.
+- Standard interfaces may not accommodate different reading and interaction preferences.
+- Conventional assessments may not adequately support different ways of demonstrating understanding.
+- Accessibility tools and learning support are often disconnected from the actual learning journey.
+
+Accessibility should not be an afterthought. It should be part of the learning experience.
+
+## 💡 Our Solution
+
+PLURAL connects accessibility preferences with the learning process itself.
+
+Learners can explore different support preferences, engage with interactive STEM content, complete assessments, receive targeted support and track their progress.
+
+The platform does not require a learner to disclose a diagnosis. Preferences are learner-controlled, and illustrative learner profiles demonstrate different ways the same content can be presented.
+
+## ⚙️ How PLURAL Works
+
+The learning journey follows four connected stages:
+
+1. **UNDERSTAND** — Explore learner-controlled accessibility preferences and structured learning content.
+2. **ASSESS** — Evaluate understanding through interactive assessments and identify concept-level knowledge gaps.
+3. **ADAPT** — Recommend targeted support activities and alternative explanations based on assessment evidence.
+4. **TRACK** — Use follow-up assessments and progress views to monitor learning.
+
+### End-to-End Learning Journey
+
+**Onboarding → Lessons → Assessment → Intervention → Follow-up Assessment → Progress**
+
+The Electricity learning journey in Physics is the fully server-backed demonstration of this workflow.
+
+## ✨ Key Features
+
+### 1. Learner Experience Profiles
+- Explore different illustrative learner support profiles.
+- See how the same learning content can be presented with different support preferences.
+- Understand how presentation and interaction can be adapted without assigning diagnoses.
+
+### 2. Accessibility Settings
+- Adjustable text sizes.
+- Wider letter and line spacing.
+- High-contrast and stronger focus indicators.
+- Reduced-motion settings.
+- Keyboard-first navigation.
+- Read-aloud support, captions and voice controls.
+
+### 3. Interactive STEM Learning
+- Structured subject and topic content.
+- Physics and Electricity learning experience.
+- Guided explanations and practice activities.
+
+### 4. Assessment-Driven Support
+- Interactive knowledge assessments.
+- Concept-level mastery feedback.
+- Identification of areas that may need further practice.
+- Recommended next learning activities.
+- Explanations of how recommendations are selected.
+
+### 5. Pip — Learning Companion
+- Optional learning companion interface.
+- Voice and caption support.
+- Guidance for navigating the learning experience.
+
+Pip is a learning companion, not a diagnostic system or a general-purpose AI chatbot.
+
+### 6. Progress Tracking
+- Concept-level progress views.
+- Follow-up assessments.
+- Learning activity and progress monitoring.
+
+## 🏗️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| UI Components | Lucide React, Motion |
+| Backend | Python, FastAPI |
+| Database | Supabase PostgreSQL |
+| ORM | SQLAlchemy |
+| Database Driver | Psycopg |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Version Control | Git, GitHub |
+| Testing | Pytest, HTTPX |
+| AI Experimentation | Adaption SDK |
+
+## 🧩 System Architecture
 
 ```text
-frontend/      React + Vite + TypeScript + Tailwind CSS
-backend/       FastAPI + Pydantic (+ SQLAlchemy from M2)
-experiments/   Reproducible BKT evaluation and Adaption dataset work
-docs/          Specification, architecture, accessibility, evaluation, Adaption evidence
+                  LEARNER
+                     |
+                     v
+          REACT + TYPESCRIPT FRONTEND
+                  (Vercel)
+                     |
+                API Requests
+                     |
+                     v
+              PYTHON BACKEND
+                  FastAPI
+                 (Render)
+                     |
+                     v
+             SQLAlchemy + Psycopg
+                     |
+                     v
+             SUPABASE POSTGRESQL
 ```
 
-## Documentation
+The frontend provides the learner-facing experience. The FastAPI backend handles application data, learning content, learner records, assessment attempts and adaptive-support workflows. PostgreSQL stores the persistent application data.
 
-| Document | Contents |
-| --- | --- |
-| `docs/spec.md` | Source-of-truth specification and hackathon constraints. |
-| `docs/architecture.md` | Services, data model, API surface, trust boundaries, rule thresholds. |
-| `docs/accessibility.md` | What is implemented, audit evidence, and what is not verified. |
-| `docs/phase-8-accessibility-reliability-audit.md` | Phase 8 code-level findings, CI evidence and required manual checks. |
-| `docs/evaluation.md` | Test coverage, browser journey checks, synthetic BKT results, limitations. |
-| `docs/adaption-experiment.md` | Dataset, estimate workflow, run record, and credit accounting. |
-| `docs/deployment.md` | Vercel, Render, and Supabase setup, verification checklist, fallback. |
-| `docs/demo-script.md` | Timed walkthrough, failure fallbacks, and claims to avoid. |
-| `docs/submission-checklist.md` | Definition-of-done mapping and remaining work. |
-| `PROGRESS.md` | Phase tracker with commit hashes. |
+## 🧪 Adaption Integration
 
-## Local development
+PLURAL incorporated Adaption as part of an experimental Electricity learning-data workflow.
 
-Requirements: Node.js 24+, Python 3.12+ (3.14 verified), Git.
+- Integrated the Adaption SDK (v0.21.0).
+- Uploaded a dataset containing 10 Electricity examples.
+- Successfully tested the Adaption estimation API.
 
-### Backend
+**Scope clarification:** This was an experimental integration. We did not train or deploy an adapted model into the live PLURAL application. Adaption is not represented as powering the live recommendation system.
 
-The virtual environment lives in the repository root. The uvicorn command must run from the `backend/` directory so that the `app` package imports.
+## ✅ Testing & Reliability
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+- **61 backend tests passing.**
+- Continuous integration pipeline green.
+- End-to-end Electricity learning journey tested.
+- Backend API and assessment workflows tested.
+- Accessibility settings and learner-facing interactions included in the application.
+
+## ♿ Accessibility & Inclusion
+
+PLURAL is designed around the principle that learners should have control over how they access and interact with learning content.
+
+The application includes:
+- Skip navigation.
+- Visible keyboard focus indicators.
+- Labelled controls.
+- Live captions.
+- Reduced-motion settings.
+- High-contrast options.
+- Text alternatives for diagrams.
+- Adjustable text presentation.
+
+These features are intended to reduce barriers, but they do not establish formal WCAG certification or replace testing with assistive technology users.
+
+## ⚠️ Current Scope & Limitations
+
+We believe in being transparent about what is implemented and what remains to be validated.
+
+- Physics — Electricity is the fully server-backed learning journey.
+- Other subject areas and learning worlds are demonstrations and should not be interpreted as equally complete server-backed experiences.
+- Initial mastery estimates use demonstration priors. They are estimates for the learning experience, not diagnoses or definitive measurements of ability.
+- Adaption was used experimentally and is not currently powering the deployed application.
+- Further screen-reader testing and evaluation with disabled learners are needed.
+
+## 🚀 Future Development
+
+Our next priorities include:
+
+1. Expanding fully server-backed learning journeys across more STEM subjects.
+2. Conducting deeper screen-reader and assistive-technology testing.
+3. Involving disabled and neurodivergent learners in evaluating and shaping the design.
+4. Improving the evidence behind mastery estimates and learning recommendations.
+5. Expanding alternative ways for learners to interact with and demonstrate understanding.
+
+## 🛠️ Running the Project Locally
+
+### Prerequisites
+
+- Node.js and npm
+- Python 3.12+
+- PostgreSQL database or Supabase project
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/adoraeden/PLURAL.git
+cd PLURAL
+```
+
+### 2. Set Up the Backend
+
+```bash
 cd backend
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+python -m venv .venv
 ```
 
-Health check: <http://localhost:8000/api/health>
+Activate the virtual environment.
 
-Tests (run from the `backend/` directory):
+**Windows PowerShell:**
 
 ```powershell
-..\.venv\Scripts\python.exe -m pytest
+.venv\Scripts\Activate.ps1
 ```
 
-### Frontend
+Install dependencies:
 
-```powershell
+```bash
+pip install -r requirements.txt
+```
+
+Configure the backend environment variables using the project configuration. At minimum, provide:
+
+```env
+DATABASE_URL=your_postgresql_connection_string
+ALLOWED_ORIGINS=http://localhost:3000
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API will be available at:
+
+`http://localhost:8000`
+
+API documentation:
+
+`http://localhost:8000/docs`
+
+### 3. Set Up the Frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
+```
+
+Configure the frontend API URL according to the environment variable used by the project.
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Production build: `npm run build`
+The frontend will be available at:
 
-Copy `.env.example` to `.env` where a local file is needed. Never commit real keys.
+`http://localhost:3000`
 
-## Screenshots
+Refer to the repository's configuration and environment files for any additional project-specific settings.
 
-Local build, demonstration learner: [landing](docs/screenshots/01-landing.jpeg) ·
-[home](docs/screenshots/02-home.jpeg) · [lesson](docs/screenshots/03-lesson.jpeg) ·
-[assessment](docs/screenshots/04-assessment.jpeg) ·
-[next step](docs/screenshots/05-next-step.jpeg) ·
-[progress](docs/screenshots/06-progress.jpeg).
+## 👤 Team
 
-All six are also embedded in [`docs/screenshots/README.md`](docs/screenshots/README.md).
+**Team Size:** 1 — Solo Developer
 
-## Evidence and honesty
+**Project:** PLURAL
 
-- BKT parameters are **demonstration priors**, not values learned from disabled students.
-- Any synthetic experiment data is labelled as synthetic and is not evidence of real-world learning
-  gains.
-- Adaption usage, credit estimates, and results are documented in `docs/adaption-experiment.md` as
-  they happen. Nothing is fabricated.
-- Accessibility claims are limited to what has been tested. No WCAG conformance is claimed.
+**Hackathon:** Rack It Up 2026
 
-## The build roadmap
+**Theme:** Student Life & Learning
 
-PLURAL is being developed as a complete learning experience, not a collection of disconnected
-accessibility demos. The roadmap follows one learner journey: establish identity, understand a
-concept, demonstrate understanding, receive an evidence-based next step, and review progress.
+##  Our Vision
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| **0** | Project foundation and architecture handover | ✅ Closed |
-| **1** | Learner foundation, onboarding and persistent pseudonymous identity | ✅ Implemented |
-| **2** | **UNDERSTAND** — multimodal lessons and interactive learning spaces | ✅ Implemented |
-| **3** | Assessment and learning records | ✅ Implemented |
-| **4** | **ADAPT** — mastery estimation, prerequisites and transparent interventions | ✅ Implemented |
-| **5** | **EXPRESS** — accessible ways to demonstrate understanding | ✅ Implemented |
-| **6** | Adaptive-learning experimentation and evaluation | ✅ Prepared; evidence review remains |
-| **7** | Unified learner experience and Pip companion | ✅ Implemented |
-| **8** | Testing, accessibility and reliability | 🟡 In progress |
-| **9** | Deployment and production verification | ⏳ Upcoming |
-| **10** | Documentation and competition submission | ⏳ Upcoming |
+We believe accessibility and learning support should work together, not exist as separate features.
 
-### The learning loop
+A student struggling with the way information is presented should not be mistaken for a student who is incapable of understanding it.
 
-```text
-UNDERSTAND
-  Learn a concept through structured, simplified or step-by-step explanations
-       ↓
-EXPRESS
-  Answer using keyboard selection or confirmed speech input
-       ↓
-ADAPT
-  Estimate concept mastery and inspect prerequisite knowledge
-       ↓
-INTERVENE
-  Receive a transparent, reasoned next activity and a follow-up
-       ↓
-REVIEW
-  See recorded learning evidence and decide what to learn next
-       ↺
-```
+PLURAL aims to create a learning environment where students have more control over how they access information, practise concepts and demonstrate what they know.
 
-### What the phases are building toward
+**Sometimes the lesson must fit the learner.**
 
-- **A real learner path:** the public-facing showcase introduces the experience before optional learner onboarding.
-- **Accessible teaching:** multiple explanation formats, meaningful descriptions, read-aloud controls and interactive subject spaces.
-- **Evidence-aware adaptation:** Bayesian Knowledge Tracing (BKT), prerequisite relationships and explicit intervention reasons. A single incorrect answer is not treated as a diagnosis.
-- **Learner agency:** speech is optional, user-initiated and confirmed before submission; lab completion is explicitly marked by the learner.
-- **Honest evaluation:** synthetic experiments are labelled synthetic, and prepared third-party experiments are not presented as completed model training.
-
-### Current engineering checkpoint
-
-Phase 8 is the active phase. Recent reliability work includes learner-profile boundary tests, assessment response-mode validation, clearer completed-lab visibility in My Learning, and improved expanded/collapsed state semantics for keyboard and assistive-technology users.
-
-The latest GitHub Actions checks for these changes passed: backend tests and frontend TypeScript/lint plus production build. Browser and assistive-technology verification still requires a real local or deployed browser session; automated CI success is not a substitute for that check. Recent Phase 8 additions include a skip-to-main-content link, corrected Pip toggle accessible names, Enter-to-advance in onboarding, and the Phase 8 accessibility audit with local browser evidence.
-
-**Next:** finish the Phase 8 audit and evidence, then move to Phase 9 deployment and production verification. Phase 10 submission documentation comes last.
+# PLURAL — UNDERSTAND · ADAPT · EXPRESS
