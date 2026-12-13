@@ -263,6 +263,7 @@ export function PhysicsSpaceLab({ onSpeak }: LabProps) {
                     max={12}
                     step={1.5}
                     value={voltage}
+                    aria-valuetext={`${voltage.toFixed(1)} volts`}
                     onChange={(e) => setVoltage(Number(e.target.value))}
                     className="plural-slider bg-sky-soft text-sky w-full"
                   />
@@ -279,6 +280,7 @@ export function PhysicsSpaceLab({ onSpeak }: LabProps) {
                     max={24}
                     step={2}
                     value={resistance}
+                    aria-valuetext={`${resistance} ohms per component`}
                     onChange={(e) => setResistance(Number(e.target.value))}
                     className="plural-slider bg-coral-soft text-coral w-full"
                   />
@@ -415,6 +417,7 @@ export function PhysicsSpaceLab({ onSpeak }: LabProps) {
                   min={15}
                   max={75}
                   value={incidentAngle}
+                  aria-valuetext={`${incidentAngle} degrees`}
                   onChange={(e) => setIncidentAngle(Number(e.target.value))}
                   className="plural-slider bg-sky-soft text-sky w-full"
                 />
@@ -431,6 +434,7 @@ export function PhysicsSpaceLab({ onSpeak }: LabProps) {
                   max={1.8}
                   step={0.01}
                   value={refractiveIndex}
+                  aria-valuetext={refractiveIndex.toFixed(2)}
                   onChange={(e) => setRefractiveIndex(Number(e.target.value))}
                   className="plural-slider bg-violet-soft text-violet w-full"
                 />
@@ -543,6 +547,7 @@ export function PhysicsSpaceLab({ onSpeak }: LabProps) {
                   min={5}
                   max={42}
                   value={rampAngle}
+                  aria-valuetext={`${rampAngle} degrees`}
                   onChange={(e) => setRampAngle(Number(e.target.value))}
                   className="plural-slider bg-sky-soft text-sky w-full"
                 />
@@ -559,6 +564,7 @@ export function PhysicsSpaceLab({ onSpeak }: LabProps) {
                   max={0.85}
                   step={0.05}
                   value={frictionCoeff}
+                  aria-valuetext={frictionCoeff.toFixed(2)}
                   onChange={(e) => setFrictionCoeff(Number(e.target.value))}
                   className="plural-slider bg-lime-soft text-lime w-full"
                 />
@@ -846,6 +852,7 @@ export function MathSpaceLab({ onSpeak }: LabProps) {
                   min={1}
                   max={4}
                   value={scale}
+                  aria-valuetext={`${scale} times`}
                   onChange={(e) => setScale(Number(e.target.value))}
                   className="plural-slider bg-violet-soft text-violet w-full"
                 />
@@ -899,6 +906,7 @@ export function MathSpaceLab({ onSpeak }: LabProps) {
                   min={3}
                   max={12}
                   value={sides}
+                  aria-valuetext={`${sides} sides`}
                   onChange={(e) => setSides(Number(e.target.value))}
                   className="plural-slider bg-violet-soft text-violet w-full"
                 />
