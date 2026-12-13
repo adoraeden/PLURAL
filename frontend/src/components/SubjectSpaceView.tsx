@@ -333,15 +333,6 @@ export function SubjectSpaceView({
                           </span>
                           <span>Play Narration</span>
                         </button>
-                        <label className="inline-flex items-center gap-2 min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-label-md cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={isDone}
-                            onChange={() => onToggleCompleteTopic(topic.id)}
-                            className="h-4 w-4 accent-emerald-600 cursor-pointer"
-                          />
-                          <span>{isDone ? 'Topic completed' : 'I have finished this topic'}</span>
-                        </label>
                       </div>
                     </div>
                   )}

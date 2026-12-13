@@ -83,7 +83,7 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
         onKeyDown={keepFocusInsideDialog}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="plural-onboarding-title"
+        aria-labelledby={step === 1 ? 'plural-onboarding-step-1' : 'plural-onboarding-step-2'}
         className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-outline-variant dark:border-dark-outline-variant p-5 sm:p-7 flex flex-col gap-5"
       >
         <div className="flex items-center justify-between gap-3">
@@ -96,7 +96,7 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
         {step === 1 ? (
           <>
             <div>
-              <h1 id="plural-onboarding-title" className="font-headline text-headline-lg">Let's set up your learning space.</h1>
+              <h1 id="plural-onboarding-step-1" className="font-headline text-headline-lg">Let's set up your learning space.</h1>
               <p className="mt-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 This profile is a private-to-this-browser learning identity for the demonstration. You can change it later.
               </p>
@@ -125,7 +125,7 @@ export function LearnerOnboarding({ profile, accessibility, onComplete }: Learne
         ) : (
           <>
             <div>
-              <h1 id="plural-onboarding-title" className="font-headline text-headline-lg">How would you like content presented?</h1>
+              <h1 id="plural-onboarding-step-2" className="font-headline text-headline-lg">How would you like content presented?</h1>
               <p className="mt-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Choose a starting point, not a label. These are optional preferences, not a diagnosis. You can change every setting later.
               </p>

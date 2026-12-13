@@ -97,7 +97,7 @@ function loadFromStorage<T>(key: string, fallback: T): T {
   }
 }
 
-// Share the in-flight request across React StrictMode's development effect replay.
+// Share the in-flight request so concurrent callers await the same learner connection.
 let learnerConnection: Promise<ApiLearner> | null = null;
 
 function connectLearner(displayName: string): Promise<ApiLearner> {

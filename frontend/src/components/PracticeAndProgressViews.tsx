@@ -266,12 +266,12 @@ function ElectricityJourney({ learnerId, learnerStatus, learnerError, accessibil
                   </div>
                   <label className="flex flex-col gap-1">
                     <span className="font-semibold">Voltage: {modelVoltage} V</span>
-                    <input aria-label="Voltage in volts" type="range" min="1" max="12" step="1" value={modelVoltage} onChange={(event) => setModelVoltage(Number(event.target.value))} className="w-full accent-primary" />
+                    <input aria-label="Voltage in volts" type="range" min="1" max="12" step="1" value={modelVoltage} onChange={(event) => setModelVoltage(Number(event.target.value))} aria-valuetext={`${modelVoltage} volts`} className="w-full accent-primary" />
                     <span className="flex justify-between text-xs"><span>1 V</span><span>12 V</span></span>
                   </label>
                   <label className="flex flex-col gap-1">
                     <span className="font-semibold">Resistance: {modelResistance} Ω</span>
-                    <input aria-label="Resistance in ohms" type="range" min="1" max="12" step="1" value={modelResistance} onChange={(event) => setModelResistance(Number(event.target.value))} className="w-full accent-primary" />
+                    <input aria-label="Resistance in ohms" type="range" min="1" max="12" step="1" value={modelResistance} onChange={(event) => setModelResistance(Number(event.target.value))} aria-valuetext={`${modelResistance} ohms`} className="w-full accent-primary" />
                     <span className="flex justify-between text-xs"><span>1 Ω</span><span>12 Ω</span></span>
                   </label>
                   <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">

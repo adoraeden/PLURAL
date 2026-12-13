@@ -100,7 +100,7 @@ export function Sidebar({
     if (item.usePipMascot) {
       return (
         <span
-          className={`w-8 h-8 rounded-lg ${
+          className={`w-12 h-12 rounded-lg ${
             isActive ? 'bg-light-surface-container-lowest/20' : item.tileClass
           } flex items-center justify-center shrink-0 overflow-hidden`}
         >
@@ -108,7 +108,6 @@ export function Sidebar({
             state={isActive ? 'welcoming' : 'idle'}
             size="sm"
             label="Pip"
-            className="!w-7 !h-7"
           />
         </span>
       );
@@ -141,7 +140,7 @@ export function Sidebar({
           key={item.id}
           type="button"
           onClick={() => onSelectNav(item.id)}
-          aria-current="page"
+          aria-current={isActive ? 'page' : undefined}
           className="inline-flex items-center justify-between gap-2 min-h-[44px] px-2.5 py-1.5 rounded-xl bg-primary text-on-primary border-2 border-primary font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine cursor-pointer text-left"
         >
           <span className="flex items-center gap-gutter-sm">
@@ -161,6 +160,7 @@ export function Sidebar({
         key={item.id}
         type="button"
         onClick={() => onSelectNav(item.id)}
+        aria-current={isActive ? 'page' : undefined}
         className="inline-flex items-center gap-gutter-sm min-h-[44px] px-2.5 py-1.5 rounded-xl text-light-on-surface dark:text-dark-on-surface border-2 border-transparent hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container hover:border-light-outline-variant dark:hover:border-dark-outline-variant font-label text-label-lg shrink-0 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine cursor-pointer text-left"
       >
         {renderIcon(item, false)}
@@ -215,13 +215,6 @@ export function Sidebar({
 
       <div className="hidden lg:flex flex-col gap-gutter-sm pt-gutter-sm border-t-2 border-light-outline-variant dark:border-dark-outline-variant">
         <div className="grid grid-cols-2 gap-1.5">
-          <button
-            type="button"
-            onClick={onOpenPreferences}
-            className="inline-flex items-center justify-center min-h-8 px-2 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sunshine cursor-pointer"
-          >
-            Preferences
-          </button>
           <button
             type="button"
             onClick={onOpenAbout}

@@ -249,6 +249,7 @@ export function AccessibilityView({
                 step={0.1}
                 value={settings.speechRate}
                 onChange={(e) => onUpdate({ speechRate: Number(e.target.value) })}
+                aria-label="Speaking pace"
                 className="plural-slider bg-turquoise-soft text-primary w-full"
               />
             </label>
@@ -595,7 +596,7 @@ export function PreferencesModal({ profile, onSave, onClose }: PreferencesModalP
     e.preventDefault();
     onSave({
       ...profile,
-      name: name.trim() || 'Maya Lin',
+      name: name.trim() || profile.name,
       modalityLabel,
       accentColor,
     });
